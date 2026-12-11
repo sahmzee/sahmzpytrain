@@ -463,6 +463,420 @@
        ]
       }
      ]
+    },
+    {
+     "id": "s01-l09",
+     "title": "while loops",
+     "kind": "lesson",
+     "minutes": 25,
+     "concepts": [
+      "loop.while"
+     ],
+     "exercises": [
+      {
+       "id": "s01-l09/ex1",
+       "optional": false,
+       "type": "code",
+       "concepts": [
+        "loop.while",
+        "vars.augmented",
+        "market.compound"
+       ]
+      },
+      {
+       "id": "s01-l09/ex2",
+       "optional": false,
+       "type": "fix",
+       "concepts": [
+        "loop.while"
+       ]
+      },
+      {
+       "id": "s01-l09/ex3",
+       "optional": false,
+       "type": "code",
+       "concepts": [
+        "loop.while",
+        "arith.intdiv_mod",
+        "if.basic"
+       ]
+      },
+      {
+       "id": "s01-l09/ex4",
+       "optional": false,
+       "type": "code",
+       "concepts": [
+        "loop.while",
+        "arith.ops",
+        "vars.assign"
+       ]
+      },
+      {
+       "id": "s01-l09/ex5",
+       "optional": true,
+       "type": "code",
+       "concepts": [
+        "loop.while",
+        "if.basic",
+        "bool.compare"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "s01-l10",
+     "title": "for loops and range",
+     "kind": "lesson",
+     "minutes": 25,
+     "concepts": [
+      "loop.for_range",
+      "loop.accumulator"
+     ],
+     "exercises": [
+      {
+       "id": "s01-l10/ex1",
+       "optional": false,
+       "type": "predict",
+       "concepts": [
+        "loop.for_range",
+        "print.sep_end"
+       ]
+      },
+      {
+       "id": "s01-l10/ex2",
+       "optional": false,
+       "type": "code",
+       "concepts": [
+        "loop.accumulator",
+        "loop.for_range",
+        "func.return"
+       ]
+      },
+      {
+       "id": "s01-l10/ex3",
+       "optional": false,
+       "type": "code",
+       "concepts": [
+        "loop.accumulator",
+        "loop.for_range",
+        "math.module"
+       ]
+      },
+      {
+       "id": "s01-l10/ex4",
+       "optional": false,
+       "type": "code",
+       "concepts": [
+        "loop.for_range",
+        "str.format_spec",
+        "market.compound"
+       ]
+      },
+      {
+       "id": "s01-l10/ex5",
+       "optional": true,
+       "type": "code",
+       "concepts": [
+        "loop.accumulator",
+        "arith.power"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "s01-l11",
+     "title": "Loop patterns",
+     "kind": "lesson",
+     "minutes": 25,
+     "concepts": [
+      "loop.counter",
+      "loop.break_continue",
+      "loop.nested"
+     ],
+     "exercises": [
+      {
+       "id": "s01-l11/ex1",
+       "optional": false,
+       "type": "code",
+       "concepts": [
+        "loop.counter",
+        "arith.intdiv_mod",
+        "loop.for_range"
+       ]
+      },
+      {
+       "id": "s01-l11/ex2",
+       "optional": false,
+       "type": "predict",
+       "concepts": [
+        "loop.break_continue"
+       ]
+      },
+      {
+       "id": "s01-l11/ex3",
+       "optional": false,
+       "type": "code",
+       "concepts": [
+        "loop.break_continue",
+        "bool.compare",
+        "loop.for_range"
+       ]
+      },
+      {
+       "id": "s01-l11/ex4",
+       "optional": false,
+       "type": "code",
+       "concepts": [
+        "loop.nested",
+        "loop.counter",
+        "bool.compare"
+       ]
+      },
+      {
+       "id": "s01-l11/ex5",
+       "optional": true,
+       "type": "code",
+       "concepts": [
+        "loop.counter",
+        "loop.break_continue"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "s01-l12",
+     "title": "Randomness",
+     "kind": "lesson",
+     "minutes": 30,
+     "concepts": [
+      "random.basic",
+      "random.seed",
+      "prob.estimate"
+     ],
+     "exercises": [
+      {
+       "id": "s01-l12/ex1",
+       "optional": false,
+       "type": "code",
+       "concepts": [
+        "random.basic",
+        "func.return"
+       ]
+      },
+      {
+       "id": "s01-l12/ex2",
+       "optional": false,
+       "type": "code",
+       "concepts": [
+        "prob.estimate",
+        "loop.counter",
+        "random.basic"
+       ]
+      },
+      {
+       "id": "s01-l12/ex3",
+       "optional": false,
+       "type": "mcq",
+       "concepts": [
+        "random.seed"
+       ]
+      },
+      {
+       "id": "s01-l12/ex4",
+       "optional": false,
+       "type": "code",
+       "concepts": [
+        "prob.estimate",
+        "loop.nested",
+        "loop.break_continue",
+        "random.basic"
+       ]
+      },
+      {
+       "id": "s01-l12/ex5",
+       "optional": true,
+       "type": "code",
+       "concepts": [
+        "prob.estimate",
+        "loop.nested"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "s01-p1",
+     "title": "Project: Dice Lab",
+     "kind": "project",
+     "minutes": 40,
+     "concepts": [
+      "random.basic",
+      "random.seed",
+      "prob.estimate",
+      "loop.nested",
+      "loop.accumulator"
+     ],
+     "exercises": [
+      {
+       "id": "s01-p1/part1",
+       "optional": false,
+       "type": "code",
+       "concepts": [
+        "random.basic",
+        "loop.accumulator",
+        "func.params",
+        "loop.for_range"
+       ]
+      },
+      {
+       "id": "s01-p1/part2",
+       "optional": false,
+       "type": "code",
+       "concepts": [
+        "loop.nested",
+        "loop.counter",
+        "arith.ops",
+        "func.return"
+       ]
+      },
+      {
+       "id": "s01-p1/part3",
+       "optional": false,
+       "type": "code",
+       "concepts": [
+        "prob.estimate",
+        "random.seed",
+        "loop.counter"
+       ]
+      },
+      {
+       "id": "s01-p1/part4",
+       "optional": false,
+       "type": "code",
+       "concepts": [
+        "prob.estimate",
+        "loop.for_range",
+        "str.format_spec",
+        "func.compose"
+       ]
+      },
+      {
+       "id": "s01-p1/part5",
+       "optional": true,
+       "type": "code",
+       "concepts": [
+        "prob.estimate",
+        "loop.while",
+        "random.seed"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "s01-check",
+     "title": "Checkpoint 1: foundations",
+     "kind": "checkpoint",
+     "minutes": 30,
+     "concepts": [
+      "func.def",
+      "loop.for_range",
+      "loop.while",
+      "if.elif",
+      "prob.estimate"
+     ],
+     "exercises": [
+      {
+       "id": "s01-check/q1",
+       "optional": false,
+       "type": "predict",
+       "concepts": [
+        "arith.intdiv_mod",
+        "arith.precedence"
+       ]
+      },
+      {
+       "id": "s01-check/q2",
+       "optional": false,
+       "type": "code",
+       "concepts": [
+        "func.def",
+        "func.return",
+        "arith.ops"
+       ]
+      },
+      {
+       "id": "s01-check/q3",
+       "optional": false,
+       "type": "mcq",
+       "concepts": [
+        "func.return_vs_print"
+       ]
+      },
+      {
+       "id": "s01-check/q4",
+       "optional": false,
+       "type": "code",
+       "concepts": [
+        "if.elif",
+        "bool.compare",
+        "market.price_return"
+       ]
+      },
+      {
+       "id": "s01-check/q5",
+       "optional": false,
+       "type": "predict",
+       "concepts": [
+        "bool.truthiness",
+        "func.scope"
+       ]
+      },
+      {
+       "id": "s01-check/q6",
+       "optional": false,
+       "type": "fix",
+       "concepts": [
+        "loop.accumulator",
+        "loop.for_range"
+       ]
+      },
+      {
+       "id": "s01-check/q7",
+       "optional": false,
+       "type": "code",
+       "concepts": [
+        "loop.while",
+        "vars.augmented"
+       ]
+      },
+      {
+       "id": "s01-check/q8",
+       "optional": false,
+       "type": "code",
+       "concepts": [
+        "arith.intdiv_mod",
+        "loop.while"
+       ]
+      },
+      {
+       "id": "s01-check/q9",
+       "optional": false,
+       "type": "code",
+       "concepts": [
+        "loop.nested",
+        "loop.counter"
+       ]
+      },
+      {
+       "id": "s01-check/q10",
+       "optional": false,
+       "type": "code",
+       "concepts": [
+        "prob.estimate",
+        "random.basic",
+        "loop.counter"
+       ]
+      }
+     ]
     }
    ]
   }

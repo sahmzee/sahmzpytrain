@@ -1,0 +1,200 @@
+{
+ "id": "s01-l11",
+ "title": "Loop patterns",
+ "stage": 1,
+ "kind": "lesson",
+ "minutes": 25,
+ "concepts": [
+  "loop.counter",
+  "loop.break_continue",
+  "loop.nested"
+ ],
+ "blocks": [
+  {
+   "kind": "html",
+   "html": "<h2>Counting and keeping the best so far</h2>\n<p>Two patterns you'll use constantly:</p>\n<ul>\n<li><strong>Counter</strong>: start at 0, add 1 whenever something happens.</li>\n<li><strong>Running maximum/minimum</strong>: keep the best value seen so far, and replace it when you find a better one.</li>\n</ul>\n<pre class=\"code-block runnable\" data-code=\"count = 0&#10;best = None&#10;for n in range(1, 20):&#10;    if n % 3 == 0:&#10;        count += 1&#10;    value = (n * 7) % 11&#10;    if best is None or value &gt; best:&#10;        best = value&#10;print(count, best)&#10;\"><code class=\"hl\"><span class=\"n\">count</span> <span class=\"o\">=</span> <span class=\"mi\">0</span>\n<span class=\"n\">best</span> <span class=\"o\">=</span> <span class=\"kc\">None</span>\n<span class=\"k\">for</span> <span class=\"n\">n</span> <span class=\"ow\">in</span> <span class=\"nb\">range</span><span class=\"p\">(</span><span class=\"mi\">1</span><span class=\"p\">,</span> <span class=\"mi\">20</span><span class=\"p\">):</span>\n    <span class=\"k\">if</span> <span class=\"n\">n</span> <span class=\"o\">%</span> <span class=\"mi\">3</span> <span class=\"o\">==</span> <span class=\"mi\">0</span><span class=\"p\">:</span>\n        <span class=\"n\">count</span> <span class=\"o\">+=</span> <span class=\"mi\">1</span>\n    <span class=\"n\">value</span> <span class=\"o\">=</span> <span class=\"p\">(</span><span class=\"n\">n</span> <span class=\"o\">*</span> <span class=\"mi\">7</span><span class=\"p\">)</span> <span class=\"o\">%</span> <span class=\"mi\">11</span>\n    <span class=\"k\">if</span> <span class=\"n\">best</span> <span class=\"ow\">is</span> <span class=\"kc\">None</span> <span class=\"ow\">or</span> <span class=\"n\">value</span> <span class=\"o\">&gt;</span> <span class=\"n\">best</span><span class=\"p\">:</span>\n        <span class=\"n\">best</span> <span class=\"o\">=</span> <span class=\"n\">value</span>\n<span class=\"nb\">print</span><span class=\"p\">(</span><span class=\"n\">count</span><span class=\"p\">,</span> <span class=\"n\">best</span><span class=\"p\">)</span>\n</code></pre>\n"
+  },
+  {
+   "kind": "exercise",
+   "id": "s01-l11/ex1"
+  },
+  {
+   "kind": "html",
+   "html": "<h2>break and continue</h2>\n<ul>\n<li><code>break</code> leaves the loop immediately.</li>\n<li><code>continue</code> skips the rest of this iteration and moves on to the next one.</li>\n</ul>\n<p>Inside a function, <code>return</code> also ends the loop (and the whole function), which is often the\ncleanest way to stop early.</p>\n"
+  },
+  {
+   "kind": "exercise",
+   "id": "s01-l11/ex2"
+  },
+  {
+   "kind": "exercise",
+   "id": "s01-l11/ex3"
+  },
+  {
+   "kind": "html",
+   "html": "<h2>Loops inside loops</h2>\n<p>A loop can contain another loop. The inner loop runs completely for <strong>each</strong> iteration of the\nouter loop, which is perfect for going through every combination:</p>\n<pre class=\"code-block runnable\" data-code=\"for row in range(1, 4):&#10;    for col in range(1, 4):&#10;        print(row * col, end=&quot;\\t&quot;)&#10;    print()&#10;\"><code class=\"hl\"><span class=\"k\">for</span> <span class=\"n\">row</span> <span class=\"ow\">in</span> <span class=\"nb\">range</span><span class=\"p\">(</span><span class=\"mi\">1</span><span class=\"p\">,</span> <span class=\"mi\">4</span><span class=\"p\">):</span>\n    <span class=\"k\">for</span> <span class=\"n\">col</span> <span class=\"ow\">in</span> <span class=\"nb\">range</span><span class=\"p\">(</span><span class=\"mi\">1</span><span class=\"p\">,</span> <span class=\"mi\">4</span><span class=\"p\">):</span>\n        <span class=\"nb\">print</span><span class=\"p\">(</span><span class=\"n\">row</span> <span class=\"o\">*</span> <span class=\"n\">col</span><span class=\"p\">,</span> <span class=\"n\">end</span><span class=\"o\">=</span><span class=\"s2\">\"</span><span class=\"se\">\\t</span><span class=\"s2\">\"</span><span class=\"p\">)</span>\n    <span class=\"nb\">print</span><span class=\"p\">()</span>\n</code></pre>\n"
+  },
+  {
+   "kind": "exercise",
+   "id": "s01-l11/ex4"
+  },
+  {
+   "kind": "exercise",
+   "id": "s01-l11/ex5"
+  },
+  {
+   "kind": "html",
+   "html": "<h2>Recap</h2>\n<ul>\n<li>Counter: <code>count += 1</code> when something happens. Running max: compare and replace.</li>\n<li><code>break</code> leaves a loop; <code>continue</code> skips to the next iteration; <code>return</code> leaves the whole function.</li>\n<li>Nested loops visit every combination: 6 × 6 = 36 dice outcomes.</li>\n<li>Stopping early (and only checking up to <span class=\"math inline\">\\sqrt{n}</span>) can make code dramatically faster.</li>\n</ul>\n"
+  }
+ ],
+ "exercises": {
+  "s01-l11/ex1": {
+   "id": "s01-l11/ex1",
+   "localId": "ex1",
+   "type": "code",
+   "title": "Count the divisors",
+   "concepts": [
+    "loop.counter"
+   ],
+   "reviews": [
+    "arith.intdiv_mod",
+    "loop.for_range"
+   ],
+   "optional": false,
+   "timeout": 10,
+   "seeds": 1,
+   "solutionAfter": 3,
+   "noSolution": false,
+   "prompt": "<p>Write <code>count_divisors(n)</code> that returns how many whole numbers from 1 to <code>n</code> divide <code>n</code> exactly.\nFor example 12 has 6 divisors: 1, 2, 3, 4, 6, 12.</p>\n",
+   "hints": [
+    "<p>Try every candidate <code>d</code> from 1 to <code>n</code>. When is <code>d</code> a divisor?</p>\n",
+    "<p><code>if n % d == 0: count += 1</code></p>\n"
+   ],
+   "files": {
+    "main.py": "def count_divisors(n):\n    ...\n"
+   },
+   "solution": {
+    "main.py": "def count_divisors(n):\n    count = 0\n    for d in range(1, n + 1):\n        if n % d == 0:\n            count += 1\n    return count\n"
+   },
+   "readonly": [],
+   "entry": "main.py",
+   "tests": "@test(\"count_divisors(12) is 6\", visible=True)\ndef _():\n    expect_equal(count_divisors(12), 6, msg=\"count_divisors(12)\")\n\n@test(\"primes have 2 divisors, 1 has 1\")\ndef _():\n    expect_equal(count_divisors(13), 2, msg=\"count_divisors(13)\")\n    expect_equal(count_divisors(1), 1, msg=\"count_divisors(1)\")\n\n@test(\"perfect squares have an odd number\")\ndef _():\n    expect_equal(count_divisors(36), 9, msg=\"count_divisors(36)\")\n"
+  },
+  "s01-l11/ex2": {
+   "id": "s01-l11/ex2",
+   "localId": "ex2",
+   "type": "predict",
+   "title": "break and continue",
+   "concepts": [
+    "loop.break_continue"
+   ],
+   "reviews": [],
+   "optional": false,
+   "timeout": 10,
+   "seeds": 1,
+   "solutionAfter": 3,
+   "noSolution": false,
+   "prompt": "<p>What does this print?</p>\n",
+   "hints": [
+    "<p>Even numbers are skipped by <code>continue</code>. The loop stops completely at the first odd number\nabove 6, and that value of <code>n</code> is still there after the loop.</p>\n"
+   ],
+   "snippet": "for n in range(1, 10):\n    if n % 2 == 0:\n        continue\n    if n > 6:\n        break\n    print(n)\nprint(\"done\", n)\n",
+   "expected": "1\n3\n5\ndone 7\n"
+  },
+  "s01-l11/ex3": {
+   "id": "s01-l11/ex3",
+   "localId": "ex3",
+   "type": "code",
+   "title": "Is it prime?",
+   "concepts": [
+    "loop.break_continue"
+   ],
+   "reviews": [
+    "bool.compare",
+    "loop.for_range"
+   ],
+   "optional": false,
+   "timeout": 10,
+   "seeds": 1,
+   "solutionAfter": 3,
+   "noSolution": false,
+   "prompt": "<p>Write <code>is_prime(n)</code> that returns <code>True</code> if <code>n</code> is prime. Numbers below 2 are not prime. Stop\nas soon as you find a divisor; there's no need to keep checking.</p>\n<p><strong>Speed-up:</strong> if <code>n</code> has a divisor, it has one that's at most <span class=\"math inline\">\\sqrt{n}</span>, so you only need to\ntest <code>d</code> while <code>d * d &lt;= n</code>. The tests include a large prime, so a full scan up to <code>n</code> may be too slow.</p>\n",
+   "hints": [
+    "<p>Try divisors <code>d = 2, 3, 4, …</code>. As soon as one divides <code>n</code>, you know the answer: return <code>False</code>.\nIf none does, it's prime.</p>\n",
+    "<p>A <code>while d * d &lt;= n:</code> loop with <code>d += 1</code> covers exactly the divisors you need. Watch the\nsquares: 25 = 5 × 5, so the loop must include <code>d * d == n</code>.</p>\n"
+   ],
+   "files": {
+    "main.py": "def is_prime(n):\n    if n < 2:\n        return False\n    ...\n"
+   },
+   "solution": {
+    "main.py": "def is_prime(n):\n    if n < 2:\n        return False\n    d = 2\n    while d * d <= n:\n        if n % d == 0:\n            return False\n        d += 1\n    return True\n"
+   },
+   "readonly": [],
+   "entry": "main.py",
+   "tests": "@test(\"small numbers\", visible=True)\ndef _():\n    for n, want in [(0, False), (1, False), (2, True), (3, True), (4, False), (9, False), (17, True)]:\n        expect_equal(is_prime(n), want, msg=f\"is_prime({n})\")\n\n@test(\"squares of primes are not prime\")\ndef _():\n    for n in [25, 49, 121, 169]:\n        expect_equal(is_prime(n), False, msg=f\"is_prime({n})\")\n\n@test(\"primes below 100\")\ndef _():\n    primes = [n for n in range(100) if is_prime(n)]\n    expect_equal(len(primes), 25, msg=\"How many primes below 100\")\n\n@test(\"a large prime, quickly\")\ndef _():\n    expect_equal(is_prime(1_000_000_007), True, msg=\"is_prime(1_000_000_007)\")\n"
+  },
+  "s01-l11/ex4": {
+   "id": "s01-l11/ex4",
+   "localId": "ex4",
+   "type": "code",
+   "title": "Ways to roll a total",
+   "concepts": [
+    "loop.nested",
+    "loop.counter"
+   ],
+   "reviews": [
+    "bool.compare"
+   ],
+   "optional": false,
+   "timeout": 10,
+   "seeds": 1,
+   "solutionAfter": 3,
+   "noSolution": false,
+   "prompt": "<p>Two fair dice are rolled. Write <code>ways_to_roll(total)</code> that returns how many of the 36 equally\nlikely outcomes (first die, second die) add up to <code>total</code>. Use two nested loops.</p>\n<p>Then <code>ways_to_roll(total) / 36</code> is the exact probability. You'll need this in the Dice Lab project.</p>\n",
+   "hints": [
+    "<p>The outer loop picks the first die, the inner loop the second. For each pair, check whether they add up to <code>total</code>.</p>\n",
+    "<p><code>range(1, 7)</code> gives 1 to 6.</p>\n"
+   ],
+   "files": {
+    "main.py": "def ways_to_roll(total):\n    count = 0\n    # first die: 1..6, second die: 1..6\n    ...\n    return count\n"
+   },
+   "solution": {
+    "main.py": "def ways_to_roll(total):\n    count = 0\n    for d1 in range(1, 7):\n        for d2 in range(1, 7):\n            if d1 + d2 == total:\n                count += 1\n    return count\n"
+   },
+   "readonly": [],
+   "entry": "main.py",
+   "tests": "@test(\"7 can be rolled 6 ways\", visible=True)\ndef _():\n    expect_equal(ways_to_roll(7), 6, msg=\"ways_to_roll(7)\")\n\n@test(\"every total from 2 to 12\")\ndef _():\n    want = {2: 1, 3: 2, 4: 3, 5: 4, 6: 5, 7: 6, 8: 5, 9: 4, 10: 3, 11: 2, 12: 1}\n    for t, w in want.items():\n        expect_equal(ways_to_roll(t), w, msg=f\"ways_to_roll({t})\")\n\n@test(\"impossible totals\")\ndef _():\n    expect_equal(ways_to_roll(1), 0, msg=\"ways_to_roll(1)\")\n    expect_equal(ways_to_roll(13), 0, msg=\"ways_to_roll(13)\")\n\n@test(\"uses nested loops\")\ndef _():\n    import ast\n    tree = ast.parse(source())\n    nested = any(isinstance(inner, ast.For) for outer in ast.walk(tree) if isinstance(outer, ast.For)\n                 for inner in ast.walk(outer) if inner is not outer)\n    expect(nested, \"Use a for loop inside another for loop.\")\n"
+  },
+  "s01-l11/ex5": {
+   "id": "s01-l11/ex5",
+   "localId": "ex5",
+   "type": "code",
+   "title": "Largest gap between primes",
+   "concepts": [
+    "loop.counter"
+   ],
+   "reviews": [
+    "loop.break_continue"
+   ],
+   "optional": true,
+   "timeout": 10,
+   "seeds": 1,
+   "solutionAfter": 3,
+   "noSolution": false,
+   "prompt": "<p>Write <code>largest_prime_gap(n)</code> that returns the largest difference between <strong>consecutive</strong>\nprimes that are both ≤ <code>n</code>. (Primes up to 30: 2, 3, 5, 7, 11, 13, 17, 19, 23, 29, so the\nlargest gap is 6, between 23 and 29.) Your <code>is_prime</code> from above is included.</p>\n",
+   "hints": [
+    "<p>Remember the previous prime you saw. Each time you find a new prime, compare the gap with\nthe best so far.</p>\n",
+    "<p>Start with <code>previous = None</code> and skip the comparison until the first prime has been seen.</p>\n"
+   ],
+   "files": {
+    "main.py": "def is_prime(n):\n    if n < 2:\n        return False\n    d = 2\n    while d * d <= n:\n        if n % d == 0:\n            return False\n        d += 1\n    return True\n\ndef largest_prime_gap(n):\n    ...\n"
+   },
+   "solution": {
+    "main.py": "def is_prime(n):\n    if n < 2:\n        return False\n    d = 2\n    while d * d <= n:\n        if n % d == 0:\n            return False\n        d += 1\n    return True\n\ndef largest_prime_gap(n):\n    best = 0\n    previous = None\n    for k in range(2, n + 1):\n        if is_prime(k):\n            if previous is not None and k - previous > best:\n                best = k - previous\n            previous = k\n    return best\n"
+   },
+   "readonly": [],
+   "entry": "main.py",
+   "tests": "@test(\"up to 30\")\ndef _():\n    expect_equal(largest_prime_gap(30), 6, msg=\"largest_prime_gap(30)\")\n\n@test(\"up to 1000\")\ndef _():\n    expect_equal(largest_prime_gap(1000), 20, msg=\"largest_prime_gap(1000)\")\n\n@test(\"tiny n\")\ndef _():\n    expect_equal(largest_prime_gap(3), 1, msg=\"largest_prime_gap(3)\")\n"
+  }
+ }
+}

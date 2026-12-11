@@ -1,0 +1,203 @@
+{
+ "id": "s01-l09",
+ "title": "while loops",
+ "stage": 1,
+ "kind": "lesson",
+ "minutes": 25,
+ "concepts": [
+  "loop.while"
+ ],
+ "blocks": [
+  {
+   "kind": "html",
+   "html": "<h2>Repeating until a condition fails</h2>\n<p>A <code>while</code> loop repeats its block <strong>as long as</strong> its condition is true:</p>\n<pre class=\"code-block runnable\" data-code=\"balance = 1000&#10;years = 0&#10;while balance &lt; 2000:&#10;    balance *= 1.07&#10;    years += 1&#10;print(years, round(balance, 2))&#10;\"><code class=\"hl\"><span class=\"n\">balance</span> <span class=\"o\">=</span> <span class=\"mi\">1000</span>\n<span class=\"n\">years</span> <span class=\"o\">=</span> <span class=\"mi\">0</span>\n<span class=\"k\">while</span> <span class=\"n\">balance</span> <span class=\"o\">&lt;</span> <span class=\"mi\">2000</span><span class=\"p\">:</span>\n    <span class=\"n\">balance</span> <span class=\"o\">*=</span> <span class=\"mf\">1.07</span>\n    <span class=\"n\">years</span> <span class=\"o\">+=</span> <span class=\"mi\">1</span>\n<span class=\"nb\">print</span><span class=\"p\">(</span><span class=\"n\">years</span><span class=\"p\">,</span> <span class=\"nb\">round</span><span class=\"p\">(</span><span class=\"n\">balance</span><span class=\"p\">,</span> <span class=\"mi\">2</span><span class=\"p\">))</span>\n</code></pre>\n<p>Each pass through the block is an <strong>iteration</strong>. Before every iteration Python re-checks the\ncondition; once it's false, the program continues after the loop.</p>\n<p>Something inside the loop <strong>must</strong> eventually make the condition false. If not, you get an\n<strong>infinite loop</strong>: the program never finishes. If that happens, press <strong>■ Stop</strong> (or wait for\nthe time limit) and look at what your loop changes.</p>\n"
+  },
+  {
+   "kind": "exercise",
+   "id": "s01-l09/ex1"
+  },
+  {
+   "kind": "exercise",
+   "id": "s01-l09/ex2"
+  },
+  {
+   "kind": "exercise",
+   "id": "s01-l09/ex3"
+  },
+  {
+   "kind": "html",
+   "html": "<h2>Iterating towards an answer</h2>\n<p>Many numerical methods improve a guess repeatedly until it stops changing. <strong>Newton's method</strong>\nfor <span class=\"math inline\">\\sqrt{a}</span> replaces a guess <span class=\"math inline\">x</span> with <span class=\"math inline\">\\frac{1}{2}\\left(x + \\frac{a}{x}\\right)</span>, which\nroughly doubles the number of correct digits each time.</p>\n<p><code>abs(x)</code> gives the absolute value <span class=\"math inline\">|x|</span>, which is handy for &quot;how much did it change?&quot;.</p>\n"
+  },
+  {
+   "kind": "exercise",
+   "id": "s01-l09/ex4"
+  },
+  {
+   "kind": "exercise",
+   "id": "s01-l09/ex5"
+  },
+  {
+   "kind": "html",
+   "html": "<h2>Recap</h2>\n<ul>\n<li><code>while condition:</code> repeats while the condition is true, re-checking it before each iteration.</li>\n<li>Something in the loop must eventually make the condition false, or it never ends (use ■ Stop).</li>\n<li>Typical shapes: count until a target is reached; iterate until the change is tiny.</li>\n<li><code>abs(x)</code> is <span class=\"math inline\">|x|</span>.</li>\n</ul>\n"
+  }
+ ],
+ "exercises": {
+  "s01-l09/ex1": {
+   "id": "s01-l09/ex1",
+   "localId": "ex1",
+   "type": "code",
+   "title": "How long to double?",
+   "concepts": [
+    "loop.while"
+   ],
+   "reviews": [
+    "vars.augmented",
+    "market.compound"
+   ],
+   "optional": false,
+   "timeout": 10,
+   "seeds": 1,
+   "solutionAfter": 3,
+   "noSolution": false,
+   "prompt": "<p>Write <code>years_to_double(rate)</code> that returns how many <strong>whole years</strong> it takes for money growing\nat <code>rate</code> per year (compounded yearly) to <strong>at least double</strong>. Simulate it with a <code>while</code> loop;\ndon't use logarithms.</p>\n<p>For example at 10% a year: after 7 years you have 1.95×, after 8 years 2.14×, so the answer is <code>8</code>.</p>\n<blockquote>\n<p>📈 Traders estimate this with the <strong>rule of 72</strong>: doubling time ≈ 72 / (rate in %). At 10%\nthat's 7.2 years. Compare your exact answers with it.</p>\n</blockquote>\n",
+   "hints": [
+    "<p>The loop condition is &quot;still less than double&quot;: <code>while value &lt; 2:</code>. Inside, two things change:\nthe value grows, and the year count goes up by one.</p>\n",
+    "<p><code>value *= 1 + rate</code> and <code>years += 1</code>.</p>\n"
+   ],
+   "files": {
+    "main.py": "def years_to_double(rate):\n    value = 1.0\n    years = 0\n    # while value is less than 2: grow it by one year and count the year\n    ...\n    return years\n"
+   },
+   "solution": {
+    "main.py": "def years_to_double(rate):\n    value = 1.0\n    years = 0\n    while value < 2:\n        value *= 1 + rate\n        years += 1\n    return years\n"
+   },
+   "readonly": [],
+   "entry": "main.py",
+   "tests": "@test(\"10% a year doubles in 8 years\", visible=True)\ndef _():\n    expect_equal(years_to_double(0.10), 8, msg=\"years_to_double(0.10)\")\n\n@test(\"other rates\")\ndef _():\n    for r, want in [(0.07, 11), (0.05, 15), (0.5, 2), (1.0, 1), (0.01, 70)]:\n        expect_equal(years_to_double(r), want, msg=f\"years_to_double({r})\")\n\n@test(\"uses a while loop\")\ndef _():\n    expect_uses(\"while\")\n"
+  },
+  "s01-l09/ex2": {
+   "id": "s01-l09/ex2",
+   "localId": "ex2",
+   "type": "fix",
+   "title": "The countdown never ends",
+   "concepts": [
+    "loop.while"
+   ],
+   "reviews": [],
+   "optional": false,
+   "timeout": 3,
+   "seeds": 1,
+   "solutionAfter": 3,
+   "noSolution": false,
+   "prompt": "<p><code>count_down(n)</code> should print <code>n</code>, <code>n−1</code>, …, <code>1</code>, then <code>Lift off!</code>. Press <strong>Run</strong> and watch\nwhat happens (then press Stop). Find the problem and fix it.</p>\n",
+   "hints": [
+    "<p>For the loop to end, <code>n &gt; 0</code> must eventually become false. Does anything inside the loop change <code>n</code>?</p>\n",
+    "<p>Add one line inside the loop, after the print, that makes <code>n</code> smaller.</p>\n"
+   ],
+   "files": {
+    "main.py": "def count_down(n):\n    while n > 0:\n        print(n)\n    print(\"Lift off!\")\n\ncount_down(3)\n"
+   },
+   "solution": {
+    "main.py": "def count_down(n):\n    while n > 0:\n        print(n)\n        n -= 1\n    print(\"Lift off!\")\n\ncount_down(3)\n"
+   },
+   "readonly": [],
+   "entry": "main.py",
+   "tests": "@test(\"count_down(3) prints 3, 2, 1, Lift off!\", visible=True)\ndef _():\n    expect_output(output_of(count_down, 3), \"3\\n2\\n1\\nLift off!\")\n\n@test(\"count_down(0) just lifts off\")\ndef _():\n    expect_output(output_of(count_down, 0), \"Lift off!\")\n"
+  },
+  "s01-l09/ex3": {
+   "id": "s01-l09/ex3",
+   "localId": "ex3",
+   "type": "code",
+   "title": "Collatz steps",
+   "concepts": [
+    "loop.while"
+   ],
+   "reviews": [
+    "arith.intdiv_mod",
+    "if.basic"
+   ],
+   "optional": false,
+   "timeout": 10,
+   "seeds": 1,
+   "solutionAfter": 3,
+   "noSolution": false,
+   "prompt": "<p>The <strong>Collatz</strong> rule: if <code>n</code> is even, halve it; if it's odd, replace it with <code>3n + 1</code>. Nobody\nhas proved that you always reach 1, but nobody has found a number that doesn't.</p>\n<p>Write <code>collatz_steps(n)</code> that returns how many steps it takes to reach 1.\nFor example 6 → 3 → 10 → 5 → 16 → 8 → 4 → 2 → 1 is <strong>8</strong> steps.</p>\n",
+   "hints": [
+    "<p>Loop while <code>n</code> isn't 1. Inside, use <code>if</code>/<code>else</code> on <code>n % 2</code> to apply the rule, then count the step.</p>\n",
+    "<p>Halve with <code>n // 2</code>, not <code>n / 2</code>: <code>/</code> would turn <code>n</code> into a float.</p>\n"
+   ],
+   "files": {
+    "main.py": "def collatz_steps(n):\n    steps = 0\n    ...\n"
+   },
+   "solution": {
+    "main.py": "def collatz_steps(n):\n    steps = 0\n    while n != 1:\n        if n % 2 == 0:\n            n = n // 2\n        else:\n            n = 3 * n + 1\n        steps += 1\n    return steps\n"
+   },
+   "readonly": [],
+   "entry": "main.py",
+   "tests": "@test(\"collatz_steps(6) is 8\", visible=True)\ndef _():\n    expect_equal(collatz_steps(6), 8, msg=\"collatz_steps(6)\")\n\n@test(\"1 needs no steps\")\ndef _():\n    expect_equal(collatz_steps(1), 0, msg=\"collatz_steps(1)\")\n\n@test(\"27 takes a famous 111 steps\")\ndef _():\n    expect_equal(collatz_steps(27), 111, msg=\"collatz_steps(27)\")\n\n@test(\"returns an int\")\ndef _():\n    expect(isinstance(collatz_steps(7), int), \"Return the number of steps as a whole number. Did `/` sneak in? Use `//`.\")\n"
+  },
+  "s01-l09/ex4": {
+   "id": "s01-l09/ex4",
+   "localId": "ex4",
+   "type": "code",
+   "title": "Newton's square root",
+   "concepts": [
+    "loop.while"
+   ],
+   "reviews": [
+    "arith.ops",
+    "vars.assign"
+   ],
+   "optional": false,
+   "timeout": 10,
+   "seeds": 1,
+   "solutionAfter": 3,
+   "noSolution": false,
+   "prompt": "<p>Write <code>newton_sqrt(a)</code> for <code>a &gt; 0</code>. Start with the guess <code>x = a</code>, then keep applying\n<span class=\"math inline\">x \\leftarrow \\frac{1}{2}\\left(x + \\frac{a}{x}\\right)</span> <strong>until the change between two guesses\nis smaller than <code>1e-12</code></strong>. Return the final guess. Don't use <code>math.sqrt</code> or <code>** 0.5</code>.</p>\n",
+   "hints": [
+    "<p>You need the new guess in a separate variable for a moment, so you can compare it with the old one.</p>\n",
+    "<p><code>new_x = (x + a / x) / 2</code>, then <code>change = abs(new_x - x)</code>, then <code>x = new_x</code>.</p>\n"
+   ],
+   "files": {
+    "main.py": "def newton_sqrt(a):\n    x = a\n    change = 1.0\n    # while the change is bigger than 1e-12:\n    #     compute the next guess, measure how much it changed, then move on to it\n    return x\n"
+   },
+   "solution": {
+    "main.py": "def newton_sqrt(a):\n    x = a\n    change = 1.0\n    while change > 1e-12:\n        new_x = (x + a / x) / 2\n        change = abs(new_x - x)\n        x = new_x\n    return x\n"
+   },
+   "readonly": [],
+   "entry": "main.py",
+   "tests": "import math\n@test(\"newton_sqrt(9) ≈ 3\", visible=True)\ndef _():\n    expect_close(newton_sqrt(9), 3, rel=1e-12, msg=\"newton_sqrt(9)\")\n\n@test(\"other values\")\ndef _():\n    for a in [2, 0.25, 12345, 1e-4]:\n        expect_close(newton_sqrt(a), math.sqrt(a), rel=1e-10, msg=f\"newton_sqrt({a})\")\n\n@test(\"no shortcuts\")\ndef _():\n    expect(not calls(\"math.sqrt\") and \"** 0.5\" not in source() and \"**0.5\" not in source(), \"Use Newton's iteration, not sqrt or ** 0.5.\")\n"
+  },
+  "s01-l09/ex5": {
+   "id": "s01-l09/ex5",
+   "localId": "ex5",
+   "type": "code",
+   "title": "Bisection",
+   "concepts": [
+    "loop.while"
+   ],
+   "reviews": [
+    "if.basic",
+    "bool.compare"
+   ],
+   "optional": true,
+   "timeout": 10,
+   "seeds": 1,
+   "solutionAfter": 3,
+   "noSolution": false,
+   "prompt": "<p>The function <span class=\"math inline\">f(x) = x^3 - 2x - 5</span> has a root between 2 and 3 (<span class=\"math inline\">f(2) &lt; 0 &lt; f(3)</span>).\n<strong>Bisection</strong> finds it: look at the midpoint <code>m</code>; if <span class=\"math inline\">f</span> changes sign between <code>lo</code> and <code>m</code>,\nthe root is in <code>[lo, m]</code>, otherwise it's in <code>[m, hi]</code>. Halve the interval until it's narrower\nthan <code>1e-10</code>, then return the midpoint.</p>\n<p>Write <code>bisect_root(lo, hi)</code>. (<code>f</code> is given.)</p>\n",
+   "hints": [
+    "<p>&quot;<span class=\"math inline\">f</span> changes sign between <code>lo</code> and <code>m</code>&quot; is the same as <code>f(lo) * f(m) &lt;= 0</code>.</p>\n",
+    "<p>Loop <code>while hi - lo &gt; 1e-10</code>; move either <code>hi</code> or <code>lo</code> to the midpoint each time.</p>\n"
+   ],
+   "files": {
+    "main.py": "def f(x):\n    return x**3 - 2*x - 5\n\ndef bisect_root(lo, hi):\n    ...\n"
+   },
+   "solution": {
+    "main.py": "def f(x):\n    return x**3 - 2*x - 5\n\ndef bisect_root(lo, hi):\n    while hi - lo > 1e-10:\n        m = (lo + hi) / 2\n        if f(lo) * f(m) <= 0:\n            hi = m\n        else:\n            lo = m\n    return (lo + hi) / 2\n"
+   },
+   "readonly": [],
+   "entry": "main.py",
+   "tests": "@test(\"finds the root of x³ − 2x − 5\")\ndef _():\n    r = bisect_root(2, 3)\n    expect(abs(f(r)) < 1e-8, f\"f({r}) = {f(r)}, which isn't close to 0.\")\n    expect_close(r, 2.0945514815423265, abs=1e-9, msg=\"bisect_root(2, 3)\")\n\n@test(\"works with a wider starting interval\")\ndef _():\n    expect_close(bisect_root(0, 10), 2.0945514815423265, abs=1e-9, msg=\"bisect_root(0, 10)\")\n"
+  }
+ }
+}

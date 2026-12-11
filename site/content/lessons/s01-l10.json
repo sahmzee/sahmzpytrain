@@ -1,0 +1,197 @@
+{
+ "id": "s01-l10",
+ "title": "for loops and range",
+ "stage": 1,
+ "kind": "lesson",
+ "minutes": 25,
+ "concepts": [
+  "loop.for_range",
+  "loop.accumulator"
+ ],
+ "blocks": [
+  {
+   "kind": "html",
+   "html": "<h2>Doing something a known number of times</h2>\n<p>When you know in advance how many times to repeat, use a <code>for</code> loop with <code>range</code>:</p>\n<pre class=\"code-block runnable\" data-code=\"for i in range(5):&#10;    print(&quot;iteration&quot;, i)&#10;\"><code class=\"hl\"><span class=\"k\">for</span> <span class=\"n\">i</span> <span class=\"ow\">in</span> <span class=\"nb\">range</span><span class=\"p\">(</span><span class=\"mi\">5</span><span class=\"p\">):</span>\n    <span class=\"nb\">print</span><span class=\"p\">(</span><span class=\"s2\">\"iteration\"</span><span class=\"p\">,</span> <span class=\"n\">i</span><span class=\"p\">)</span>\n</code></pre>\n<p><code>range(5)</code> produces 0, 1, 2, 3, 4: <strong>five</strong> numbers, starting at 0 and stopping <em>before</em> 5.\nThe loop variable (<code>i</code> here) takes each value in turn.</p>\n<table>\n<thead>\n<tr>\n<th>Call</th>\n<th>Numbers</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td><code>range(5)</code></td>\n<td>0, 1, 2, 3, 4</td>\n</tr>\n<tr>\n<td><code>range(2, 6)</code></td>\n<td>2, 3, 4, 5</td>\n</tr>\n<tr>\n<td><code>range(1, 10, 3)</code></td>\n<td>1, 4, 7</td>\n</tr>\n<tr>\n<td><code>range(5, 0, -1)</code></td>\n<td>5, 4, 3, 2, 1</td>\n</tr>\n</tbody>\n</table>\n<p>The stop value is never included. That's why <code>range(1, n + 1)</code> is the usual way to get\n1, 2, …, n.</p>\n"
+  },
+  {
+   "kind": "exercise",
+   "id": "s01-l10/ex1"
+  },
+  {
+   "kind": "html",
+   "html": "<h2>The accumulator pattern</h2>\n<p>To sum or multiply many things, start a variable at the neutral value (0 for sums, 1 for\nproducts) and update it on every iteration:</p>\n<pre class=\"code-block runnable\" data-code=\"total = 0&#10;for k in range(1, 101):&#10;    total += k&#10;print(total)     # Gauss's 5050&#10;\"><code class=\"hl\"><span class=\"n\">total</span> <span class=\"o\">=</span> <span class=\"mi\">0</span>\n<span class=\"k\">for</span> <span class=\"n\">k</span> <span class=\"ow\">in</span> <span class=\"nb\">range</span><span class=\"p\">(</span><span class=\"mi\">1</span><span class=\"p\">,</span> <span class=\"mi\">101</span><span class=\"p\">):</span>\n    <span class=\"n\">total</span> <span class=\"o\">+=</span> <span class=\"n\">k</span>\n<span class=\"nb\">print</span><span class=\"p\">(</span><span class=\"n\">total</span><span class=\"p\">)</span>     <span class=\"c1\"># Gauss's 5050</span>\n</code></pre>\n"
+  },
+  {
+   "kind": "exercise",
+   "id": "s01-l10/ex2"
+  },
+  {
+   "kind": "exercise",
+   "id": "s01-l10/ex3"
+  },
+  {
+   "kind": "exercise",
+   "id": "s01-l10/ex4"
+  },
+  {
+   "kind": "exercise",
+   "id": "s01-l10/ex5"
+  },
+  {
+   "kind": "html",
+   "html": "<h2>Recap</h2>\n<ul>\n<li><code>for i in range(...)</code> repeats a known number of times; the stop value is excluded.</li>\n<li><code>range(1, n + 1)</code> gives 1…n; a third argument is the step (can be negative).</li>\n<li>Accumulator: start at 0 (sums) or 1 (products), update in the loop, use after the loop.</li>\n<li>Use <code>while</code> when you don't know how many iterations you'll need; <code>for</code> when you do.</li>\n</ul>\n"
+  }
+ ],
+ "exercises": {
+  "s01-l10/ex1": {
+   "id": "s01-l10/ex1",
+   "localId": "ex1",
+   "type": "predict",
+   "title": "What does range produce?",
+   "concepts": [
+    "loop.for_range"
+   ],
+   "reviews": [
+    "print.sep_end"
+   ],
+   "optional": false,
+   "timeout": 10,
+   "seeds": 1,
+   "solutionAfter": 3,
+   "noSolution": false,
+   "prompt": "<p>What does this print?</p>\n",
+   "hints": [
+    "<p><code>end=&quot; &quot;</code> keeps printing on the same line; the empty <code>print()</code> then ends the line. The stop\nvalue is never included.</p>\n"
+   ],
+   "snippet": "for i in range(3):\n    print(i, end=\" \")\nprint()\nfor i in range(2, 11, 3):\n    print(i, end=\" \")\nprint()\nfor i in range(4, 0, -2):\n    print(i * i)\n",
+   "expected": "0 1 2 \n2 5 8 \n16\n4\n"
+  },
+  "s01-l10/ex2": {
+   "id": "s01-l10/ex2",
+   "localId": "ex2",
+   "type": "code",
+   "title": "Factorial",
+   "concepts": [
+    "loop.accumulator",
+    "loop.for_range"
+   ],
+   "reviews": [
+    "func.return"
+   ],
+   "optional": false,
+   "timeout": 10,
+   "seeds": 1,
+   "solutionAfter": 3,
+   "noSolution": false,
+   "prompt": "<p>Write <code>factorial(n)</code> that returns <span class=\"math inline\">n! = 1 \\times 2 \\times \\cdots \\times n</span> using a <code>for</code> loop.\nBy convention <span class=\"math inline\">0! = 1</span>.</p>\n",
+   "hints": [
+    "<p>Multiply <code>result</code> by each of 1, 2, …, n in turn. Which <code>range</code> gives exactly those numbers?</p>\n",
+    "<p><code>for k in range(1, n + 1): result *= k</code>. For n = 0 the loop runs zero times and 1 is returned.</p>\n"
+   ],
+   "files": {
+    "main.py": "def factorial(n):\n    result = 1\n    ...\n    return result\n"
+   },
+   "solution": {
+    "main.py": "def factorial(n):\n    result = 1\n    for k in range(1, n + 1):\n        result *= k\n    return result\n"
+   },
+   "readonly": [],
+   "entry": "main.py",
+   "tests": "@test(\"factorial(5) is 120\", visible=True)\ndef _():\n    expect_equal(factorial(5), 120, msg=\"factorial(5)\")\n\n@test(\"0! and 1! are 1\")\ndef _():\n    expect_equal(factorial(0), 1, msg=\"factorial(0)\")\n    expect_equal(factorial(1), 1, msg=\"factorial(1)\")\n\n@test(\"large values are exact\")\ndef _():\n    import math\n    expect_equal(factorial(25), math.factorial(25), msg=\"factorial(25)\")\n\n@test(\"uses a for loop (not math.factorial)\")\ndef _():\n    expect_uses(\"for\")\n    expect(not calls(\"math.factorial\"), \"Write the loop yourself.\")\n"
+  },
+  "s01-l10/ex3": {
+   "id": "s01-l10/ex3",
+   "localId": "ex3",
+   "type": "code",
+   "title": "The Basel problem",
+   "concepts": [
+    "loop.accumulator",
+    "loop.for_range"
+   ],
+   "reviews": [
+    "math.module"
+   ],
+   "optional": false,
+   "timeout": 10,
+   "seeds": 1,
+   "solutionAfter": 3,
+   "noSolution": false,
+   "prompt": "<p>Euler proved that <span class=\"math inline\">\\sum_{k=1}^{\\infty} \\frac{1}{k^2} = \\frac{\\pi^2}{6}</span>. Write\n<code>partial_sum(n)</code> that returns <span class=\"math inline\">\\sum_{k=1}^{n} \\frac{1}{k^2}</span>.</p>\n<p>Then, out of curiosity, compare <code>partial_sum(1000)</code> with <code>math.pi**2 / 6</code> using Run. The\nerror is about <span class=\"math inline\">1/n</span>.</p>\n",
+   "hints": [
+    "<p>An accumulator starting at 0; add <code>1 / k**2</code> for each k from 1 to n.</p>\n",
+    "<p><code>range(1, n + 1)</code>, because k starts at 1 (dividing by 0 would crash).</p>\n"
+   ],
+   "files": {
+    "main.py": "def partial_sum(n):\n    ...\n"
+   },
+   "solution": {
+    "main.py": "def partial_sum(n):\n    total = 0\n    for k in range(1, n + 1):\n        total += 1 / k**2\n    return total\n"
+   },
+   "readonly": [],
+   "entry": "main.py",
+   "tests": "import math\n@test(\"partial_sum(1) is 1\", visible=True)\ndef _():\n    expect_close(partial_sum(1), 1.0, msg=\"partial_sum(1)\")\n\n@test(\"partial_sum(3) is 1 + 1/4 + 1/9\")\ndef _():\n    expect_close(partial_sum(3), 1 + 1/4 + 1/9, msg=\"partial_sum(3)\")\n\n@test(\"approaches π²/6\")\ndef _():\n    s = partial_sum(10000)\n    expect(abs(s - math.pi**2 / 6) < 2e-4, f\"partial_sum(10000) = {s} should be within 0.0002 of π²/6.\")\n\n@test(\"partial_sum(0) is 0\")\ndef _():\n    expect_close(partial_sum(0), 0, msg=\"partial_sum(0)\")\n"
+  },
+  "s01-l10/ex4": {
+   "id": "s01-l10/ex4",
+   "localId": "ex4",
+   "type": "code",
+   "title": "Interest table",
+   "concepts": [
+    "loop.for_range"
+   ],
+   "reviews": [
+    "str.format_spec",
+    "market.compound"
+   ],
+   "optional": false,
+   "timeout": 10,
+   "seeds": 1,
+   "solutionAfter": 3,
+   "noSolution": false,
+   "prompt": "<p>Write <code>interest_table(principal, rate, years)</code> that <strong>prints</strong> one line per year showing the\nbalance at the end of that year, formatted with thousands separators and 2 decimals:</p>\n<pre class=\"code-block\"><code class=\"hl\">Year 1: 1,040.00\nYear 2: 1,081.60\nYear 3: 1,124.86\n</code></pre>\n<p>(That's <code>interest_table(1000, 0.04, 3)</code>.) It doesn't need to return anything.</p>\n",
+   "hints": [
+    "<p>Keep a <code>balance</code> that grows each year inside the loop; print it in the loop too.</p>\n",
+    "<p>The format spec for &quot;thousands separators, 2 decimals&quot; is <code>:,.2f</code>.</p>\n"
+   ],
+   "files": {
+    "main.py": "def interest_table(principal, rate, years):\n    ...\n"
+   },
+   "solution": {
+    "main.py": "def interest_table(principal, rate, years):\n    balance = principal\n    for year in range(1, years + 1):\n        balance *= 1 + rate\n        print(f\"Year {year}: {balance:,.2f}\")\n"
+   },
+   "readonly": [],
+   "entry": "main.py",
+   "tests": "@test(\"interest_table(1000, 0.04, 3)\", visible=True)\ndef _():\n    expect_output(output_of(interest_table, 1000, 0.04, 3), \"Year 1: 1,040.00\\nYear 2: 1,081.60\\nYear 3: 1,124.86\")\n\n@test(\"a bigger table\")\ndef _():\n    lines = output_of(interest_table, 25000, 0.1, 10).strip().split(\"\\n\")\n    expect(len(lines) == 10, f\"Expected 10 lines, got {len(lines)}.\")\n    expect_equal(lines[-1], f\"Year 10: {25000 * 1.1**10:,.2f}\", msg=\"Last line\")\n\n@test(\"zero years prints nothing\")\ndef _():\n    expect_output(output_of(interest_table, 1000, 0.05, 0), \"\")\n"
+  },
+  "s01-l10/ex5": {
+   "id": "s01-l10/ex5",
+   "localId": "ex5",
+   "type": "code",
+   "title": "π from an alternating series",
+   "concepts": [
+    "loop.accumulator"
+   ],
+   "reviews": [
+    "arith.power"
+   ],
+   "optional": true,
+   "timeout": 10,
+   "seeds": 1,
+   "solutionAfter": 3,
+   "noSolution": false,
+   "prompt": "<p>Leibniz: <span class=\"math inline\">\\pi = 4\\left(1 - \\frac{1}{3} + \\frac{1}{5} - \\frac{1}{7} + \\cdots\\right)\n= 4\\sum_{k=0}^{\\infty} \\frac{(-1)^k}{2k+1}</span>.</p>\n<p>Write <code>leibniz_pi(n)</code> that returns 4 times the sum of the first <code>n</code> terms (<span class=\"math inline\">k = 0, …, n-1</span>).\nHow many terms do you need for 3 correct decimals? (Try it with Run.)</p>\n",
+   "hints": [
+    "<p><code>(-1) ** k</code> alternates between 1 and −1. Mind the brackets: <code>-1 ** k</code> is <code>-(1 ** k)</code>!</p>\n",
+    "<p><code>range(n)</code> gives k = 0, …, n − 1.</p>\n"
+   ],
+   "files": {
+    "main.py": "def leibniz_pi(n):\n    ...\n"
+   },
+   "solution": {
+    "main.py": "def leibniz_pi(n):\n    total = 0\n    for k in range(n):\n        total += (-1) ** k / (2 * k + 1)\n    return 4 * total\n"
+   },
+   "readonly": [],
+   "entry": "main.py",
+   "tests": "import math\n@test(\"first terms\")\ndef _():\n    expect_close(leibniz_pi(1), 4.0, msg=\"leibniz_pi(1)\")\n    expect_close(leibniz_pi(2), 4 * (1 - 1/3), msg=\"leibniz_pi(2)\")\n\n@test(\"converges to π\")\ndef _():\n    expect(abs(leibniz_pi(10000) - math.pi) < 2e-4, \"leibniz_pi(10000) should be within 0.0002 of π.\")\n"
+  }
+ }
+}

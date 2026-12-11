@@ -79,6 +79,8 @@ export function buildQueue({ cards, exerciseIndex, max = 8 }) {
     if (covered.has(concept)) continue;
     const candidates = cards
       .filter((c) => c.concepts.includes(concept) && !usedCards.has(c.id))
+      // only cards whose every concept has been met in a lesson already
+      .filter((c) => c.concepts.every((k) => s.concepts[k]))
       .filter((c) => !s.cardsSeen[c.id] || store.daysBetween(s.cardsSeen[c.id], t) >= 2)
       .sort((a, b) => (s.cardsSeen[a.id] || "") < (s.cardsSeen[b.id] || "") ? -1 : 1);
     if (candidates.length) {

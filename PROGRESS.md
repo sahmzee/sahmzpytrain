@@ -5,12 +5,12 @@ _Last updated: 2026-12-11_
 ## Decisions made with the user
 - Session length 20–30 min → lessons of 3–5 exercises.
 - Fully offline: Pyodide, NumPy and matplotlib vendored, served by `python serve.py` (port 8765).
-- Code lives in the GitHub repo sahmzee/sahmzpytrain (private) and is pushed to main after every step.
+- Code lives in the GitHub repo sahmzee/sahmzpytrain (public) and is pushed to main after every step.
 - Stage 7 "Python on your own computer" sits before NumPy, after testing.
 
 ## Status
 - [x] Step 1: CURRICULUM.md and ARCHITECTURE.md written and approved by the user (2026-12-11).
-- [ ] Step 2: core engine + Stage 1
+- [x] Step 2: core engine + Stage 1 (2026-12-11)
   - [x] Part 1 — engine (2026-12-11)
     - Pyodide 314.0.8 vendored by `tools/vendor_pyodide.sh`: numpy 2.4.6, matplotlib 3.10.8, **real pytest 9.0.2** (no shim needed). 29 MB.
     - CodeMirror 6 bundle (444 KB) and KaTeX built in `tools/editor-bundle` (`npm install && npm run build`).
@@ -24,7 +24,12 @@ _Last updated: 2026-12-11_
     playground (multi-file). Exercise cards support code/fix/plot/tests/predict/mcq/check with gated hints.
     `tools/e2e/smoke.mjs` passes 12/12 (incl. Stop in ~50 ms, figures, persistence).
     Docs: README.md (for the learner), docs/AUTHORING.md (content guide), CLAUDE.md.
-  - [ ] Part 3 — Stage 1 content: L01–L08 done and validated (37 exercises). Still to do: L09–L12, P1 Dice Lab, checkpoint, `content/reviews/stage01.md`.
+  - [x] Part 3 — Stage 1 content (2026-12-11): lessons L01–L12, project P1 Dice Lab (5 parts),
+    Checkpoint 1 (10 items) = 72 exercises, plus 59 review cards in `content/reviews/stage01.md`
+    covering all 42 Stage 1 concepts (≥ 2 cards each). `tools/build.sh`: 131/131 valid in ~13 s.
+    Engine tweaks made while writing it: review cards are only offered once **every** concept on the
+    card has been learned (`srs.buildQueue`); `build_content.py` keeps computed predict outputs when a
+    snippet is unchanged; `validate.mjs` prints per-exercise timings.
 - [ ] Step 3: Stages 2–13, one at a time
 
 ## Hosting
@@ -43,9 +48,18 @@ _Last updated: 2026-12-11_
 `tools/build.sh` (needs `pip install markdown-it-py mdit-py-plugins pygments pyyaml` and Node 18+).
 
 ## Next action
-Step 2 Part 3: write Stage 1 lessons L02–L12, project P1 and the checkpoint, following
-CURRICULUM.md and docs/AUTHORING.md, plus review cards. Validate with `tools/build.sh`.
+Step 3, Stage 2 (Data structures): write `content/stage02-*/` (stage.yaml, lessons, project P2
+Random Walk Lab, checkpoint), add the new concepts to `content/concepts.yaml`, and write
+`content/reviews/stage02.md`. Follow CURRICULUM.md and docs/AUTHORING.md; validate with
+`tools/build.sh`; run `node tools/e2e/smoke.mjs`; update this file; commit and push.
 Recommended model: Sonnet, medium effort.
+
+## Lessons learned while authoring
+- A starter whose loop body is only `...` never ends: the learner's first Check hangs until the
+  time limit. Comment out the loop header in starters instead (see S01-L09 ex4).
+- Avoid examples that land exactly on a rounding tie (1000 × 1.05³ = 1157.625 prints 1,157.62).
+- Avoid predict snippets whose output has float noise (110.00000000000001) unless that's the point.
+- Pyodide in Node is fast (~0.1–0.5 s for 20 seeds × 20k trials), but keep tests well under 1 s in the browser.
 
 ## Known issues / ideas
 - Capstone workspace (zip download/upload) isn't built yet: planned before Stage 13.

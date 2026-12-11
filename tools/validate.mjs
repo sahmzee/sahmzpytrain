@@ -107,9 +107,11 @@ async function main() {
     const lesson = JSON.parse(readFileSync(p, "utf8"));
     for (const ex of Object.values(lesson.exercises)) {
       total++;
+      const te = Date.now();
       const problems = await validateExercise(py, ex);
-      if (problems.length) { failed++; console.log(`✘ ${ex.id} (${ex.type})\n    ` + problems.join("\n    ").replace(/\n/g, "\n    ")); }
-      else console.log(`✔ ${ex.id} (${ex.type})`);
+      const secs = ((Date.now() - te) / 1000).toFixed(1);
+      if (problems.length) { failed++; console.log(`✘ ${ex.id} (${ex.type}, ${secs} s)\n    ` + problems.join("\n    ").replace(/\n/g, "\n    ")); }
+      else console.log(`✔ ${ex.id} (${ex.type}, ${secs} s)`);
     }
     if (write) writeFileSync(p, JSON.stringify(lesson, null, 1));
   }

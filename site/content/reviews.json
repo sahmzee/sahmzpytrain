@@ -1,3 +1,1732 @@
 {
- "cards": []
+ "cards": [
+  {
+   "id": "r-s01/pr-sep",
+   "localId": "pr-sep",
+   "type": "predict",
+   "title": "print with sep and end",
+   "concepts": [
+    "print.basic",
+    "print.sep_end"
+   ],
+   "reviews": [],
+   "optional": false,
+   "timeout": 10,
+   "seeds": 1,
+   "solutionAfter": 3,
+   "noSolution": false,
+   "prompt": "",
+   "hints": [
+    "<p><code>sep</code> goes <strong>between</strong> the items; <code>end</code> replaces the newline at the end.</p>\n"
+   ],
+   "snippet": "print(\"a\", \"b\", \"c\", sep=\"\")\nprint(1, 2, end=\"!\")\nprint(3)\n",
+   "expected": "abc\n1 2!3\n",
+   "stage": 1
+  },
+  {
+   "id": "r-s01/pr-sep2",
+   "localId": "pr-sep2",
+   "type": "predict",
+   "title": "Joining with sep",
+   "concepts": [
+    "print.basic",
+    "print.sep_end",
+    "str.basics"
+   ],
+   "reviews": [],
+   "optional": false,
+   "timeout": 10,
+   "seeds": 1,
+   "solutionAfter": 3,
+   "noSolution": false,
+   "prompt": "",
+   "hints": [
+    "<p><code>print</code> separates items with <code>sep</code> (default a space) and ends with <code>end</code> (default <code>&quot;\\n&quot;</code>).</p>\n"
+   ],
+   "snippet": "print(\"2026\", \"12\", \"11\", sep=\"-\")\nprint(\"bid\", \"ask\", sep=\" / \", end=\" |\\n\")\nprint(\"x\" * 3, \"y\")\n",
+   "expected": "2026-12-11\nbid / ask |\nxxx y\n",
+   "stage": 1
+  },
+  {
+   "id": "r-s01/cm-1",
+   "localId": "cm-1",
+   "type": "mcq",
+   "title": "Comments",
+   "concepts": [
+    "comments",
+    "errors.syntax"
+   ],
+   "reviews": [],
+   "optional": false,
+   "timeout": 10,
+   "seeds": 1,
+   "solutionAfter": 3,
+   "noSolution": false,
+   "prompt": "<p>Which line is a <strong>comment</strong>, ignored by Python?</p>\n",
+   "hints": [
+    "<p>In Python, comments start with one particular character.</p>\n"
+   ],
+   "options": [
+    {
+     "html": "<p><code>print(&quot;# not ignored&quot;)</code></p>\n",
+     "correct": false,
+     "why": "<p>The <code>#</code> is inside a string here, so it's just a character, and the line runs.</p>\n"
+    },
+    {
+     "html": "<p><code># print(&quot;hello&quot;)</code></p>\n",
+     "correct": true,
+     "why": "<p>Yes: everything after a <code>#</code> that isn't inside a string is ignored.</p>\n"
+    },
+    {
+     "html": "<p><code>// print(&quot;hello&quot;)</code></p>\n",
+     "correct": false,
+     "why": "<p><code>//</code> starts a comment in some other languages; in Python it's floor division, and this is a syntax error.</p>\n"
+    },
+    {
+     "html": "<p><code>&quot;print('hello')&quot;</code></p>\n",
+     "correct": false,
+     "why": "<p>This is a string on its own: Python evaluates it and throws it away, but it isn't a comment.</p>\n"
+    }
+   ],
+   "multi": false,
+   "stage": 1
+  },
+  {
+   "id": "r-s01/cm-2",
+   "localId": "cm-2",
+   "type": "predict",
+   "title": "Hash inside a string",
+   "concepts": [
+    "comments",
+    "str.basics"
+   ],
+   "reviews": [],
+   "optional": false,
+   "timeout": 10,
+   "seeds": 1,
+   "solutionAfter": 3,
+   "noSolution": false,
+   "prompt": "",
+   "hints": [
+    "<p>A <code>#</code> inside quotes is part of the string; outside quotes it starts a comment.</p>\n"
+   ],
+   "snippet": "tag = \"#ABC\"   # the ticker tag\nprint(tag, len(tag))  # print(\"hidden\")\n",
+   "expected": "#ABC 4\n",
+   "stage": 1
+  },
+  {
+   "id": "r-s01/syn-1",
+   "localId": "syn-1",
+   "type": "fix",
+   "title": "Two syntax errors",
+   "concepts": [
+    "errors.syntax",
+    "if.basic"
+   ],
+   "reviews": [],
+   "optional": false,
+   "timeout": 10,
+   "seeds": 1,
+   "solutionAfter": 3,
+   "noSolution": false,
+   "prompt": "<p>This has <strong>two</strong> syntax errors. Read the error message (it names the line), fix one, run\nagain, fix the next.</p>\n",
+   "hints": [
+    "<p>Every <code>if</code> line ends with a certain character.</p>\n",
+    "<p>Count the brackets on the last line.</p>\n"
+   ],
+   "files": {
+    "main.py": "def check(price):\n    if price > 100\n        return \"high\"\n    return \"ok\"\n\nprint(check(120)\n"
+   },
+   "solution": {
+    "main.py": "def check(price):\n    if price > 100:\n        return \"high\"\n    return \"ok\"\n\nprint(check(120))\n"
+   },
+   "readonly": [],
+   "entry": "main.py",
+   "tests": "@test(\"check works\")\ndef _():\n    expect_equal(check(120), \"high\", msg=\"check(120)\")\n    expect_equal(check(80), \"ok\", msg=\"check(80)\")\n",
+   "stage": 1
+  },
+  {
+   "id": "r-s01/ar-1",
+   "localId": "ar-1",
+   "type": "predict",
+   "title": "Five operators",
+   "concepts": [
+    "arith.ops",
+    "arith.intdiv_mod",
+    "arith.power"
+   ],
+   "reviews": [],
+   "optional": false,
+   "timeout": 10,
+   "seeds": 1,
+   "solutionAfter": 3,
+   "noSolution": false,
+   "prompt": "",
+   "hints": [
+    "<p><code>/</code> always gives a float; <code>//</code> and <code>%</code> give the quotient and remainder; <code>**</code> is a power.</p>\n"
+   ],
+   "snippet": "print(7 / 2, 7 // 2, 7 % 2)\nprint(2 ** 10, 9 ** 0.5)\n",
+   "expected": "3.5 3 1\n1024 3.0\n",
+   "stage": 1
+  },
+  {
+   "id": "r-s01/ar-2",
+   "localId": "ar-2",
+   "type": "code",
+   "title": "Minutes to hours and minutes",
+   "concepts": [
+    "arith.intdiv_mod",
+    "func.multi_return"
+   ],
+   "reviews": [],
+   "optional": false,
+   "timeout": 10,
+   "seeds": 1,
+   "solutionAfter": 3,
+   "noSolution": false,
+   "prompt": "<p>Write <code>split_minutes(m)</code> that returns two values: the whole hours and the leftover minutes.\n<code>split_minutes(135)</code> returns <code>(2, 15)</code>.</p>\n",
+   "hints": [
+    "<p>Quotient and remainder after dividing by 60.</p>\n",
+    "<p><code>return a, b</code> returns two values.</p>\n"
+   ],
+   "files": {
+    "main.py": "def split_minutes(m):\n    ...\n"
+   },
+   "solution": {
+    "main.py": "def split_minutes(m):\n    return m // 60, m % 60\n"
+   },
+   "readonly": [],
+   "entry": "main.py",
+   "tests": "@test(\"examples\")\ndef _():\n    expect_equal(split_minutes(135), (2, 15), msg=\"split_minutes(135)\")\n    expect_equal(split_minutes(59), (0, 59), msg=\"split_minutes(59)\")\n    expect_equal(split_minutes(600), (10, 0), msg=\"split_minutes(600)\")\n",
+   "stage": 1
+  },
+  {
+   "id": "r-s01/pw-1",
+   "localId": "pw-1",
+   "type": "code",
+   "title": "Cube root",
+   "concepts": [
+    "arith.power",
+    "func.return"
+   ],
+   "reviews": [],
+   "optional": false,
+   "timeout": 10,
+   "seeds": 1,
+   "solutionAfter": 3,
+   "noSolution": false,
+   "prompt": "<p>Write <code>cube_root(x)</code> for <code>x &gt; 0</code> using <code>**</code> (no <code>math</code> module).</p>\n",
+   "hints": [
+    "<p>A cube root is a power with a fractional exponent.</p>\n",
+    "<p>Mind the brackets: <code>x ** 1 / 3</code> is <code>(x ** 1) / 3</code>.</p>\n"
+   ],
+   "files": {
+    "main.py": "def cube_root(x):\n    ...\n"
+   },
+   "solution": {
+    "main.py": "def cube_root(x):\n    return x ** (1 / 3)\n"
+   },
+   "readonly": [],
+   "entry": "main.py",
+   "tests": "@test(\"examples\")\ndef _():\n    expect_close(cube_root(27), 3, rel=1e-12, msg=\"cube_root(27)\")\n    expect_close(cube_root(2), 1.2599210498948732, rel=1e-12, msg=\"cube_root(2)\")\n",
+   "stage": 1
+  },
+  {
+   "id": "r-s01/prec-1",
+   "localId": "prec-1",
+   "type": "predict",
+   "title": "Who goes first?",
+   "concepts": [
+    "arith.precedence",
+    "arith.power"
+   ],
+   "reviews": [],
+   "optional": false,
+   "timeout": 10,
+   "seeds": 1,
+   "solutionAfter": 3,
+   "noSolution": false,
+   "prompt": "",
+   "hints": [
+    "<p><code>**</code> binds tighter than the unary minus, and it groups from the <strong>right</strong>.</p>\n"
+   ],
+   "snippet": "print(-2 ** 2, (-2) ** 2)\nprint(2 * 3 + 4, 2 * (3 + 4))\nprint(2 ** 3 ** 2)\n",
+   "expected": "-4 4\n10 14\n512\n",
+   "stage": 1
+  },
+  {
+   "id": "r-s01/prec-2",
+   "localId": "prec-2",
+   "type": "mcq",
+   "title": "Average of two prices",
+   "concepts": [
+    "arith.precedence",
+    "arith.ops"
+   ],
+   "reviews": [],
+   "optional": false,
+   "timeout": 10,
+   "seeds": 1,
+   "solutionAfter": 3,
+   "noSolution": false,
+   "prompt": "<p><code>a = 100</code> and <code>b = 102</code>. Which expression gives their average, 101?</p>\n",
+   "hints": [
+    "<p>Multiplication and division happen before addition.</p>\n"
+   ],
+   "options": [
+    {
+     "html": "<p><code>a + b / 2</code></p>\n",
+     "correct": false,
+     "why": "<p>Division happens first: this is 100 + 51 = 151.</p>\n"
+    },
+    {
+     "html": "<p><code>(a + b) / 2</code></p>\n",
+     "correct": true,
+     "why": "<p>Yes: the brackets force the addition first.</p>\n"
+    },
+    {
+     "html": "<p><code>a + b // 2</code></p>\n",
+     "correct": false,
+     "why": "<p><code>//</code> is still division, so it still happens before <code>+</code>: 151.</p>\n"
+    },
+    {
+     "html": "<p><code>(a + b) % 2</code></p>\n",
+     "correct": false,
+     "why": "<p>That's the remainder after dividing the sum by 2: 0.</p>\n"
+    }
+   ],
+   "multi": false,
+   "stage": 1
+  },
+  {
+   "id": "r-s01/fl-1",
+   "localId": "fl-1",
+   "type": "mcq",
+   "title": "Comparing floats",
+   "concepts": [
+    "float.imprecision",
+    "bool.compare"
+   ],
+   "reviews": [],
+   "optional": false,
+   "timeout": 10,
+   "seeds": 1,
+   "solutionAfter": 3,
+   "noSolution": false,
+   "prompt": "<p><code>0.1 + 0.2 == 0.3</code> is <code>False</code>. What's the right way to check that two floats are equal?</p>\n",
+   "hints": [
+    "<p>Floats are stored in binary and are usually very slightly off.</p>\n"
+   ],
+   "options": [
+    {
+     "html": "<p>Convert both to strings and compare those.</p>\n",
+     "correct": false,
+     "why": "<p><code>str(0.1 + 0.2)</code> is <code>'0.30000000000000004'</code>, so this fails too.</p>\n"
+    },
+    {
+     "html": "<p><code>math.isclose(0.1 + 0.2, 0.3)</code>, or <code>abs(x - y) &lt; 1e-9</code>.</p>\n",
+     "correct": true,
+     "why": "<p>Yes: compare up to a small tolerance.</p>\n"
+    },
+    {
+     "html": "<p>Use <code>===</code> instead of <code>==</code>.</p>\n",
+     "correct": false,
+     "why": "<p>Python has no <code>===</code> operator.</p>\n"
+    },
+    {
+     "html": "<p>Use <code>int()</code> on both sides.</p>\n",
+     "correct": false,
+     "why": "<p>That throws away the decimals: <code>int(0.3) == int(0.7)</code> is True!</p>\n"
+    }
+   ],
+   "multi": false,
+   "stage": 1
+  },
+  {
+   "id": "r-s01/fl-2",
+   "localId": "fl-2",
+   "type": "predict",
+   "title": "Rounding error",
+   "concepts": [
+    "float.imprecision",
+    "math.module"
+   ],
+   "reviews": [],
+   "optional": false,
+   "timeout": 10,
+   "seeds": 1,
+   "solutionAfter": 3,
+   "noSolution": false,
+   "prompt": "",
+   "hints": [
+    "<p><code>0.1</code> can't be stored exactly in binary, so small errors appear in sums and products.</p>\n"
+   ],
+   "snippet": "import math\nprint(0.1 * 3 == 0.3)\nprint(round(0.1 * 3, 10) == 0.3)\nprint(math.isclose(0.1 * 3, 0.3))\n",
+   "expected": "False\nTrue\nTrue\n",
+   "stage": 1
+  },
+  {
+   "id": "r-s01/mm-1",
+   "localId": "mm-1",
+   "type": "code",
+   "title": "Distance between points",
+   "concepts": [
+    "math.module",
+    "func.params"
+   ],
+   "reviews": [],
+   "optional": false,
+   "timeout": 10,
+   "seeds": 1,
+   "solutionAfter": 3,
+   "noSolution": false,
+   "prompt": "<p>Write <code>distance(x1, y1, x2, y2)</code> that returns the straight-line distance between two points,\nusing <code>math.sqrt</code>.</p>\n",
+   "hints": [
+    "<p>Pythagoras: <span class=\"math inline\">\\sqrt{(\\Delta x)^2 + (\\Delta y)^2}</span>.</p>\n",
+    "<p><code>math.sqrt(...)</code> of the sum of the two squared differences.</p>\n"
+   ],
+   "files": {
+    "main.py": "import math\n\ndef distance(x1, y1, x2, y2):\n    ...\n"
+   },
+   "solution": {
+    "main.py": "import math\n\ndef distance(x1, y1, x2, y2):\n    return math.sqrt((x2 - x1) ** 2 + (y2 - y1) ** 2)\n"
+   },
+   "readonly": [],
+   "entry": "main.py",
+   "tests": "@test(\"3-4-5 triangle\")\ndef _():\n    expect_close(distance(0, 0, 3, 4), 5.0, msg=\"distance(0, 0, 3, 4)\")\n    expect_close(distance(1, 1, 1, 1), 0.0, msg=\"distance(1, 1, 1, 1)\")\n    expect_close(distance(-1, 2, 2, -2), 5.0, msg=\"distance(-1, 2, 2, -2)\")\n",
+   "stage": 1
+  },
+  {
+   "id": "r-s01/va-1",
+   "localId": "va-1",
+   "type": "predict",
+   "title": "Trace the variables",
+   "concepts": [
+    "vars.assign",
+    "vars.augmented"
+   ],
+   "reviews": [],
+   "optional": false,
+   "timeout": 10,
+   "seeds": 1,
+   "solutionAfter": 3,
+   "noSolution": false,
+   "prompt": "",
+   "hints": [
+    "<p>Go line by line and write down the current value of each variable.</p>\n"
+   ],
+   "snippet": "cash = 100\nprice = 20\ncash -= price\nprice *= 2\ncash -= price\nprint(cash, price)\n",
+   "expected": "40 40\n",
+   "stage": 1
+  },
+  {
+   "id": "r-s01/va-2",
+   "localId": "va-2",
+   "type": "predict",
+   "title": "Augmented with an expression",
+   "concepts": [
+    "vars.augmented",
+    "arith.precedence"
+   ],
+   "reviews": [],
+   "optional": false,
+   "timeout": 10,
+   "seeds": 1,
+   "solutionAfter": 3,
+   "noSolution": false,
+   "prompt": "",
+   "hints": [
+    "<p><code>x *= expr</code> means <code>x = x * (expr)</code>: the whole right-hand side is worked out first.</p>\n"
+   ],
+   "snippet": "x = 3\nx *= x + 1\ny = 10\ny -= 2 * 3\nprint(x, y)\n",
+   "expected": "12 4\n",
+   "stage": 1
+  },
+  {
+   "id": "r-s01/sw-1",
+   "localId": "sw-1",
+   "type": "predict",
+   "title": "Swap",
+   "concepts": [
+    "vars.swap",
+    "vars.assign"
+   ],
+   "reviews": [],
+   "optional": false,
+   "timeout": 10,
+   "seeds": 1,
+   "solutionAfter": 3,
+   "noSolution": false,
+   "prompt": "",
+   "hints": [
+    "<p><code>a, b = b, a</code> swaps two variables in one step.</p>\n"
+   ],
+   "snippet": "bid, ask = 101, 99\nif bid > ask:\n    bid, ask = ask, bid\nprint(bid, ask)\n",
+   "expected": "99 101\n",
+   "stage": 1
+  },
+  {
+   "id": "r-s01/sw-2",
+   "localId": "sw-2",
+   "type": "fix",
+   "title": "Put them in order",
+   "concepts": [
+    "vars.swap",
+    "func.multi_return"
+   ],
+   "reviews": [],
+   "optional": false,
+   "timeout": 10,
+   "seeds": 1,
+   "solutionAfter": 3,
+   "noSolution": false,
+   "prompt": "<p><code>ordered(a, b)</code> should return the two numbers smallest first. It has <strong>one</strong> bug.</p>\n",
+   "hints": [
+    "<p>After <code>a = b</code>, what is the old value of <code>a</code>? Where did it go?</p>\n",
+    "<p>Python can swap in one line, without losing a value.</p>\n"
+   ],
+   "files": {
+    "main.py": "def ordered(a, b):\n    if a > b:\n        a = b\n        b = a\n    return a, b\n"
+   },
+   "solution": {
+    "main.py": "def ordered(a, b):\n    if a > b:\n        a, b = b, a\n    return a, b\n"
+   },
+   "readonly": [],
+   "entry": "main.py",
+   "tests": "@test(\"examples\")\ndef _():\n    expect_equal(ordered(5, 2), (2, 5), msg=\"ordered(5, 2)\")\n    expect_equal(ordered(1, 9), (1, 9), msg=\"ordered(1, 9)\")\n    expect_equal(ordered(4, 4), (4, 4), msg=\"ordered(4, 4)\")\n",
+   "stage": 1
+  },
+  {
+   "id": "r-s01/fd-1",
+   "localId": "fd-1",
+   "type": "code",
+   "title": "Area of a circle",
+   "concepts": [
+    "func.def",
+    "func.return",
+    "math.module"
+   ],
+   "reviews": [],
+   "optional": false,
+   "timeout": 10,
+   "seeds": 1,
+   "solutionAfter": 3,
+   "noSolution": false,
+   "prompt": "<p>Write <code>circle_area(r)</code> that returns <span class=\"math inline\">\\pi r^2</span>, using <code>math.pi</code>.</p>\n",
+   "hints": [
+    "<p><code>def name(parameter):</code> then an indented <code>return</code>.</p>\n",
+    "<p><code>math.pi * r ** 2</code></p>\n"
+   ],
+   "files": {
+    "main.py": "import math\n"
+   },
+   "solution": {
+    "main.py": "import math\n\ndef circle_area(r):\n    return math.pi * r ** 2\n"
+   },
+   "readonly": [],
+   "entry": "main.py",
+   "tests": "import math\n@test(\"examples\")\ndef _():\n    expect_close(circle_area(1), math.pi, msg=\"circle_area(1)\")\n    expect_close(circle_area(2.5), math.pi * 6.25, msg=\"circle_area(2.5)\")\n    expect_close(circle_area(0), 0, msg=\"circle_area(0)\")\n",
+   "stage": 1
+  },
+  {
+   "id": "r-s01/fd-2",
+   "localId": "fd-2",
+   "type": "fix",
+   "title": "Nothing comes back",
+   "concepts": [
+    "func.return",
+    "func.return_vs_print"
+   ],
+   "reviews": [],
+   "optional": false,
+   "timeout": 10,
+   "seeds": 1,
+   "solutionAfter": 3,
+   "noSolution": false,
+   "prompt": "<p><code>total = cost(3, 2.5)</code> gives <code>None</code>. Make <code>cost</code> return the value instead.</p>\n",
+   "hints": [
+    "<p><code>print</code> shows a value on the screen; something else hands it back to the caller.</p>\n",
+    "<p>Replace <code>print(...)</code> with <code>return ...</code>.</p>\n"
+   ],
+   "files": {
+    "main.py": "def cost(quantity, price):\n    print(quantity * price)\n\ntotal = cost(3, 2.5)\nprint(\"Total:\", total)\n"
+   },
+   "solution": {
+    "main.py": "def cost(quantity, price):\n    return quantity * price\n\ntotal = cost(3, 2.5)\nprint(\"Total:\", total)\n"
+   },
+   "readonly": [],
+   "entry": "main.py",
+   "tests": "@test(\"cost returns the value\")\ndef _():\n    expect_close(cost(3, 2.5), 7.5, msg=\"cost(3, 2.5)\")\n    expect_close(cost(10, 0.1), 1.0, msg=\"cost(10, 0.1)\")\n\n@test(\"prints only the total line\")\ndef _():\n    expect_output(printed(), \"Total: 7.5\")\n",
+   "stage": 1
+  },
+  {
+   "id": "r-s01/rvp-1",
+   "localId": "rvp-1",
+   "type": "predict",
+   "title": "Print, then return",
+   "concepts": [
+    "func.return_vs_print",
+    "func.def"
+   ],
+   "reviews": [],
+   "optional": false,
+   "timeout": 10,
+   "seeds": 1,
+   "solutionAfter": 3,
+   "noSolution": false,
+   "prompt": "",
+   "hints": [
+    "<p>Each <strong>call</strong> of <code>f</code> prints a line; the returned value is only printed if you print it.</p>\n"
+   ],
+   "snippet": "def f(x):\n    print(\"f got\", x)\n    return x + 1\n\ny = f(1)\nprint(y)\nprint(f(y))\n",
+   "expected": "f got 1\n2\nf got 2\n3\n",
+   "stage": 1
+  },
+  {
+   "id": "r-s01/par-1",
+   "localId": "par-1",
+   "type": "code",
+   "title": "Microprice",
+   "concepts": [
+    "func.params",
+    "market.bid_ask"
+   ],
+   "reviews": [],
+   "optional": false,
+   "timeout": 10,
+   "seeds": 1,
+   "solutionAfter": 3,
+   "noSolution": false,
+   "prompt": "<p>The <strong>microprice</strong> weights each side's price by the size on the <em>other</em> side:\n<div class=\"math inline\">\\frac{\\text{bid} \\times \\text{ask\\_size} + \\text{ask} \\times \\text{bid\\_size}}{\\text{bid\\_size} + \\text{ask\\_size}}</div>\n(If lots of buyers are waiting at the bid, the &quot;fair&quot; price leans towards the ask.)</p>\n<p>Write <code>microprice(bid, ask, bid_size, ask_size)</code>.</p>\n",
+   "hints": [
+    "<p>Four parameters, in the order given; translate the formula directly.</p>\n",
+    "<p>Bracket the whole numerator and the whole denominator.</p>\n"
+   ],
+   "files": {
+    "main.py": "def microprice(bid, ask, bid_size, ask_size):\n    ...\n"
+   },
+   "solution": {
+    "main.py": "def microprice(bid, ask, bid_size, ask_size):\n    return (bid * ask_size + ask * bid_size) / (bid_size + ask_size)\n"
+   },
+   "readonly": [],
+   "entry": "main.py",
+   "tests": "@test(\"equal sizes give the mid\")\ndef _():\n    expect_close(microprice(100, 102, 5, 5), 101.0, msg=\"microprice(100, 102, 5, 5)\")\n\n@test(\"leans towards the ask when the bid is bigger\")\ndef _():\n    expect_close(microprice(100, 102, 30, 10), 101.5, msg=\"microprice(100, 102, 30, 10)\")\n    expect_close(microprice(100, 102, 10, 30), 100.5, msg=\"microprice(100, 102, 10, 30)\")\n",
+   "stage": 1
+  },
+  {
+   "id": "r-s01/str-1",
+   "localId": "str-1",
+   "type": "predict",
+   "title": "String basics",
+   "concepts": [
+    "str.basics"
+   ],
+   "reviews": [],
+   "optional": false,
+   "timeout": 10,
+   "seeds": 1,
+   "solutionAfter": 3,
+   "noSolution": false,
+   "prompt": "",
+   "hints": [
+    "<p>Indexing starts at 0; <code>-1</code> is the last character.</p>\n"
+   ],
+   "snippet": "s = \"market\"\nprint(s[0], s[-1], len(s))\nprint(s.upper(), \"ab\" * 3)\n",
+   "expected": "m t 6\nMARKET ababab\n",
+   "stage": 1
+  },
+  {
+   "id": "r-s01/str-2",
+   "localId": "str-2",
+   "type": "code",
+   "title": "Initials",
+   "concepts": [
+    "str.basics",
+    "str.fstring"
+   ],
+   "reviews": [],
+   "optional": false,
+   "timeout": 10,
+   "seeds": 1,
+   "solutionAfter": 3,
+   "noSolution": false,
+   "prompt": "<p>Write <code>initials(first, last)</code> that returns e.g. <code>&quot;A.L.&quot;</code> for <code>(&quot;Ada&quot;, &quot;Lovelace&quot;)</code>.</p>\n",
+   "hints": [
+    "<p>The first character of a string <code>s</code> is <code>s[0]</code>.</p>\n",
+    "<p>An f-string can put both letters and the dots together.</p>\n"
+   ],
+   "files": {
+    "main.py": "def initials(first, last):\n    ...\n"
+   },
+   "solution": {
+    "main.py": "def initials(first, last):\n    return f\"{first[0]}.{last[0]}.\"\n"
+   },
+   "readonly": [],
+   "entry": "main.py",
+   "tests": "@test(\"examples\")\ndef _():\n    expect_equal(initials(\"Ada\", \"Lovelace\"), \"A.L.\", msg='initials(\"Ada\", \"Lovelace\")')\n    expect_equal(initials(\"carl\", \"gauss\"), \"c.g.\", msg='initials(\"carl\", \"gauss\")')\n",
+   "stage": 1
+  },
+  {
+   "id": "r-s01/fs-1",
+   "localId": "fs-1",
+   "type": "code",
+   "title": "PnL line",
+   "concepts": [
+    "str.fstring",
+    "str.format_spec"
+   ],
+   "reviews": [],
+   "optional": false,
+   "timeout": 10,
+   "seeds": 1,
+   "solutionAfter": 3,
+   "noSolution": false,
+   "prompt": "<p>Write <code>pnl_line(pnl)</code> that returns e.g. <code>&quot;PnL: +12.50&quot;</code> or <code>&quot;PnL: -3.10&quot;</code>: always a sign,\nalways 2 decimals.</p>\n",
+   "hints": [
+    "<p>A format spec goes after a colon inside the braces: <code>{value:spec}</code>.</p>\n",
+    "<p><code>+</code> forces a sign; <code>.2f</code> gives 2 decimals.</p>\n"
+   ],
+   "files": {
+    "main.py": "def pnl_line(pnl):\n    ...\n"
+   },
+   "solution": {
+    "main.py": "def pnl_line(pnl):\n    return f\"PnL: {pnl:+.2f}\"\n"
+   },
+   "readonly": [],
+   "entry": "main.py",
+   "tests": "@test(\"examples\")\ndef _():\n    expect_equal(pnl_line(12.5), \"PnL: +12.50\", msg=\"pnl_line(12.5)\")\n    expect_equal(pnl_line(-3.1), \"PnL: -3.10\", msg=\"pnl_line(-3.1)\")\n    expect_equal(pnl_line(0), \"PnL: +0.00\", msg=\"pnl_line(0)\")\n",
+   "stage": 1
+  },
+  {
+   "id": "r-s01/fmt-2",
+   "localId": "fmt-2",
+   "type": "predict",
+   "title": "Format specs",
+   "concepts": [
+    "str.format_spec"
+   ],
+   "reviews": [],
+   "optional": false,
+   "timeout": 10,
+   "seeds": 1,
+   "solutionAfter": 3,
+   "noSolution": false,
+   "prompt": "",
+   "hints": [
+    "<p><code>,</code> adds thousands separators, <code>%</code> multiplies by 100 and adds a percent sign, <code>03d</code> pads with\nzeros, <code>&gt;5</code> right-aligns in width 5.</p>\n"
+   ],
+   "snippet": "print(f\"{1234.5:,.1f}|{0.0731:.1%}|{7:03d}\")\nprint(f\"[{'ab':>5}]\")\n",
+   "expected": "1,234.5|7.3%|007\n[   ab]\n",
+   "stage": 1
+  },
+  {
+   "id": "r-s01/tc-1",
+   "localId": "tc-1",
+   "type": "predict",
+   "title": "Conversions",
+   "concepts": [
+    "types.convert"
+   ],
+   "reviews": [],
+   "optional": false,
+   "timeout": 10,
+   "seeds": 1,
+   "solutionAfter": 3,
+   "noSolution": false,
+   "prompt": "",
+   "hints": [
+    "<p><code>int()</code> of a float cuts off the decimals (it doesn't round). <code>+</code> on strings joins them.</p>\n"
+   ],
+   "snippet": "print(int(\"42\") + 1, float(\"2.5\") * 2)\nprint(str(3) + \"3\", int(7.9))\n",
+   "expected": "43 5.0\n33 7\n",
+   "stage": 1
+  },
+  {
+   "id": "r-s01/tc-2",
+   "localId": "tc-2",
+   "type": "fix",
+   "title": "Joining a number and a string",
+   "concepts": [
+    "types.convert",
+    "str.basics"
+   ],
+   "reviews": [],
+   "optional": false,
+   "timeout": 10,
+   "seeds": 1,
+   "solutionAfter": 3,
+   "noSolution": false,
+   "prompt": "<p><code>label(5)</code> should return <code>&quot;Total: 5&quot;</code>. It crashes; fix it.</p>\n",
+   "hints": [
+    "<p>Read the error: you can't use <code>+</code> between a string and a number.</p>\n",
+    "<p>Convert the number to a string first (or use an f-string).</p>\n"
+   ],
+   "files": {
+    "main.py": "def label(n):\n    return \"Total: \" + n\n"
+   },
+   "solution": {
+    "main.py": "def label(n):\n    return \"Total: \" + str(n)\n"
+   },
+   "readonly": [],
+   "entry": "main.py",
+   "tests": "@test(\"examples\")\ndef _():\n    expect_equal(label(5), \"Total: 5\", msg=\"label(5)\")\n    expect_equal(label(2.5), \"Total: 2.5\", msg=\"label(2.5)\")\n",
+   "stage": 1
+  },
+  {
+   "id": "r-s01/bc-1",
+   "localId": "bc-1",
+   "type": "predict",
+   "title": "Comparisons",
+   "concepts": [
+    "bool.compare"
+   ],
+   "reviews": [],
+   "optional": false,
+   "timeout": 10,
+   "seeds": 1,
+   "solutionAfter": 3,
+   "noSolution": false,
+   "prompt": "",
+   "hints": [
+    "<p><code>1 &lt; 3 &lt; 2</code> means <code>1 &lt; 3 and 3 &lt; 2</code>. Strings compare alphabetically. A number never equals a string.</p>\n"
+   ],
+   "snippet": "print(1 < 3 < 2, 3 == 3.0)\nprint(\"apple\" < \"banana\", 3 != \"3\")\n",
+   "expected": "False True\nTrue True\n",
+   "stage": 1
+  },
+  {
+   "id": "r-s01/bl-1",
+   "localId": "bl-1",
+   "type": "code",
+   "title": "A valid quote",
+   "concepts": [
+    "bool.logic",
+    "market.bid_ask"
+   ],
+   "reviews": [],
+   "optional": false,
+   "timeout": 10,
+   "seeds": 1,
+   "solutionAfter": 3,
+   "noSolution": false,
+   "prompt": "<p>A quote is valid if the bid is positive <strong>and</strong> the ask is strictly above the bid. Write\n<code>is_valid_quote(bid, ask)</code> that returns <code>True</code> or <code>False</code> (without <code>if</code>).</p>\n",
+   "hints": [
+    "<p>A comparison is already <code>True</code> or <code>False</code>, so you can return it directly.</p>\n",
+    "<p>Combine the two conditions with <code>and</code>.</p>\n"
+   ],
+   "files": {
+    "main.py": "def is_valid_quote(bid, ask):\n    ...\n"
+   },
+   "solution": {
+    "main.py": "def is_valid_quote(bid, ask):\n    return bid > 0 and ask > bid\n"
+   },
+   "readonly": [],
+   "entry": "main.py",
+   "tests": "@test(\"examples\")\ndef _():\n    expect_equal(is_valid_quote(99, 101), True, msg=\"is_valid_quote(99, 101)\")\n    expect_equal(is_valid_quote(101, 99), False, msg=\"is_valid_quote(101, 99)\")\n    expect_equal(is_valid_quote(100, 100), False, msg=\"is_valid_quote(100, 100)\")\n    expect_equal(is_valid_quote(0, 1), False, msg=\"is_valid_quote(0, 1)\")\n\n@test(\"no if needed\")\ndef _():\n    expect_not_uses(\"if\")\n",
+   "stage": 1
+  },
+  {
+   "id": "r-s01/bl-2",
+   "localId": "bl-2",
+   "type": "predict",
+   "title": "and, or, not",
+   "concepts": [
+    "bool.logic",
+    "bool.truthiness"
+   ],
+   "reviews": [],
+   "optional": false,
+   "timeout": 10,
+   "seeds": 1,
+   "solutionAfter": 3,
+   "noSolution": false,
+   "prompt": "",
+   "hints": [
+    "<p><code>or</code> returns the first truthy operand (or the last one); <code>and</code> returns the first falsy one (or the last).</p>\n"
+   ],
+   "snippet": "print(True and not False, False or 0)\nprint(0 or \"default\", 3 and 4)\n",
+   "expected": "True 0\ndefault 4\n",
+   "stage": 1
+  },
+  {
+   "id": "r-s01/tr-1",
+   "localId": "tr-1",
+   "type": "mcq",
+   "title": "Which is falsy?",
+   "concepts": [
+    "bool.truthiness"
+   ],
+   "reviews": [],
+   "optional": false,
+   "timeout": 10,
+   "seeds": 1,
+   "solutionAfter": 3,
+   "noSolution": false,
+   "prompt": "<p>Which value counts as <strong>false</strong> in an <code>if</code>?</p>\n",
+   "hints": [
+    "<p>Falsy means &quot;zero or empty&quot; (or <code>None</code>/<code>False</code>).</p>\n"
+   ],
+   "options": [
+    {
+     "html": "<p><code>&quot;0&quot;</code></p>\n",
+     "correct": false,
+     "why": "<p>It's a non-empty string (it contains the character 0), so it's truthy.</p>\n"
+    },
+    {
+     "html": "<p><code>-1</code></p>\n",
+     "correct": false,
+     "why": "<p>Every non-zero number is truthy.</p>\n"
+    },
+    {
+     "html": "<p><code>0.0</code></p>\n",
+     "correct": true,
+     "why": "<p>Yes: zero (int or float), empty strings and <code>None</code> are falsy.</p>\n"
+    },
+    {
+     "html": "<p><code>&quot; &quot;</code></p>\n",
+     "correct": false,
+     "why": "<p>A space is still a character, so the string isn't empty: truthy.</p>\n"
+    }
+   ],
+   "multi": false,
+   "stage": 1
+  },
+  {
+   "id": "r-s01/if-1",
+   "localId": "if-1",
+   "type": "code",
+   "title": "Sign",
+   "concepts": [
+    "if.basic",
+    "if.elif"
+   ],
+   "reviews": [],
+   "optional": false,
+   "timeout": 10,
+   "seeds": 1,
+   "solutionAfter": 3,
+   "noSolution": false,
+   "prompt": "<p>Write <code>sign(x)</code> that returns <code>1</code> for positive numbers, <code>-1</code> for negative ones and <code>0</code> for zero.</p>\n",
+   "hints": [
+    "<p>Three cases, so <code>if</code>, <code>elif</code>, <code>else</code>.</p>\n",
+    "<p>Return a different number in each branch.</p>\n"
+   ],
+   "files": {
+    "main.py": "def sign(x):\n    ...\n"
+   },
+   "solution": {
+    "main.py": "def sign(x):\n    if x > 0:\n        return 1\n    elif x < 0:\n        return -1\n    else:\n        return 0\n"
+   },
+   "readonly": [],
+   "entry": "main.py",
+   "tests": "@test(\"examples\")\ndef _():\n    for x, want in [(5, 1), (-0.1, -1), (0, 0), (1e-9, 1)]:\n        expect_equal(sign(x), want, msg=f\"sign({x})\")\n",
+   "stage": 1
+  },
+  {
+   "id": "r-s01/if-2",
+   "localId": "if-2",
+   "type": "fix",
+   "title": "Order of the elifs",
+   "concepts": [
+    "if.elif",
+    "bool.compare"
+   ],
+   "reviews": [],
+   "optional": false,
+   "timeout": 10,
+   "seeds": 1,
+   "solutionAfter": 3,
+   "noSolution": false,
+   "prompt": "<p><code>size_label(qty)</code> should give <code>&quot;large&quot;</code> for 1000 or more, <code>&quot;medium&quot;</code> for 100 or more and\n<code>&quot;small&quot;</code> otherwise. Every order comes out <code>&quot;medium&quot;</code> or <code>&quot;small&quot;</code>; fix it.</p>\n",
+   "hints": [
+    "<p>Python checks the branches from top to bottom and takes the <strong>first</strong> that's true. Which\nbranch does 5000 hit?</p>\n",
+    "<p>Test the most restrictive condition first.</p>\n"
+   ],
+   "files": {
+    "main.py": "def size_label(qty):\n    if qty >= 100:\n        return \"medium\"\n    elif qty >= 1000:\n        return \"large\"\n    else:\n        return \"small\"\n"
+   },
+   "solution": {
+    "main.py": "def size_label(qty):\n    if qty >= 1000:\n        return \"large\"\n    elif qty >= 100:\n        return \"medium\"\n    else:\n        return \"small\"\n"
+   },
+   "readonly": [],
+   "entry": "main.py",
+   "tests": "@test(\"examples\")\ndef _():\n    for q, want in [(5000, \"large\"), (1000, \"large\"), (999, \"medium\"), (100, \"medium\"), (99, \"small\")]:\n        expect_equal(size_label(q), want, msg=f\"size_label({q})\")\n",
+   "stage": 1
+  },
+  {
+   "id": "r-s01/def-1",
+   "localId": "def-1",
+   "type": "code",
+   "title": "Fee with a default rate",
+   "concepts": [
+    "func.defaults",
+    "func.params"
+   ],
+   "reviews": [],
+   "optional": false,
+   "timeout": 10,
+   "seeds": 1,
+   "solutionAfter": 3,
+   "noSolution": false,
+   "prompt": "<p>Write <code>fee(amount, rate=0.001)</code> that returns <code>amount * rate</code>. Callers can leave out the\nrate to get the default of 0.1%.</p>\n",
+   "hints": [
+    "<p>A default value goes in the <code>def</code> line.</p>\n",
+    "<p><code>def fee(amount, rate=0.001):</code></p>\n"
+   ],
+   "files": {
+    "main.py": "def fee(amount, rate):\n    ...\n"
+   },
+   "solution": {
+    "main.py": "def fee(amount, rate=0.001):\n    return amount * rate\n"
+   },
+   "readonly": [],
+   "entry": "main.py",
+   "tests": "@test(\"default rate\")\ndef _():\n    expect_close(fee(10000), 10.0, msg=\"fee(10000)\")\n\n@test(\"custom rate\")\ndef _():\n    expect_close(fee(10000, 0.005), 50.0, msg=\"fee(10000, 0.005)\")\n    expect_close(fee(200, rate=0.01), 2.0, msg=\"fee(200, rate=0.01)\")\n",
+   "stage": 1
+  },
+  {
+   "id": "r-s01/def-2",
+   "localId": "def-2",
+   "type": "predict",
+   "title": "Defaults and keywords",
+   "concepts": [
+    "func.defaults"
+   ],
+   "reviews": [],
+   "optional": false,
+   "timeout": 10,
+   "seeds": 1,
+   "solutionAfter": 3,
+   "noSolution": false,
+   "prompt": "",
+   "hints": [
+    "<p>Arguments you leave out take their default values; keyword arguments can be given in any order.</p>\n"
+   ],
+   "snippet": "def quote(price, spread=2, side=\"bid\"):\n    return f\"{side} {price - spread / 2 if side == 'bid' else price + spread / 2}\"\n\nprint(quote(100))\nprint(quote(100, side=\"ask\"))\nprint(quote(100, 4, \"ask\"))\n",
+   "expected": "bid 99.0\nask 101.0\nask 102.0\n",
+   "stage": 1
+  },
+  {
+   "id": "r-s01/mr-1",
+   "localId": "mr-1",
+   "type": "predict",
+   "title": "Returning two values",
+   "concepts": [
+    "func.multi_return"
+   ],
+   "reviews": [],
+   "optional": false,
+   "timeout": 10,
+   "seeds": 1,
+   "solutionAfter": 3,
+   "noSolution": false,
+   "prompt": "",
+   "hints": [
+    "<p><code>return x, y</code> returns a <strong>tuple</strong>, which you can unpack into two variables.</p>\n"
+   ],
+   "snippet": "def stats(a, b):\n    return a + b, a * b\n\ns, p = stats(3, 4)\nprint(s, p)\nprint(stats(1, 2))\n",
+   "expected": "7 12\n(3, 2)\n",
+   "stage": 1
+  },
+  {
+   "id": "r-s01/sc-1",
+   "localId": "sc-1",
+   "type": "predict",
+   "title": "Local or global?",
+   "concepts": [
+    "func.scope"
+   ],
+   "reviews": [],
+   "optional": false,
+   "timeout": 10,
+   "seeds": 1,
+   "solutionAfter": 3,
+   "noSolution": false,
+   "prompt": "",
+   "hints": [
+    "<p>Assigning to <code>rate</code> inside the function creates a new <strong>local</strong> variable; the outer one is untouched.</p>\n"
+   ],
+   "snippet": "rate = 0.05\ndef grow(x):\n    rate = 0.5\n    return x * (1 + rate)\n\nprint(grow(100), rate)\n",
+   "expected": "150.0 0.05\n",
+   "stage": 1
+  },
+  {
+   "id": "r-s01/sc-2",
+   "localId": "sc-2",
+   "type": "mcq",
+   "title": "Scope",
+   "concepts": [
+    "func.scope",
+    "vars.assign"
+   ],
+   "reviews": [],
+   "optional": false,
+   "timeout": 10,
+   "seeds": 1,
+   "solutionAfter": 3,
+   "noSolution": false,
+   "prompt": "<p>Inside a function you write <code>total = 5</code>. A variable <code>total</code> also exists outside. What happens\nto the outside one?</p>\n",
+   "hints": [
+    "<p>Think about the &quot;Local or global?&quot; examples from Functions II.</p>\n"
+   ],
+   "options": [
+    {
+     "html": "<p>Nothing: the function made its own local <code>total</code>.</p>\n",
+     "correct": true,
+     "why": "<p>Right: assignment inside a function creates a local variable.</p>\n"
+    },
+    {
+     "html": "<p>It becomes 5.</p>\n",
+     "correct": false,
+     "why": "<p>Only if you declare <code>global total</code>, which is rarely a good idea.</p>\n"
+    },
+    {
+     "html": "<p>Python raises an error because the name is already taken.</p>\n",
+     "correct": false,
+     "why": "<p>Different scopes can reuse the same name.</p>\n"
+    },
+    {
+     "html": "<p>Both variables are deleted.</p>\n",
+     "correct": false,
+     "why": "<p>Nothing is deleted.</p>\n"
+    }
+   ],
+   "multi": false,
+   "stage": 1
+  },
+  {
+   "id": "r-s01/comp-1",
+   "localId": "comp-1",
+   "type": "code",
+   "title": "Describe a move",
+   "concepts": [
+    "func.compose",
+    "str.format_spec",
+    "market.price_return"
+   ],
+   "reviews": [],
+   "optional": false,
+   "timeout": 10,
+   "seeds": 1,
+   "solutionAfter": 3,
+   "noSolution": false,
+   "prompt": "<p><code>simple_return</code> is given. Write <code>describe_move(old, new)</code> that <strong>uses it</strong> and returns e.g.\n<code>&quot;100.00 -&gt; 103.00 (+3.00%)&quot;</code>.</p>\n",
+   "hints": [
+    "<p>Call <code>simple_return(old, new)</code> and keep its result in a variable.</p>\n",
+    "<p><code>:+.2%</code> formats a fraction as a signed percentage with 2 decimals.</p>\n"
+   ],
+   "files": {
+    "main.py": "def simple_return(old, new):\n    return (new - old) / old\n\ndef describe_move(old, new):\n    ...\n"
+   },
+   "solution": {
+    "main.py": "def simple_return(old, new):\n    return (new - old) / old\n\ndef describe_move(old, new):\n    r = simple_return(old, new)\n    return f\"{old:.2f} -> {new:.2f} ({r:+.2%})\"\n"
+   },
+   "readonly": [],
+   "entry": "main.py",
+   "tests": "@test(\"examples\")\ndef _():\n    expect_equal(describe_move(100, 103), \"100.00 -> 103.00 (+3.00%)\", msg=\"describe_move(100, 103)\")\n    expect_equal(describe_move(50, 49), \"50.00 -> 49.00 (-2.00%)\", msg=\"describe_move(50, 49)\")\n\n@test(\"reuses simple_return\")\ndef _():\n    expect_calls(\"simple_return\")\n",
+   "stage": 1
+  },
+  {
+   "id": "r-s01/comp-2",
+   "localId": "comp-2",
+   "type": "predict",
+   "title": "Functions of functions",
+   "concepts": [
+    "func.compose"
+   ],
+   "reviews": [],
+   "optional": false,
+   "timeout": 10,
+   "seeds": 1,
+   "solutionAfter": 3,
+   "noSolution": false,
+   "prompt": "",
+   "hints": [
+    "<p>Work from the inside out: the innermost call happens first.</p>\n"
+   ],
+   "snippet": "def double(x):\n    return 2 * x\n\ndef inc(x):\n    return x + 1\n\nprint(double(inc(3)), inc(double(3)))\nprint(double(double(double(1))))\n",
+   "expected": "8 7\n8\n",
+   "stage": 1
+  },
+  {
+   "id": "r-s01/wh-1",
+   "localId": "wh-1",
+   "type": "code",
+   "title": "How many halvings?",
+   "concepts": [
+    "loop.while",
+    "loop.counter"
+   ],
+   "reviews": [],
+   "optional": false,
+   "timeout": 10,
+   "seeds": 1,
+   "solutionAfter": 3,
+   "noSolution": false,
+   "prompt": "<p>Write <code>halvings(x)</code> that returns how many times you must halve <code>x</code> until it is <strong>less\nthan 1</strong>. <code>halvings(10)</code> is 4 (10 → 5 → 2.5 → 1.25 → 0.625).</p>\n",
+   "hints": [
+    "<p>You don't know the number of steps in advance, so use <code>while</code>.</p>\n",
+    "<p>Loop while <code>x &gt;= 1</code>, halving and counting.</p>\n"
+   ],
+   "files": {
+    "main.py": "def halvings(x):\n    ...\n"
+   },
+   "solution": {
+    "main.py": "def halvings(x):\n    count = 0\n    while x >= 1:\n        x /= 2\n        count += 1\n    return count\n"
+   },
+   "readonly": [],
+   "entry": "main.py",
+   "tests": "@test(\"examples\")\ndef _():\n    for x, want in [(10, 4), (1, 1), (0.5, 0), (1024, 11)]:\n        expect_equal(halvings(x), want, msg=f\"halvings({x})\")\n",
+   "stage": 1
+  },
+  {
+   "id": "r-s01/wh-2",
+   "localId": "wh-2",
+   "type": "predict",
+   "title": "Trace a while loop",
+   "concepts": [
+    "loop.while",
+    "vars.augmented"
+   ],
+   "reviews": [],
+   "optional": false,
+   "timeout": 10,
+   "seeds": 1,
+   "solutionAfter": 3,
+   "noSolution": false,
+   "prompt": "",
+   "hints": [
+    "<p>Write down <code>n</code> after each pass: 1, 3, … and stop when it's no longer below 50.</p>\n"
+   ],
+   "snippet": "n = 1\nsteps = 0\nwhile n < 50:\n    n *= 3\n    steps += 1\nprint(n, steps)\n",
+   "expected": "81 4\n",
+   "stage": 1
+  },
+  {
+   "id": "r-s01/fr-1",
+   "localId": "fr-1",
+   "type": "predict",
+   "title": "Counting down",
+   "concepts": [
+    "loop.for_range"
+   ],
+   "reviews": [],
+   "optional": false,
+   "timeout": 10,
+   "seeds": 1,
+   "solutionAfter": 3,
+   "noSolution": false,
+   "prompt": "",
+   "hints": [
+    "<p>The stop value is never included, even when counting down.</p>\n"
+   ],
+   "snippet": "for i in range(10, 0, -3):\n    print(i, end=\" \")\nprint()\nprint(len(range(5, 20, 5)))\n",
+   "expected": "10 7 4 1 \n3\n",
+   "stage": 1
+  },
+  {
+   "id": "r-s01/ac-1",
+   "localId": "ac-1",
+   "type": "code",
+   "title": "Sum of squares",
+   "concepts": [
+    "loop.accumulator",
+    "loop.for_range"
+   ],
+   "reviews": [],
+   "optional": false,
+   "timeout": 10,
+   "seeds": 1,
+   "solutionAfter": 3,
+   "noSolution": false,
+   "prompt": "<p>Write <code>sum_of_squares(n)</code> returning <span class=\"math inline\">1^2 + 2^2 + \\cdots + n^2</span> with a loop.</p>\n",
+   "hints": [
+    "<p>Accumulator pattern: start at 0 and add each square.</p>\n",
+    "<p><code>range(1, n + 1)</code> gives 1 to n.</p>\n"
+   ],
+   "files": {
+    "main.py": "def sum_of_squares(n):\n    ...\n"
+   },
+   "solution": {
+    "main.py": "def sum_of_squares(n):\n    total = 0\n    for k in range(1, n + 1):\n        total += k ** 2\n    return total\n"
+   },
+   "readonly": [],
+   "entry": "main.py",
+   "tests": "@test(\"examples\")\ndef _():\n    for n in [0, 1, 3, 10, 100]:\n        expect_equal(sum_of_squares(n), n * (n + 1) * (2 * n + 1) // 6, msg=f\"sum_of_squares({n})\")\n\n@test(\"uses a loop\")\ndef _():\n    expect_uses(\"for\")\n",
+   "stage": 1
+  },
+  {
+   "id": "r-s01/ac-2",
+   "localId": "ac-2",
+   "type": "code",
+   "title": "Geometric sum",
+   "concepts": [
+    "loop.accumulator",
+    "arith.power"
+   ],
+   "reviews": [],
+   "optional": false,
+   "timeout": 10,
+   "seeds": 1,
+   "solutionAfter": 3,
+   "noSolution": false,
+   "prompt": "<p>Write <code>geometric_sum(r, n)</code> returning <span class=\"math inline\">\\sum_{k=0}^{n-1} r^k = 1 + r + \\cdots + r^{n-1}</span> with a loop.</p>\n",
+   "hints": [
+    "<p>Add <code>r ** k</code> for each k from 0 to n − 1.</p>\n",
+    "<p><code>range(n)</code> gives exactly 0 to n − 1.</p>\n"
+   ],
+   "files": {
+    "main.py": "def geometric_sum(r, n):\n    ...\n"
+   },
+   "solution": {
+    "main.py": "def geometric_sum(r, n):\n    total = 0\n    for k in range(n):\n        total += r ** k\n    return total\n"
+   },
+   "readonly": [],
+   "entry": "main.py",
+   "tests": "@test(\"examples\")\ndef _():\n    expect_close(geometric_sum(2, 4), 15, msg=\"geometric_sum(2, 4)\")\n    expect_close(geometric_sum(0.5, 50), 2.0, abs=1e-9, msg=\"geometric_sum(0.5, 50)\")\n    expect_close(geometric_sum(3, 0), 0, msg=\"geometric_sum(3, 0)\")\n",
+   "stage": 1
+  },
+  {
+   "id": "r-s01/ct-1",
+   "localId": "ct-1",
+   "type": "code",
+   "title": "Count multiples",
+   "concepts": [
+    "loop.counter",
+    "arith.intdiv_mod"
+   ],
+   "reviews": [],
+   "optional": false,
+   "timeout": 10,
+   "seeds": 1,
+   "solutionAfter": 3,
+   "noSolution": false,
+   "prompt": "<p>Write <code>count_multiples(n, k)</code> that counts the numbers from 1 to <code>n</code> divisible by <code>k</code>, using a\nloop and a counter.</p>\n",
+   "hints": [
+    "<p><code>i % k == 0</code> means <code>k</code> divides <code>i</code>.</p>\n",
+    "<p>Start a counter at 0 and add 1 for every match.</p>\n"
+   ],
+   "files": {
+    "main.py": "def count_multiples(n, k):\n    ...\n"
+   },
+   "solution": {
+    "main.py": "def count_multiples(n, k):\n    count = 0\n    for i in range(1, n + 1):\n        if i % k == 0:\n            count += 1\n    return count\n"
+   },
+   "readonly": [],
+   "entry": "main.py",
+   "tests": "@test(\"examples\")\ndef _():\n    for n, k in [(10, 3), (100, 7), (5, 6), (12, 1)]:\n        expect_equal(count_multiples(n, k), n // k, msg=f\"count_multiples({n}, {k})\")\n\n@test(\"uses a loop\")\ndef _():\n    expect_uses(\"for\")\n",
+   "stage": 1
+  },
+  {
+   "id": "r-s01/bk-1",
+   "localId": "bk-1",
+   "type": "predict",
+   "title": "break vs continue",
+   "concepts": [
+    "loop.break_continue"
+   ],
+   "reviews": [],
+   "optional": false,
+   "timeout": 10,
+   "seeds": 1,
+   "solutionAfter": 3,
+   "noSolution": false,
+   "prompt": "",
+   "hints": [
+    "<p><code>continue</code> skips just this iteration; <code>break</code> ends the whole loop.</p>\n"
+   ],
+   "snippet": "for n in range(10):\n    if n == 2:\n        continue\n    if n == 5:\n        break\n    print(n, end=\" \")\nprint()\n",
+   "expected": "0 1 3 4 \n",
+   "stage": 1
+  },
+  {
+   "id": "r-s01/bk-2",
+   "localId": "bk-2",
+   "type": "code",
+   "title": "Smallest divisor",
+   "concepts": [
+    "loop.break_continue",
+    "loop.counter"
+   ],
+   "reviews": [],
+   "optional": false,
+   "timeout": 10,
+   "seeds": 1,
+   "solutionAfter": 3,
+   "noSolution": false,
+   "prompt": "<p>Write <code>smallest_divisor(n)</code> for <code>n ≥ 2</code> that returns the smallest divisor greater than 1.\nStop as soon as you find it. (For a prime it's <code>n</code> itself.)</p>\n",
+   "hints": [
+    "<p>Try <code>d = 2, 3, 4, …</code> and stop at the first one that divides <code>n</code>.</p>\n",
+    "<p>A <code>return</code> inside a <code>for</code> loop, or a <code>while</code> loop that runs while <code>d</code> <em>doesn't</em> divide <code>n</code>.</p>\n"
+   ],
+   "files": {
+    "main.py": "def smallest_divisor(n):\n    ...\n"
+   },
+   "solution": {
+    "main.py": "def smallest_divisor(n):\n    d = 2\n    while n % d != 0:\n        d += 1\n    return d\n"
+   },
+   "readonly": [],
+   "entry": "main.py",
+   "tests": "@test(\"examples\")\ndef _():\n    for n, want in [(15, 3), (49, 7), (2, 2), (97, 97), (1000, 2)]:\n        expect_equal(smallest_divisor(n), want, msg=f\"smallest_divisor({n})\")\n",
+   "stage": 1
+  },
+  {
+   "id": "r-s01/ns-1",
+   "localId": "ns-1",
+   "type": "predict",
+   "title": "Nested loops",
+   "concepts": [
+    "loop.nested"
+   ],
+   "reviews": [],
+   "optional": false,
+   "timeout": 10,
+   "seeds": 1,
+   "solutionAfter": 3,
+   "noSolution": false,
+   "prompt": "",
+   "hints": [
+    "<p>The inner loop runs <code>i</code> times, for each <code>i</code> from 1 to 3.</p>\n"
+   ],
+   "snippet": "for i in range(1, 4):\n    line = \"\"\n    for j in range(i):\n        line += \"*\"\n    print(line)\n",
+   "expected": "*\n**\n***\n",
+   "stage": 1
+  },
+  {
+   "id": "r-s01/ns-2",
+   "localId": "ns-2",
+   "type": "code",
+   "title": "Even products",
+   "concepts": [
+    "loop.nested",
+    "loop.counter"
+   ],
+   "reviews": [],
+   "optional": false,
+   "timeout": 10,
+   "seeds": 1,
+   "solutionAfter": 3,
+   "noSolution": false,
+   "prompt": "<p>Two fair dice are rolled. Write <code>even_product_count()</code> that counts how many of the 36\noutcomes have an <strong>even</strong> product. (Bonus thought: what's that as a probability?)</p>\n",
+   "hints": [
+    "<p>Loop over every pair of faces, one loop inside another.</p>\n",
+    "<p>The product is even when <code>a * b % 2 == 0</code>.</p>\n"
+   ],
+   "files": {
+    "main.py": "def even_product_count():\n    ...\n"
+   },
+   "solution": {
+    "main.py": "def even_product_count():\n    count = 0\n    for a in range(1, 7):\n        for b in range(1, 7):\n            if a * b % 2 == 0:\n                count += 1\n    return count\n"
+   },
+   "readonly": [],
+   "entry": "main.py",
+   "tests": "@test(\"count\")\ndef _():\n    expect_equal(even_product_count(), 27, msg=\"even_product_count()\")\n",
+   "stage": 1
+  },
+  {
+   "id": "r-s01/rb-1",
+   "localId": "rb-1",
+   "type": "mcq",
+   "title": "randint",
+   "concepts": [
+    "random.basic"
+   ],
+   "reviews": [],
+   "optional": false,
+   "timeout": 10,
+   "seeds": 1,
+   "solutionAfter": 3,
+   "noSolution": false,
+   "prompt": "<p>What can <code>random.randint(1, 6)</code> return?</p>\n",
+   "hints": [
+    "<p>Think of a die.</p>\n"
+   ],
+   "options": [
+    {
+     "html": "<p>1, 2, 3, 4 or 5</p>\n",
+     "correct": false,
+     "why": "<p>Unlike <code>range</code>, <code>randint</code> <strong>includes</strong> its upper end.</p>\n"
+    },
+    {
+     "html": "<p>1, 2, 3, 4, 5 or 6</p>\n",
+     "correct": true,
+     "why": "<p>Right: both ends are included.</p>\n"
+    },
+    {
+     "html": "<p>Any number between 1 and 6, like 3.7</p>\n",
+     "correct": false,
+     "why": "<p>That's <code>random.uniform(1, 6)</code>; <code>randint</code> gives whole numbers.</p>\n"
+    },
+    {
+     "html": "<p>0, 1, 2, 3, 4, 5</p>\n",
+     "correct": false,
+     "why": "<p>It starts at the first argument, 1.</p>\n"
+    }
+   ],
+   "multi": false,
+   "stage": 1
+  },
+  {
+   "id": "r-s01/rb-2",
+   "localId": "rb-2",
+   "type": "code",
+   "title": "A random price",
+   "concepts": [
+    "random.basic",
+    "arith.ops"
+   ],
+   "reviews": [],
+   "optional": false,
+   "timeout": 10,
+   "seeds": 20,
+   "solutionAfter": 3,
+   "noSolution": false,
+   "prompt": "<p>Write <code>random_price(lo, hi)</code> that returns a uniformly random float in <code>[lo, hi)</code>, using only\n<code>random.random()</code>.</p>\n",
+   "hints": [
+    "<p><code>random.random()</code> is in <code>[0, 1)</code>. Stretch it to the width you need, then shift it.</p>\n",
+    "<p><code>lo + (hi - lo) * random.random()</code></p>\n"
+   ],
+   "files": {
+    "main.py": "import random\n\ndef random_price(lo, hi):\n    ...\n"
+   },
+   "solution": {
+    "main.py": "import random\n\ndef random_price(lo, hi):\n    return lo + (hi - lo) * random.random()\n"
+   },
+   "readonly": [],
+   "entry": "main.py",
+   "tests": "@test(\"stays in range\")\ndef _():\n    vals = [random_price(99, 101) for _ in range(2000)]\n    expect(min(vals) >= 99 and max(vals) < 101, f\"Values ranged from {min(vals):.3f} to {max(vals):.3f}; expected [99, 101).\")\n    expect(max(vals) - min(vals) > 1.9, \"The values should spread over the whole interval.\")\n\n@test(\"uniform: average in the middle\")\ndef _():\n    expect_mean_near([random_price(10, 20) for _ in range(4000)], 15, sigma=10 / 12 ** 0.5, msg=\"Mean of random_price(10, 20)\")\n",
+   "stage": 1
+  },
+  {
+   "id": "r-s01/sd-1",
+   "localId": "sd-1",
+   "type": "predict",
+   "title": "Same seed, same numbers",
+   "concepts": [
+    "random.seed"
+   ],
+   "reviews": [],
+   "optional": false,
+   "timeout": 10,
+   "seeds": 1,
+   "solutionAfter": 3,
+   "noSolution": false,
+   "prompt": "",
+   "hints": [
+    "<p>Re-seeding with the same value restarts the same sequence.</p>\n"
+   ],
+   "snippet": "import random\nrandom.seed(1)\na = random.random()\nb = random.random()\nrandom.seed(1)\nc = random.random()\nprint(a == c, a == b)\n",
+   "expected": "True False\n",
+   "stage": 1
+  },
+  {
+   "id": "r-s01/sd-2",
+   "localId": "sd-2",
+   "type": "code",
+   "title": "Reproducible dice",
+   "concepts": [
+    "random.seed",
+    "random.basic"
+   ],
+   "reviews": [],
+   "optional": false,
+   "timeout": 10,
+   "seeds": 1,
+   "solutionAfter": 3,
+   "noSolution": false,
+   "prompt": "<p>Write <code>dice_total(n, seed)</code> that seeds the generator with <code>seed</code>, rolls <code>n</code> dice and returns\nthe total. The same seed must always give the same total.</p>\n",
+   "hints": [
+    "<p>Seed first, then roll.</p>\n",
+    "<p><code>random.seed(seed)</code> at the top of the function, then an accumulator loop.</p>\n"
+   ],
+   "files": {
+    "main.py": "import random\n\ndef dice_total(n, seed):\n    ...\n"
+   },
+   "solution": {
+    "main.py": "import random\n\ndef dice_total(n, seed):\n    random.seed(seed)\n    total = 0\n    for _ in range(n):\n        total += random.randint(1, 6)\n    return total\n"
+   },
+   "readonly": [],
+   "entry": "main.py",
+   "tests": "@test(\"same seed, same total\")\ndef _():\n    for s in [0, 5, 123]:\n        expect(dice_total(20, s) == dice_total(20, s), f\"dice_total(20, {s}) changed between calls.\")\n\n@test(\"different seeds differ, totals are sensible\")\ndef _():\n    vals = [dice_total(20, s) for s in range(10)]\n    expect(len(set(vals)) > 1, \"Every seed gave the same total.\")\n    expect(all(20 <= v <= 120 for v in vals), f\"Totals of 20 dice must be between 20 and 120; got {vals}.\")\n",
+   "stage": 1
+  },
+  {
+   "id": "r-s01/pe-1",
+   "localId": "pe-1",
+   "type": "code",
+   "title": "P(sum of two dice > 8)",
+   "concepts": [
+    "prob.estimate"
+   ],
+   "reviews": [],
+   "optional": false,
+   "timeout": 10,
+   "seeds": 20,
+   "solutionAfter": 3,
+   "noSolution": false,
+   "prompt": "<p>Write <code>estimate_sum_above(threshold, trials)</code> that estimates the probability that two dice\nsum to <strong>more than</strong> <code>threshold</code>.</p>\n",
+   "hints": [
+    "<p>Count the trials where the event happens, divide by the number of trials.</p>\n",
+    "<p>Roll both dice inside the loop and compare their sum with <code>threshold</code>.</p>\n"
+   ],
+   "files": {
+    "main.py": "import random\n\ndef estimate_sum_above(threshold, trials):\n    ...\n"
+   },
+   "solution": {
+    "main.py": "import random\n\ndef estimate_sum_above(threshold, trials):\n    hits = 0\n    for _ in range(trials):\n        if random.randint(1, 6) + random.randint(1, 6) > threshold:\n            hits += 1\n    return hits / trials\n"
+   },
+   "readonly": [],
+   "entry": "main.py",
+   "tests": "@test(\"close to 10/36 for threshold 8\")\ndef _():\n    n, p = 10000, 10 / 36\n    est = estimate_sum_above(8, n)\n    expect(abs(est - p) < 4.5 * (p * (1 - p) / n) ** 0.5, f\"estimate_sum_above(8, {n}) = {est:.4f}; expected about {p:.4f}.\")\n\n@test(\"extremes\")\ndef _():\n    expect_equal(estimate_sum_above(12, 500), 0.0, msg=\"estimate_sum_above(12, 500)\")\n    expect_equal(estimate_sum_above(1, 500), 1.0, msg=\"estimate_sum_above(1, 500)\")\n",
+   "stage": 1
+  },
+  {
+   "id": "r-s01/pe-2",
+   "localId": "pe-2",
+   "type": "mcq",
+   "title": "How many trials?",
+   "concepts": [
+    "prob.estimate"
+   ],
+   "reviews": [],
+   "optional": false,
+   "timeout": 10,
+   "seeds": 1,
+   "solutionAfter": 3,
+   "noSolution": false,
+   "prompt": "<p>A simulation with 1,000 trials estimates a probability with a typical error of about 0.015.\nRoughly how many trials do you need for an error of about 0.0015?</p>\n",
+   "hints": [
+    "<p>The standard error is <span class=\"math inline\">\\sqrt{p(1-p)/n}</span>.</p>\n"
+   ],
+   "options": [
+    {
+     "html": "<p>10,000</p>\n",
+     "correct": false,
+     "why": "<p>10× more trials only shrinks the error by <span class=\"math inline\">\\sqrt{10} \\approx 3.2</span>.</p>\n"
+    },
+    {
+     "html": "<p>100,000</p>\n",
+     "correct": true,
+     "why": "<p>Yes: error ∝ <span class=\"math inline\">1/\\sqrt{n}</span>, so 10× smaller error needs 100× more trials.</p>\n"
+    },
+    {
+     "html": "<p>1,000,000</p>\n",
+     "correct": false,
+     "why": "<p>That's 1000× more trials, giving about 32× smaller error: more than needed.</p>\n"
+    },
+    {
+     "html": "<p>2,000</p>\n",
+     "correct": false,
+     "why": "<p>Doubling the trials only shrinks the error by about 1.4×.</p>\n"
+    }
+   ],
+   "multi": false,
+   "stage": 1
+  },
+  {
+   "id": "r-s01/mk-ret",
+   "localId": "mk-ret",
+   "type": "code",
+   "title": "Two days of returns",
+   "concepts": [
+    "market.price_return",
+    "market.compound"
+   ],
+   "reviews": [],
+   "optional": false,
+   "timeout": 10,
+   "seeds": 1,
+   "solutionAfter": 3,
+   "noSolution": false,
+   "prompt": "<p>A stock returns <code>r1</code> on day 1 and <code>r2</code> on day 2 (as fractions, e.g. 0.1 for +10%). Write\n<code>two_day_return(r1, r2)</code> that returns the <strong>total</strong> return over the two days.\n(Careful: +10% then −10% is not 0%.)</p>\n",
+   "hints": [
+    "<p>Follow £1: after day 1 it's <code>1 + r1</code>, and after day 2 that grows by <code>1 + r2</code>.</p>\n",
+    "<p>Multiply the growth factors, then subtract 1.</p>\n"
+   ],
+   "files": {
+    "main.py": "def two_day_return(r1, r2):\n    ...\n"
+   },
+   "solution": {
+    "main.py": "def two_day_return(r1, r2):\n    return (1 + r1) * (1 + r2) - 1\n"
+   },
+   "readonly": [],
+   "entry": "main.py",
+   "tests": "@test(\"examples\")\ndef _():\n    expect_close(two_day_return(0.1, -0.1), -0.01, msg=\"two_day_return(0.1, -0.1)\")\n    expect_close(two_day_return(0.05, 0.05), 0.1025, msg=\"two_day_return(0.05, 0.05)\")\n    expect_close(two_day_return(0, 0), 0, msg=\"two_day_return(0, 0)\")\n",
+   "stage": 1
+  },
+  {
+   "id": "r-s01/mk-comp",
+   "localId": "mk-comp",
+   "type": "code",
+   "title": "Future value",
+   "concepts": [
+    "market.compound",
+    "arith.power"
+   ],
+   "reviews": [],
+   "optional": false,
+   "timeout": 10,
+   "seeds": 1,
+   "solutionAfter": 3,
+   "noSolution": false,
+   "prompt": "<p>Write <code>future_value(p, r, years)</code>: <code>p</code> invested at annual rate <code>r</code>, compounded yearly, for\n<code>years</code> years. No loop: use <code>**</code>.</p>\n",
+   "hints": [
+    "<p>Each year multiplies the amount by the same factor.</p>\n",
+    "<p><span class=\"math inline\">p(1 + r)^{n}</span></p>\n"
+   ],
+   "files": {
+    "main.py": "def future_value(p, r, years):\n    ...\n"
+   },
+   "solution": {
+    "main.py": "def future_value(p, r, years):\n    return p * (1 + r) ** years\n"
+   },
+   "readonly": [],
+   "entry": "main.py",
+   "tests": "@test(\"examples\")\ndef _():\n    expect_close(future_value(1000, 0.05, 3), 1157.625, msg=\"future_value(1000, 0.05, 3)\")\n    expect_close(future_value(500, 0.1, 0), 500, msg=\"future_value(500, 0.1, 0)\")\n\n@test(\"no loop\")\ndef _():\n    expect_not_uses(\"for\", \"while\")\n",
+   "stage": 1
+  },
+  {
+   "id": "r-s01/mk-ba",
+   "localId": "mk-ba",
+   "type": "mcq",
+   "title": "Bid or ask?",
+   "concepts": [
+    "market.bid_ask"
+   ],
+   "reviews": [],
+   "optional": false,
+   "timeout": 10,
+   "seeds": 1,
+   "solutionAfter": 3,
+   "noSolution": false,
+   "prompt": "<p>A stock is quoted <strong>99.98 / 100.02</strong> (bid / ask). You want to <strong>buy</strong> one share right now.\nWhat do you pay?</p>\n",
+   "hints": [
+    "<p>The ask is the price sellers are asking for.</p>\n"
+   ],
+   "options": [
+    {
+     "html": "<p>99.98</p>\n",
+     "correct": false,
+     "why": "<p>That's the bid: what a buyer is <em>offering</em>. If you sell now, you receive it.</p>\n"
+    },
+    {
+     "html": "<p>100.02</p>\n",
+     "correct": true,
+     "why": "<p>Yes: buying immediately means paying the ask, the lowest price a seller will accept.</p>\n"
+    },
+    {
+     "html": "<p>100.00</p>\n",
+     "correct": false,
+     "why": "<p>That's the mid-price, a useful reference, but nobody is selling there.</p>\n"
+    },
+    {
+     "html": "<p>0.04</p>\n",
+     "correct": false,
+     "why": "<p>That's the spread, the cost of buying and immediately selling again.</p>\n"
+    }
+   ],
+   "multi": false,
+   "stage": 1
+  }
+ ]
 }

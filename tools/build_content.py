@@ -402,6 +402,25 @@ def build():
         sys.exit(1)
 
     (OUT / "lessons").mkdir(parents=True, exist_ok=True)
+    # Keep predict outputs already computed by validate.mjs when the snippet is unchanged, so a
+    # rebuild doesn't blank them until the next (slow) validation.
+    previous = {}
+    for old in (OUT / "lessons").glob("*.json"):
+        try:
+            previous.update(json.loads(old.read_text())["exercises"])
+        except (ValueError, KeyError):
+            pass
+    rp = OUT / "reviews.json"
+    if rp.exists():
+        try:
+            previous.update({c["id"]: c for c in json.loads(rp.read_text())["cards"]})
+        except (ValueError, KeyError):
+            pass
+    all_new = [ex for l in lessons_out.values() for ex in l["exercises"].values()] + reviews
+    for ex in all_new:
+        prev = previous.get(ex["id"])
+        if ex["type"] == "predict" and prev and prev.get("snippet") == ex.get("snippet") and prev.get("expected") is not None:
+            ex["expected"] = prev["expected"]
     for old in (OUT / "lessons").glob("*.json"):
         if old.stem not in lessons_out:
             old.unlink()

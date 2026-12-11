@@ -1,0 +1,209 @@
+{
+ "id": "s01-p1",
+ "title": "Project: Dice Lab",
+ "stage": 1,
+ "kind": "project",
+ "minutes": 40,
+ "concepts": [
+  "random.basic",
+  "random.seed",
+  "prob.estimate",
+  "loop.nested",
+  "loop.accumulator"
+ ],
+ "blocks": [
+  {
+   "kind": "html",
+   "html": "<h2>What you'll build</h2>\n<p>A small <strong>dice laboratory</strong>: it rolls dice, works out exact probabilities by counting, estimates\nthe same probabilities by simulation, and prints a table showing the estimate homing in on\nthe truth as the number of trials grows.</p>\n<p>This is the <strong>first rung of the ladder</strong> to the market-making simulator. Every simulator in\nthis course works the same way: a random process, run many times, compared with what theory says.</p>\n<p>Each part builds on the previous one. Your earlier functions are copied into the starter for you.\nHints are there if you get stuck, but the solutions unlock later than in lessons: this is\nyour chance to put it together yourself.</p>\n"
+  },
+  {
+   "kind": "exercise",
+   "id": "s01-p1/part1"
+  },
+  {
+   "kind": "exercise",
+   "id": "s01-p1/part2"
+  },
+  {
+   "kind": "exercise",
+   "id": "s01-p1/part3"
+  },
+  {
+   "kind": "exercise",
+   "id": "s01-p1/part4"
+  },
+  {
+   "kind": "exercise",
+   "id": "s01-p1/part5"
+  },
+  {
+   "kind": "html",
+   "html": "<h2>What you built</h2>\n<ul>\n<li><code>roll_dice</code>: a <strong>random process</strong> (the thing a simulator simulates).</li>\n<li><code>exact_probability</code>: the <strong>theory</strong>, by exhaustive counting.</li>\n<li><code>estimate_probability</code>: a <strong>Monte Carlo estimate</strong>, reproducible thanks to the seed.</li>\n<li><code>convergence_table</code>: evidence that the estimate converges, with error ∝ <span class=\"math inline\">1/\\sqrt{n}</span>.</li>\n</ul>\n<p>Later you'll swap the dice for price moves, and the probabilities for profits and losses, but\nthe shape of the program stays the same.</p>\n"
+  }
+ ],
+ "exercises": {
+  "s01-p1/part1": {
+   "id": "s01-p1/part1",
+   "localId": "part1",
+   "type": "code",
+   "title": "Part 1: roll some dice",
+   "concepts": [
+    "random.basic",
+    "loop.accumulator"
+   ],
+   "reviews": [
+    "func.params",
+    "loop.for_range"
+   ],
+   "optional": false,
+   "timeout": 10,
+   "seeds": 20,
+   "solutionAfter": 5,
+   "noSolution": false,
+   "prompt": "<p>Write <code>roll_dice(n)</code> that rolls <code>n</code> fair six-sided dice and returns their <strong>total</strong>.</p>\n",
+   "hints": [
+    "<p>An accumulator: start the total at 0 and add one die roll per iteration.</p>\n",
+    "<p>Loop <code>n</code> times with <code>for _ in range(n):</code> and add <code>random.randint(1, 6)</code> each time.</p>\n"
+   ],
+   "files": {
+    "main.py": "import random\n\ndef roll_dice(n):\n    ...\n"
+   },
+   "solution": {
+    "main.py": "import random\n\ndef roll_dice(n):\n    total = 0\n    for _ in range(n):\n        total += random.randint(1, 6)\n    return total\n"
+   },
+   "readonly": [],
+   "entry": "main.py",
+   "tests": "@test(\"one die gives 1–6\", visible=True)\ndef _():\n    seen = set(roll_dice(1) for _ in range(500))\n    expect(seen == {1, 2, 3, 4, 5, 6}, f\"roll_dice(1) gave these values in 500 rolls: {sorted(seen)}; expected exactly 1 to 6.\")\n\n@test(\"three dice give totals from 3 to 18\")\ndef _():\n    vals = [roll_dice(3) for _ in range(3000)]\n    expect(min(vals) >= 3 and max(vals) <= 18, f\"roll_dice(3) gave totals from {min(vals)} to {max(vals)}.\")\n    expect(len(set(vals)) >= 14, \"roll_dice(3) should reach almost every total from 3 to 18 in 3000 rolls.\")\n\n@test(\"the average of n dice is 3.5n\")\ndef _():\n    expect_mean_near([roll_dice(4) for _ in range(3000)], 14, sigma=(4 * 35 / 12) ** 0.5, msg=\"Mean of roll_dice(4)\")\n\n@test(\"zero dice total 0\")\ndef _():\n    expect_equal(roll_dice(0), 0, msg=\"roll_dice(0)\")\n"
+  },
+  "s01-p1/part2": {
+   "id": "s01-p1/part2",
+   "localId": "part2",
+   "type": "code",
+   "title": "Part 2: exact probabilities by counting",
+   "concepts": [
+    "loop.nested",
+    "loop.counter"
+   ],
+   "reviews": [
+    "arith.ops",
+    "func.return"
+   ],
+   "optional": false,
+   "timeout": 10,
+   "seeds": 1,
+   "solutionAfter": 5,
+   "noSolution": false,
+   "prompt": "<p>Now the theory. When <strong>three</strong> dice are rolled there are <span class=\"math inline\">6^3 = 216</span> equally likely outcomes.</p>\n<p>Write <code>exact_probability(total)</code> that returns the exact probability that <strong>three</strong> dice add up\nto <code>total</code>, by counting the outcomes with three nested loops and dividing by 216.</p>\n<p>(For example, a total of 3 needs (1, 1, 1): probability 1/216.)</p>\n",
+   "hints": [
+    "<p>Exactly like &quot;Ways to roll a total&quot; from the Loop patterns lesson, with a third die. The\ninnermost line runs 216 times.</p>\n",
+    "<p>Three nested <code>for</code> loops over <code>range(1, 7)</code>; count the combinations whose sum is <code>total</code>;\nreturn <code>count / 216</code>.</p>\n"
+   ],
+   "files": {
+    "main.py": "def exact_probability(total):\n    ...\n"
+   },
+   "solution": {
+    "main.py": "def exact_probability(total):\n    count = 0\n    for a in range(1, 7):\n        for b in range(1, 7):\n            for c in range(1, 7):\n                if a + b + c == total:\n                    count += 1\n    return count / 216\n"
+   },
+   "readonly": [],
+   "entry": "main.py",
+   "tests": "@test(\"a total of 3 has probability 1/216\", visible=True)\ndef _():\n    expect_close(exact_probability(3), 1 / 216, msg=\"exact_probability(3)\")\n\n@test(\"10 and 11 are the most likely totals (27/216 each)\")\ndef _():\n    expect_close(exact_probability(10), 27 / 216, msg=\"exact_probability(10)\")\n    expect_close(exact_probability(11), 27 / 216, msg=\"exact_probability(11)\")\n\n@test(\"all the probabilities add up to 1\")\ndef _():\n    s = 0\n    for t in range(3, 19):\n        s += exact_probability(t)\n    expect_close(s, 1.0, msg=\"Sum of exact_probability(t) for t = 3..18\")\n\n@test(\"impossible totals have probability 0\")\ndef _():\n    expect_close(exact_probability(2), 0, msg=\"exact_probability(2)\")\n    expect_close(exact_probability(19), 0, msg=\"exact_probability(19)\")\n\n@test(\"counts exactly, without randomness\")\ndef _():\n    expect(not uses(\"import\") and \"random\" not in source(), \"This part is pure counting: no random numbers needed.\")\n"
+  },
+  "s01-p1/part3": {
+   "id": "s01-p1/part3",
+   "localId": "part3",
+   "type": "code",
+   "title": "Part 3: estimate by simulation (reproducibly)",
+   "concepts": [
+    "prob.estimate",
+    "random.seed"
+   ],
+   "reviews": [
+    "loop.counter"
+   ],
+   "optional": false,
+   "timeout": 20,
+   "seeds": 5,
+   "solutionAfter": 5,
+   "noSolution": false,
+   "prompt": "<p>Write <code>estimate_probability(total, trials, seed)</code> that:</p>\n<ol>\n<li>seeds the random generator with <code>seed</code>,</li>\n<li>rolls three dice (with your <code>roll_dice</code>) <code>trials</code> times,</li>\n<li>returns the <strong>fraction</strong> of rolls whose total equals <code>total</code>.</li>\n</ol>\n<p>Because of the seed, calling it twice with the same arguments must give exactly the same answer.</p>\n",
+   "hints": [
+    "<p>The first line inside the function is <code>random.seed(seed)</code>. The rest is the counting pattern\nfrom &quot;Estimate P(heads)&quot;.</p>\n",
+    "<p>Loop <code>trials</code> times; each time, compare <code>roll_dice(3)</code> with <code>total</code> and count the matches.</p>\n"
+   ],
+   "files": {
+    "main.py": "import random\n\ndef roll_dice(n):\n    total = 0\n    for _ in range(n):\n        total += random.randint(1, 6)\n    return total\n\ndef estimate_probability(total, trials, seed):\n    ...\n"
+   },
+   "solution": {
+    "main.py": "import random\n\ndef roll_dice(n):\n    total = 0\n    for _ in range(n):\n        total += random.randint(1, 6)\n    return total\n\ndef estimate_probability(total, trials, seed):\n    random.seed(seed)\n    hits = 0\n    for _ in range(trials):\n        if roll_dice(3) == total:\n            hits += 1\n    return hits / trials\n"
+   },
+   "readonly": [],
+   "entry": "main.py",
+   "tests": "@test(\"returns a fraction\", visible=True)\ndef _():\n    p = estimate_probability(10, 1000, seed=1)\n    expect(isinstance(p, float) and 0 <= p <= 1, f\"estimate_probability(10, 1000, seed=1) returned {p!r}; expected a fraction between 0 and 1.\")\n\n@test(\"same seed, same answer\")\ndef _():\n    a = estimate_probability(10, 2000, seed=42)\n    b = estimate_probability(10, 2000, seed=42)\n    expect(a == b, f\"Two calls with seed=42 gave {a} and {b}. Seed the generator inside the function, before rolling.\")\n\n@test(\"different seeds, different answers\")\ndef _():\n    vals = set(estimate_probability(10, 500, seed=s) for s in range(8))\n    expect(len(vals) > 1, \"Every seed gave the same answer: is the seed actually used?\")\n\n@test(\"close to the exact answer 27/216 = 0.125\")\ndef _():\n    n = 20000\n    p = estimate_probability(10, n, seed=7)\n    se = (0.125 * 0.875 / n) ** 0.5\n    expect(abs(p - 0.125) < 4.5 * se, f\"estimate_probability(10, {n}, seed=7) = {p:.4f}, too far from 0.125. Are you rolling three dice?\")\n"
+  },
+  "s01-p1/part4": {
+   "id": "s01-p1/part4",
+   "localId": "part4",
+   "type": "code",
+   "title": "Part 4: the convergence table",
+   "concepts": [
+    "prob.estimate",
+    "loop.for_range"
+   ],
+   "reviews": [
+    "str.format_spec",
+    "func.compose"
+   ],
+   "optional": false,
+   "timeout": 30,
+   "seeds": 1,
+   "solutionAfter": 5,
+   "noSolution": false,
+   "prompt": "<p>Finally, put it together. Write <code>convergence_table(total, seed)</code> that <strong>prints</strong> a table\ncomparing the estimate with the exact value for 10, 100, 1,000 and 10,000 trials,\nusing <code>seed</code> every time:</p>\n<pre class=\"code-block\"><code class=\"hl\"> trials   estimate      exact      error\n     10   0.200000   0.125000   0.075000\n    100   0.120000   0.125000   0.005000\n   1000   0.128000   0.125000   0.003000\n  10000   0.124300   0.125000   0.000700\n</code></pre>\n<p>(Your estimate numbers will differ; the layout must match.) Columns: trials right-aligned in\nwidth 7, then the estimate, the exact probability and the <strong>absolute</strong> error, each with 6\ndecimals in width 11. The header is exactly the first line above.</p>\n<p>Watch the error column: it shrinks by about <span class=\"math inline\">\\sqrt{10} \\approx 3.2</span> for each 10× more trials.</p>\n",
+   "hints": [
+    "<p>The trial counts 10, 100, 1000, 10000 can come from a <code>while</code> loop that multiplies by 10,\nor from <code>10 ** k</code> for k in 1 to 4.</p>\n",
+    "<p>One f-string per row: <code>f&quot;{trials:7d}{est:11.6f}…&quot;</code>. The error is <code>abs(est - exact)</code>.</p>\n"
+   ],
+   "files": {
+    "main.py": "import random\n\ndef roll_dice(n):\n    total = 0\n    for _ in range(n):\n        total += random.randint(1, 6)\n    return total\n\ndef exact_probability(total):\n    count = 0\n    for a in range(1, 7):\n        for b in range(1, 7):\n            for c in range(1, 7):\n                if a + b + c == total:\n                    count += 1\n    return count / 216\n\ndef estimate_probability(total, trials, seed):\n    random.seed(seed)\n    hits = 0\n    for _ in range(trials):\n        if roll_dice(3) == total:\n            hits += 1\n    return hits / trials\n\ndef convergence_table(total, seed):\n    print(\" trials   estimate      exact      error\")\n    ...\n\nconvergence_table(10, seed=1)\n"
+   },
+   "solution": {
+    "main.py": "import random\n\ndef roll_dice(n):\n    total = 0\n    for _ in range(n):\n        total += random.randint(1, 6)\n    return total\n\ndef exact_probability(total):\n    count = 0\n    for a in range(1, 7):\n        for b in range(1, 7):\n            for c in range(1, 7):\n                if a + b + c == total:\n                    count += 1\n    return count / 216\n\ndef estimate_probability(total, trials, seed):\n    random.seed(seed)\n    hits = 0\n    for _ in range(trials):\n        if roll_dice(3) == total:\n            hits += 1\n    return hits / trials\n\ndef convergence_table(total, seed):\n    print(\" trials   estimate      exact      error\")\n    exact = exact_probability(total)\n    trials = 10\n    while trials <= 10000:\n        est = estimate_probability(total, trials, seed)\n        print(f\"{trials:7d}{est:11.6f}{exact:11.6f}{abs(est - exact):11.6f}\")\n        trials *= 10\n\nconvergence_table(10, seed=1)\n"
+   },
+   "readonly": [],
+   "entry": "main.py",
+   "tests": "def _expected(total, seed):\n    exact = exact_probability(total)\n    lines = [\" trials   estimate      exact      error\"]\n    for n in [10, 100, 1000, 10000]:\n        est = estimate_probability(total, n, seed)\n        lines.append(f\"{n:7d}{est:11.6f}{exact:11.6f}{abs(est - exact):11.6f}\")\n    return \"\\n\".join(lines)\n\n@test(\"the table for total 10, seed 1\", visible=True)\ndef _():\n    expect_output(output_of(convergence_table, 10, 1), _expected(10, 1))\n\n@test(\"another total and seed\")\ndef _():\n    expect_output(output_of(convergence_table, 4, 99), _expected(4, 99))\n"
+  },
+  "s01-p1/part5": {
+   "id": "s01-p1/part5",
+   "localId": "part5",
+   "type": "code",
+   "title": "Bonus: waiting for a six",
+   "concepts": [
+    "prob.estimate",
+    "loop.while"
+   ],
+   "reviews": [
+    "random.seed"
+   ],
+   "optional": true,
+   "timeout": 20,
+   "seeds": 10,
+   "solutionAfter": 5,
+   "noSolution": false,
+   "prompt": "<p>How many rolls does it take, <strong>on average</strong>, to get the first six? Probability theory (the\ngeometric distribution) says exactly <span class=\"math inline\">1/p = 6</span>.</p>\n<p>Write <code>rolls_until_six()</code> that rolls a die until it shows a six and returns how many rolls that\ntook (including the six). Then write <code>mean_rolls_until_six(trials)</code> that returns the average\nover <code>trials</code> repetitions.</p>\n",
+   "hints": [
+    "<p>You don't know how many rolls you'll need, so this is a <code>while</code> loop: keep rolling while the\ndie is <strong>not</strong> a six.</p>\n",
+    "<p>Start counting at 1 (the first roll), and add 1 each time the loop goes round again.</p>\n"
+   ],
+   "files": {
+    "main.py": "import random\n\ndef rolls_until_six():\n    ...\n\ndef mean_rolls_until_six(trials):\n    ...\n"
+   },
+   "solution": {
+    "main.py": "import random\n\ndef rolls_until_six():\n    rolls = 1\n    while random.randint(1, 6) != 6:\n        rolls += 1\n    return rolls\n\ndef mean_rolls_until_six(trials):\n    total = 0\n    for _ in range(trials):\n        total += rolls_until_six()\n    return total / trials\n"
+   },
+   "readonly": [],
+   "entry": "main.py",
+   "tests": "@test(\"rolls_until_six gives whole numbers ≥ 1\")\ndef _():\n    vals = [rolls_until_six() for _ in range(2000)]\n    expect(all(isinstance(v, int) and v >= 1 for v in vals), \"rolls_until_six() should return a whole number, at least 1.\")\n    expect(1 in vals, \"Sometimes the very first roll is a six, so 1 should appear. Do you count the six itself?\")\n\n@test(\"the average is about 6\")\ndef _():\n    expect_mean_near([rolls_until_six() for _ in range(6000)], 6, sigma=30 ** 0.5, msg=\"Mean of rolls_until_six()\")\n\n@test(\"mean_rolls_until_six(5000) ≈ 6\")\ndef _():\n    m = mean_rolls_until_six(5000)\n    expect(abs(m - 6) < 4.5 * (30 / 5000) ** 0.5, f\"mean_rolls_until_six(5000) = {m:.3f}; expected about 6.\")\n"
+  }
+ }
+}

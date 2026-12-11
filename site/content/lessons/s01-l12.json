@@ -1,0 +1,221 @@
+{
+ "id": "s01-l12",
+ "title": "Randomness",
+ "stage": 1,
+ "kind": "lesson",
+ "minutes": 30,
+ "concepts": [
+  "random.basic",
+  "random.seed",
+  "prob.estimate"
+ ],
+ "blocks": [
+  {
+   "kind": "html",
+   "html": "<h2>Random numbers</h2>\n<p>Simulation, the heart of this course, runs on random numbers. Python's <code>random</code> module provides them:</p>\n<pre class=\"code-block runnable\" data-code=\"import random&#10;&#10;print(random.random())        # uniform float in [0, 1)&#10;print(random.randint(1, 6))   # whole number from 1 to 6, BOTH ends included&#10;print(random.choice(&quot;HT&quot;))    # a random character from the string&#10;\"><code class=\"hl\"><span class=\"kn\">import</span><span class=\"w\"> </span><span class=\"nn\">random</span>\n\n<span class=\"nb\">print</span><span class=\"p\">(</span><span class=\"n\">random</span><span class=\"o\">.</span><span class=\"n\">random</span><span class=\"p\">())</span>        <span class=\"c1\"># uniform float in [0, 1)</span>\n<span class=\"nb\">print</span><span class=\"p\">(</span><span class=\"n\">random</span><span class=\"o\">.</span><span class=\"n\">randint</span><span class=\"p\">(</span><span class=\"mi\">1</span><span class=\"p\">,</span> <span class=\"mi\">6</span><span class=\"p\">))</span>   <span class=\"c1\"># whole number from 1 to 6, BOTH ends included</span>\n<span class=\"nb\">print</span><span class=\"p\">(</span><span class=\"n\">random</span><span class=\"o\">.</span><span class=\"n\">choice</span><span class=\"p\">(</span><span class=\"s2\">\"HT\"</span><span class=\"p\">))</span>    <span class=\"c1\"># a random character from the string</span>\n</code></pre>\n<p>Run it a few times: you get different numbers each time.</p>\n<p>(Strictly these are <strong>pseudo-random</strong>: a deterministic algorithm whose output passes\nstatistical tests for randomness. That's exactly what we want for simulation.)</p>\n"
+  },
+  {
+   "kind": "exercise",
+   "id": "s01-l12/ex1"
+  },
+  {
+   "kind": "html",
+   "html": "<h2>Estimating probabilities by simulation</h2>\n<p>To estimate a probability, repeat the experiment many times and count how often the event\nhappens:</p>\n<div class=\"math block\">\n\\hat p = \\frac{\\text{number of times the event happened}}{\\text{number of trials}}\n</div>\n<p>The <strong>law of large numbers</strong> says <span class=\"math inline\">\\hat p \\to p</span> as the number of trials grows. How fast? The\nstandard error is <span class=\"math inline\">\\sqrt{p(1-p)/n}</span>, so 100× more trials gives a 10× more accurate estimate.\nYou'll use this idea all course long; it's the basis of Monte Carlo methods.</p>\n"
+  },
+  {
+   "kind": "exercise",
+   "id": "s01-l12/ex2"
+  },
+  {
+   "kind": "html",
+   "html": "<h2>Seeds: reproducible randomness</h2>\n<p>The generator starts from a number called the <strong>seed</strong>. Same seed → same sequence of\n&quot;random&quot; numbers, every time, on every computer:</p>\n<pre class=\"code-block runnable\" data-code=\"import random&#10;random.seed(42)&#10;print(random.randint(1, 100), random.randint(1, 100))&#10;random.seed(42)&#10;print(random.randint(1, 100), random.randint(1, 100))&#10;\"><code class=\"hl\"><span class=\"kn\">import</span><span class=\"w\"> </span><span class=\"nn\">random</span>\n<span class=\"n\">random</span><span class=\"o\">.</span><span class=\"n\">seed</span><span class=\"p\">(</span><span class=\"mi\">42</span><span class=\"p\">)</span>\n<span class=\"nb\">print</span><span class=\"p\">(</span><span class=\"n\">random</span><span class=\"o\">.</span><span class=\"n\">randint</span><span class=\"p\">(</span><span class=\"mi\">1</span><span class=\"p\">,</span> <span class=\"mi\">100</span><span class=\"p\">),</span> <span class=\"n\">random</span><span class=\"o\">.</span><span class=\"n\">randint</span><span class=\"p\">(</span><span class=\"mi\">1</span><span class=\"p\">,</span> <span class=\"mi\">100</span><span class=\"p\">))</span>\n<span class=\"n\">random</span><span class=\"o\">.</span><span class=\"n\">seed</span><span class=\"p\">(</span><span class=\"mi\">42</span><span class=\"p\">)</span>\n<span class=\"nb\">print</span><span class=\"p\">(</span><span class=\"n\">random</span><span class=\"o\">.</span><span class=\"n\">randint</span><span class=\"p\">(</span><span class=\"mi\">1</span><span class=\"p\">,</span> <span class=\"mi\">100</span><span class=\"p\">),</span> <span class=\"n\">random</span><span class=\"o\">.</span><span class=\"n\">randint</span><span class=\"p\">(</span><span class=\"mi\">1</span><span class=\"p\">,</span> <span class=\"mi\">100</span><span class=\"p\">))</span>\n</code></pre>\n<p>Seeds make simulations <strong>reproducible</strong>: when you find a bug or an interesting result, you can\nrerun exactly the same random scenario. Every serious simulation records its seed.</p>\n"
+  },
+  {
+   "kind": "exercise",
+   "id": "s01-l12/ex3"
+  },
+  {
+   "kind": "exercise",
+   "id": "s01-l12/ex4"
+  },
+  {
+   "kind": "exercise",
+   "id": "s01-l12/ex5"
+  },
+  {
+   "kind": "html",
+   "html": "<h2>Recap</h2>\n<ul>\n<li><code>random.random()</code> is uniform on [0, 1); <code>random.randint(a, b)</code> includes both ends; <code>random.choice(s)</code> picks an item.</li>\n<li>Estimate a probability by repeating an experiment and counting: <span class=\"math inline\">\\hat p = \\text{count}/n</span>.</li>\n<li>The error shrinks like <span class=\"math inline\">1/\\sqrt{n}</span>: 100× more trials, 10× more accuracy.</li>\n<li><code>random.seed(n)</code> makes a simulation reproducible.</li>\n</ul>\n"
+  }
+ ],
+ "exercises": {
+  "s01-l12/ex1": {
+   "id": "s01-l12/ex1",
+   "localId": "ex1",
+   "type": "code",
+   "title": "A die and a coin",
+   "concepts": [
+    "random.basic"
+   ],
+   "reviews": [
+    "func.return"
+   ],
+   "optional": false,
+   "timeout": 10,
+   "seeds": 20,
+   "solutionAfter": 3,
+   "noSolution": false,
+   "prompt": "<p>Write two functions:</p>\n<ul>\n<li><code>roll_die()</code> returns a random whole number from 1 to 6.</li>\n<li><code>coin_flip()</code> returns <code>&quot;H&quot;</code> or <code>&quot;T&quot;</code>, each with probability ½.</li>\n</ul>\n",
+   "hints": [
+    "<p><code>random.randint(a, b)</code> includes both <code>a</code> and <code>b</code> (unlike <code>range</code>).</p>\n",
+    "<p><code>random.choice(&quot;HT&quot;)</code> picks one character of the string.</p>\n"
+   ],
+   "files": {
+    "main.py": "import random\n\ndef roll_die():\n    ...\n\ndef coin_flip():\n    ...\n"
+   },
+   "solution": {
+    "main.py": "import random\n\ndef roll_die():\n    return random.randint(1, 6)\n\ndef coin_flip():\n    return random.choice(\"HT\")\n"
+   },
+   "readonly": [],
+   "entry": "main.py",
+   "tests": "@test(\"roll_die gives whole numbers 1–6\", visible=True)\ndef _():\n    for _ in range(600):\n        r = roll_die()\n        expect(isinstance(r, int) and 1 <= r <= 6, f\"roll_die() returned {r!r}: it must be a whole number from 1 to 6.\")\n\n@test(\"every face appears\")\ndef _():\n    seen = set(roll_die() for _ in range(600))\n    expect(seen == {1, 2, 3, 4, 5, 6}, f\"In 600 rolls only these faces appeared: {sorted(seen)}. Is 6 included?\")\n\n@test(\"roll_die averages 3.5\")\ndef _():\n    expect_mean_near([roll_die() for _ in range(6000)], 3.5, sigma=(35 / 12) ** 0.5, msg=\"Mean of 6000 rolls\")\n\n@test(\"coin_flip gives H and T about equally\")\ndef _():\n    flips = [coin_flip() for _ in range(4000)]\n    expect(set(flips) == {\"H\", \"T\"}, f\"coin_flip() should return 'H' or 'T'; got {sorted(set(flips))}.\")\n    expect_mean_near([f == \"H\" for f in flips], 0.5, sigma=0.5, msg=\"Fraction of heads\")\n"
+  },
+  "s01-l12/ex2": {
+   "id": "s01-l12/ex2",
+   "localId": "ex2",
+   "type": "code",
+   "title": "Estimate P(heads)",
+   "concepts": [
+    "prob.estimate"
+   ],
+   "reviews": [
+    "loop.counter",
+    "random.basic"
+   ],
+   "optional": false,
+   "timeout": 10,
+   "seeds": 20,
+   "solutionAfter": 3,
+   "noSolution": false,
+   "prompt": "<p>Write <code>estimate_heads(n)</code> that flips a fair coin <code>n</code> times (with <code>random</code>) and returns the\n<strong>fraction</strong> of flips that were heads.</p>\n",
+   "hints": [
+    "<p>Loop <code>n</code> times, flip a coin each time, and count the heads. Return the count divided by <code>n</code>.</p>\n",
+    "<p><code>for _ in range(n):</code> is the usual way to repeat <code>n</code> times when you don't need the loop\nvariable. A flip can be <code>random.random() &lt; 0.5</code> or <code>random.choice(&quot;HT&quot;) == &quot;H&quot;</code>.</p>\n"
+   ],
+   "files": {
+    "main.py": "import random\n\ndef estimate_heads(n):\n    heads = 0\n    ...\n"
+   },
+   "solution": {
+    "main.py": "import random\n\ndef estimate_heads(n):\n    heads = 0\n    for _ in range(n):\n        if random.random() < 0.5:\n            heads += 1\n    return heads / n\n"
+   },
+   "readonly": [],
+   "entry": "main.py",
+   "tests": "@test(\"returns a fraction between 0 and 1\", visible=True)\ndef _():\n    p = estimate_heads(100)\n    expect(isinstance(p, float) and 0 <= p <= 1, f\"estimate_heads(100) returned {p!r}; it should be a fraction like 0.48.\")\n\n@test(\"close to 0.5 for many flips\")\ndef _():\n    n = 20000\n    p = estimate_heads(n)\n    se = (0.25 / n) ** 0.5\n    expect(abs(p - 0.5) < 4.5 * se, f\"estimate_heads({n}) = {p}, too far from 0.5.\")\n\n@test(\"it's really random\")\ndef _():\n    vals = set(estimate_heads(50) for _ in range(20))\n    expect(len(vals) > 1, \"Every call gave the same answer. Is the coin really being flipped?\")\n"
+  },
+  "s01-l12/ex3": {
+   "id": "s01-l12/ex3",
+   "localId": "ex3",
+   "type": "mcq",
+   "title": "What does a seed guarantee?",
+   "concepts": [
+    "random.seed"
+   ],
+   "reviews": [],
+   "optional": false,
+   "timeout": 10,
+   "seeds": 1,
+   "solutionAfter": 3,
+   "noSolution": false,
+   "prompt": "<p>After <code>random.seed(7)</code>, which statement is true?</p>\n",
+   "hints": [
+    "<p>Look at the example above: what happened after the second <code>random.seed(42)</code>?</p>\n"
+   ],
+   "options": [
+    {
+     "html": "<p>Every number drawn afterwards is 7.</p>\n",
+     "correct": false,
+     "why": "<p>No: the seed is the generator's <em>starting point</em>, not a value it returns.</p>\n"
+    },
+    {
+     "html": "<p>Running the same program again produces exactly the same sequence of random numbers.</p>\n",
+     "correct": true,
+     "why": "<p>Yes. That's what makes seeded simulations reproducible.</p>\n"
+    },
+    {
+     "html": "<p>The numbers are now &quot;more random&quot;.</p>\n",
+     "correct": false,
+     "why": "<p>Seeding doesn't change the quality of the numbers, only where the sequence starts.</p>\n"
+    },
+    {
+     "html": "<p>Two consecutive calls to <code>random.randint(1, 6)</code> return the same number.</p>\n",
+     "correct": false,
+     "why": "<p>No: consecutive draws still differ. It's re-seeding with the same value that repeats the <em>sequence</em>.</p>\n"
+    }
+   ],
+   "multi": false
+  },
+  "s01-l12/ex4": {
+   "id": "s01-l12/ex4",
+   "localId": "ex4",
+   "type": "code",
+   "title": "The Chevalier de Méré's bet",
+   "concepts": [
+    "prob.estimate"
+   ],
+   "reviews": [
+    "loop.nested",
+    "loop.break_continue",
+    "random.basic"
+   ],
+   "optional": false,
+   "timeout": 15,
+   "seeds": 20,
+   "solutionAfter": 3,
+   "noSolution": false,
+   "prompt": "<p>In 17th-century France, the gambler de Méré bet that he'd get <strong>at least one six in four rolls\nof a die</strong>. His winnings got Pascal and Fermat thinking, which helped found probability theory.</p>\n<p>Write <code>prob_six_in_four(trials)</code> that simulates <code>trials</code> games of four rolls and returns the\nfraction of games with at least one six. Compare it with the exact answer <span class=\"math inline\">1 - (5/6)^4 \\approx 0.5177</span>.</p>\n",
+   "hints": [
+    "<p>For each game, roll four times. The game is a win if <strong>any</strong> roll is a six, but a game with two\nsixes must still count only once.</p>\n",
+    "<p>In the inner loop, as soon as you see a six: count the win and <code>break</code> out of the inner loop.</p>\n"
+   ],
+   "files": {
+    "main.py": "import random\n\ndef prob_six_in_four(trials):\n    wins = 0\n    for _ in range(trials):\n        # roll four times; did a six appear?\n        ...\n    return wins / trials\n"
+   },
+   "solution": {
+    "main.py": "import random\n\ndef prob_six_in_four(trials):\n    wins = 0\n    for _ in range(trials):\n        for _ in range(4):\n            if random.randint(1, 6) == 6:\n                wins += 1\n                break\n    return wins / trials\n"
+   },
+   "readonly": [],
+   "entry": "main.py",
+   "tests": "@test(\"returns a probability\", visible=True)\ndef _():\n    p = prob_six_in_four(200)\n    expect(isinstance(p, float) and 0 <= p <= 1, f\"Got {p!r}; expected a fraction between 0 and 1.\")\n\n@test(\"close to 1 − (5/6)⁴ ≈ 0.5177\")\ndef _():\n    n = 20000\n    exact = 1 - (5 / 6) ** 4\n    p = prob_six_in_four(n)\n    se = (exact * (1 - exact) / n) ** 0.5\n    expect(abs(p - exact) < 4.5 * se,\n           f\"prob_six_in_four({n}) = {p:.4f}, but the exact value is {exact:.4f}. Do you count a game with two sixes twice?\")\n"
+  },
+  "s01-l12/ex5": {
+   "id": "s01-l12/ex5",
+   "localId": "ex5",
+   "type": "code",
+   "title": "De Méré's second bet",
+   "concepts": [
+    "prob.estimate"
+   ],
+   "reviews": [
+    "loop.nested"
+   ],
+   "optional": true,
+   "timeout": 20,
+   "seeds": 10,
+   "solutionAfter": 3,
+   "noSolution": false,
+   "prompt": "<p>De Méré also bet on <strong>at least one double six in 24 rolls of two dice</strong>, reasoning that it was\n&quot;the same&quot; as the first bet. He lost money. Simulate it: write <code>prob_double_six(trials)</code> and\ncompare with <span class=\"math inline\">1 - (35/36)^{24}</span>. Is it above or below ½?</p>\n",
+   "hints": [
+    "<p>The same structure as the four-rolls bet, with 24 rolls of a <em>pair</em>.</p>\n",
+    "<p>A double six is <code>random.randint(1, 6) == 6 and random.randint(1, 6) == 6</code>.</p>\n"
+   ],
+   "files": {
+    "main.py": "import random\n\ndef prob_double_six(trials):\n    ...\n"
+   },
+   "solution": {
+    "main.py": "import random\n\ndef prob_double_six(trials):\n    wins = 0\n    for _ in range(trials):\n        for _ in range(24):\n            if random.randint(1, 6) == 6 and random.randint(1, 6) == 6:\n                wins += 1\n                break\n    return wins / trials\n"
+   },
+   "readonly": [],
+   "entry": "main.py",
+   "tests": "@test(\"close to 1 − (35/36)²⁴ ≈ 0.4914\")\ndef _():\n    n = 6000\n    exact = 1 - (35 / 36) ** 24\n    p = prob_double_six(n)\n    se = (exact * (1 - exact) / n) ** 0.5\n    expect(abs(p - exact) < 4.5 * se, f\"prob_double_six({n}) = {p:.4f}; the exact value is {exact:.4f}.\")\n"
+  }
+ }
+}
