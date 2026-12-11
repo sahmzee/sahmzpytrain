@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zero to Market Maker</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📈</text></svg>">
+<link rel="stylesheet" href="vendor/katex/katex.min.css">
+<link rel="stylesheet" href="css/app.css">
+<link rel="stylesheet" href="css/code.css">
+<script>
+  // set the theme before first paint to avoid a flash
+  try {
+    const s = JSON.parse(localStorage.getItem("zmm.v1") || "{}");
+    const t = (s.settings && s.settings.theme) || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    document.documentElement.dataset.theme = t;
+  } catch (e) {}
+</script>
+<script defer src="vendor/katex/katex.min.js"></script>
+<script type="module" src="js/main.js"></script>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#/"><span class="logo">📈</span> Zero&nbsp;to&nbsp;Market&nbsp;Maker</a>
+  <nav class="main" aria-label="Main">
+    <a href="#/" data-route="home">Dashboard</a>
+    <a href="#/course" data-route="course">Course</a>
+    <a href="#/review" data-route="review">Review <span id="review-badge" class="nav-badge" hidden></span></a>
+    <a href="#/playground" data-route="playground">Playground</a>
+  </nav>
+  <span class="spacer"></span>
+  <span id="py-status" class="py-pill loading">Python starting…</span>
+  <button id="theme-btn" class="icon-btn" title="Toggle dark mode" aria-label="Toggle dark mode">☾</button>
+</header>
+<main id="app"><p class="muted center">Loading…</p></main>
+</body>
+</html>

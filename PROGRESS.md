@@ -18,12 +18,22 @@ _Last updated: 2026-12-11_
     - `site/js/pycore.mjs` (shared core), `py-worker.js`, `runner.js` (Stop, timeouts, input()).
     - `tools/build_content.py`, `tools/validate.mjs`, `tools/build.sh`. Tested in Node: pass/fail, errors, numpy, plots, multi-file, pytest mutants.
     - S01-L01 written and validated (4/4).
-  - [ ] Part 2 — UI: index.html, CSS, router, store, SRS, dashboard, lesson view, exercise cards, review, playground
-  - [ ] Part 3 — rest of Stage 1 content + review cards + checkpoint; Playwright e2e test
+  - [x] Part 2 — UI (2026-12-11): index.html, light/dark CSS, router, store (localStorage, cross-tab sync,
+    flush on close), SRS (Leitner), dashboard (streak, heat map, stage bars, weak concepts, redos, backup),
+    lesson view (warm-up, runnable examples, exercise cards, completion), review page, course map,
+    playground (multi-file). Exercise cards support code/fix/plot/tests/predict/mcq/check with gated hints.
+    `tools/e2e/smoke.mjs` passes 12/12 (incl. Stop in ~50 ms, figures, persistence).
+    Docs: README.md (for the learner), docs/AUTHORING.md (content guide), CLAUDE.md.
+  - [ ] Part 3 — Stage 1 content: S1-L02…L12, P1 Dice Lab, checkpoint, `content/reviews/stage01.md` (≥2 cards per concept). Only S1-L01 exists so far.
 - [ ] Step 3: Stages 2–13, one at a time
 
 ## How to rebuild content
 `tools/build.sh` (needs `pip install markdown-it-py mdit-py-plugins pygments pyyaml` and Node 18+).
 
 ## Next action
-Step 2 Part 2: the site UI.
+Step 2 Part 3: write Stage 1 lessons L02–L12, project P1 and the checkpoint, following
+CURRICULUM.md and docs/AUTHORING.md, plus review cards. Validate with `tools/build.sh`.
+Recommended model: Sonnet, medium effort.
+
+## Known issues / ideas
+- Capstone workspace (zip download/upload) isn't built yet: planned before Stage 13.
