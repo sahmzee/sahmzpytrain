@@ -171,7 +171,7 @@ export function renderExercise(ex, ctx) {
         doc: current[f], readOnly: ro, label: `Editor for ${f}`,
         onChange: (text) => {
           current[f] = text;
-          if (mode === "lesson") { rec.code = { ...current }; store.save(); }
+          if (mode === "lesson") { rec.code = { ...current }; rec.codeAt = Date.now(); store.save(); }
         },
         onRun: run, onCheck: check, onStop: stop,
       });
@@ -207,7 +207,7 @@ export function renderExercise(ex, ctx) {
       const ok = await confirmDialog({ title: "Reset this exercise?", body: "<p>Your code will be replaced by the starter code.</p>", ok: "Reset", danger: true });
       if (!ok) return;
       for (const f of fileNames) { current[f] = ex.files[f]; editors[f].setValue(ex.files[f]); }
-      if (mode === "lesson") { rec.code = null; persist(); }
+      if (mode === "lesson") { rec.code = null; rec.codeAt = Date.now(); persist(); }
       clear(output); output.hidden = true; clear(feedback);
     }
 
@@ -341,7 +341,7 @@ export function renderExercise(ex, ctx) {
     const area = h("textarea.answer", { rows: Math.max(3, (ex.expected || "").split("\n").length), spellcheck: "false",
       placeholder: "Type exactly what you think it prints…", "aria-label": "Your predicted output" });
     if (mode === "lesson" && rec.code?.answer) area.value = rec.code.answer;
-    area.addEventListener("input", () => { if (mode === "lesson") { rec.code = { answer: area.value }; store.save(); } });
+    area.addEventListener("input", () => { if (mode === "lesson") { rec.code = { answer: area.value }; rec.codeAt = Date.now(); store.save(); } });
     body.append(h("label.answer-label", "Your prediction"), area);
     const checkBtn = h("button.btn.primary", { onclick: check }, "✓ Check");
     const runBtn = h("button.btn", { onclick: runIt, hidden: !rec.passed && !rec.solutionSeen }, "▶ Run it to see");
@@ -434,7 +434,7 @@ export function renderExercise(ex, ctx) {
   function pasteImpl() {
     const area = h("textarea.answer", { rows: 6, spellcheck: "false", placeholder: "Paste the output from your terminal here…", "aria-label": "Terminal output" });
     if (mode === "lesson" && rec.code?.answer) area.value = rec.code.answer;
-    area.addEventListener("input", () => { if (mode === "lesson") { rec.code = { answer: area.value }; store.save(); } });
+    area.addEventListener("input", () => { if (mode === "lesson") { rec.code = { answer: area.value }; rec.codeAt = Date.now(); store.save(); } });
     body.append(h("label.answer-label", "Terminal output"), area);
     toolbar.append(h("button.btn.primary", { onclick: check }, "✓ Check"));
     function check() {

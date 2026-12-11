@@ -10,7 +10,8 @@ market-making simulator in NumPy on their own.
 
 ## Rules
 - Never commit a lesson that hasn't passed `tools/build.sh` (it validates every exercise in Pyodide).
-- After changing anything in `site/`, run `node tools/e2e/smoke.mjs`.
+- After changing anything in `site/`, run `node tools/e2e/smoke.mjs`; if you touched the
+  store, sync or progress logic, also run `node tools/e2e/sync.mjs`.
 - Keep `PROGRESS.md` current: update it before every commit, and stop at a clean point (with
   PROGRESS.md updated and pushed) if usage limits might be close.
 - Commit to `main` and push after each completed step (the user downloads from `main`).

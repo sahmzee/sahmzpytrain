@@ -289,10 +289,33 @@ Everything lives in `localStorage` under one versioned key, `zmm.v1`:
 
 - A lesson is **complete** when all its non-★ exercises have passed.
 - **Streak:** consecutive days with at least one passed exercise or completed review.
-- **Export/Import** buttons back up and restore the whole object as a `.json` file
-  (localStorage is tied to the browser and port, so back up occasionally).
+- **Export/Import** buttons back up and restore the whole object as a `.json` file.
+  **Sync** (below) keeps devices in step automatically.
 - `store.js` handles schema migrations when the version number changes, and only ever writes
   validated objects.
+
+### Sync across devices (sync.js)
+
+Optional. Progress is synced through a **secret (unlisted) GitHub Gist** containing one file,
+`zmm-progress.json` (the store minus per-device `settings`).
+
+- **Auth:** the learner pastes a classic personal access token with only the `gist` scope (a
+  prefilled github.com/settings/tokens/new link is in the setup dialog). Static sites can't use
+  GitHub's OAuth web or device flows (no CORS on those endpoints), so a token is the only
+  option. It's stored under its own localStorage key `zmm.sync`, so it's never in backups or
+  the gist.
+- **Setup:** list the user's gists, reuse the one containing `zmm-progress.json`, or create it.
+- **Each sync:** GET the gist → `store.mergeIn(remote)` → PATCH only if `store.remoteIsBehind(remote)`.
+  Runs at start-up (page render waits ≤ 2.5 s for it), 4 s after any progress change, on tab
+  hide (keepalive PATCH) and on tab show.
+- **Merge rules** (`store.mergeInto`), designed so nothing is ever lost: passed/solutionSeen are
+  OR-ed; failedChecks/hintsSeen take the max; the grade comes from the earliest first pass;
+  code takes the newest `codeAt`; concepts take the newest `t`; redos are kept with `done`
+  flags and the newest `at` wins; activity counts take the per-day max; the playground takes the
+  newest `at`. The same merge handles two open tabs (the `storage` event).
+- `coi-sw.js` ignores cross-origin requests, so API calls are plain CORS fetches (allowed
+  under COEP).
+- Tested by `tools/e2e/sync.mjs` with a mocked Gist API and two browser contexts.
 
 ## Spaced-repetition scheduler (srs.js)
 

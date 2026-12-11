@@ -1,5 +1,5 @@
 // App shell: theme, header, router, Python status.
-import { h, clear } from "./ui.js";
+import { h, clear, toast } from "./ui.js";
 import * as store from "./store.js";
 import { PyRunner } from "./runner.js";
 import { setAllThemes } from "./editor.js";
@@ -9,6 +9,7 @@ import { renderReview } from "./views/review.js";
 import { renderCourse } from "./views/course.js";
 import { renderPlayground } from "./views/playground.js";
 import { dueCount } from "./views/common.js";
+import * as sync from "./sync.js";
 
 // ---------- theme
 const mql = matchMedia("(prefers-color-scheme: dark)");
@@ -76,7 +77,26 @@ window.addEventListener("hashchange", () => {
   route();
 });
 lastPath = location.hash.split("#").slice(0, 2).join("#");
-route();
+
+// ---------- sync between devices (optional)
+const syncPill = document.getElementById("sync-status");
+function showSync(st) {
+  syncPill.hidden = st.state === "off";
+  syncPill.className = `sync-pill ${st.state}`;
+  syncPill.textContent = { syncing: "☁ Syncing…", idle: "☁ Synced", error: "☁ Sync problem" }[st.state] || "";
+  syncPill.title = st.error || (st.lastSync ? `Last synced ${new Date(st.lastSync).toLocaleString()}` : "");
+}
+sync.onStatus(showSync);
+showSync(sync.status);
+const firstSync = sync.init({
+  onRemoteChange: () => {
+    // another device made progress: refresh views that only display progress
+    if (!/^#\/(lesson|playground)/.test(location.hash)) route();
+    else toast("Progress from your other device was merged in.", "info");
+  },
+});
+// show the page quickly even if GitHub is slow: wait at most 2.5 s for the first sync
+Promise.race([firstSync, new Promise((r) => setTimeout(r, 2500))]).then(() => route());
 
 if (location.protocol === "file:") {
   root.prepend(h("div.fb.error", h("b", "Open the course with serve.py. "),

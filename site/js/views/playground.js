@@ -27,7 +27,7 @@ export function renderPlayground(root, runner) {
     pg.active = f;
     clear(holder);
     ed = createEditor(holder, {
-      doc: pg.files[f], onChange: (t) => { pg.files[f] = t; store.save(); }, onRun: run, onStop: () => runner.stop(),
+      doc: pg.files[f], onChange: (t) => { pg.files[f] = t; pg.at = Date.now(); store.save(); }, onRun: run, onStop: () => runner.stop(),
       placeholderText: "# Write any Python here and press Ctrl/Cmd+Enter",
     });
     renderTabs();
@@ -38,7 +38,7 @@ export function renderPlayground(root, runner) {
     if (!name) return;
     name = name.trim();
     if (!/^[A-Za-z_][\w]*\.py$/.test(name)) { toast("Use a name like helpers.py (letters, digits, underscores)", "error"); return; }
-    if (!pg.files[name]) pg.files[name] = "";
+    if (!pg.files[name]) { pg.files[name] = ""; pg.at = Date.now(); }
     open(name);
   }
   async function delFile() {
@@ -46,6 +46,7 @@ export function renderPlayground(root, runner) {
     if (Object.keys(pg.files).length === 1) { toast("Can't delete the only file"); return; }
     if (!(await confirmDialog({ title: `Delete ${f}?`, body: "<p>This can't be undone.</p>", ok: "Delete", danger: true }))) return;
     delete pg.files[f];
+    pg.at = Date.now();
     open(Object.keys(pg.files)[0]);
   }
   async function run() {

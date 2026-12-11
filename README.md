@@ -30,9 +30,10 @@ copy works without internet.
 
 ## Your progress
 
-Progress is saved in your browser, separately for each address: the website and
-`localhost:8765` each have their own progress. Use **Dashboard →
-Download backup** now and then, and **Restore backup** on a new computer or browser.
+Progress saves automatically in your browser. To have the same progress on every device,
+use **Dashboard → Sync across devices → Set up sync** once per device (it stores your
+progress in a secret gist on your GitHub account). **Download backup** / **Restore backup**
+also work as a manual fallback.
 
 ## What's in here
 

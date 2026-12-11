@@ -34,6 +34,11 @@ _Last updated: 2026-12-11_
   index.html) adds them in the browser. Tested: smoke test passes 12/12 on a header-less server under a subpath.
 - `python serve.py` still works for offline use.
 
+## Sync (2026-12-11)
+- Optional cross-device sync through a secret GitHub Gist with a gist-scoped token (`site/js/sync.js`,
+  merge rules in `store.mergeInto`). Dashboard panel, top-bar status pill. `tools/e2e/sync.mjs` passes 9/9
+  (mocked API, two devices, offline progress on both sides combined).
+
 ## How to rebuild content
 `tools/build.sh` (needs `pip install markdown-it-py mdit-py-plugins pygments pyyaml` and Node 18+).
 

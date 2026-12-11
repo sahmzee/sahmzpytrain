@@ -7,6 +7,7 @@ self.addEventListener("activate", (event) => event.waitUntil(self.clients.claim(
 
 self.addEventListener("fetch", (event) => {
   const req = event.request;
+  if (new URL(req.url).origin !== self.location.origin) return; // e.g. the GitHub API (CORS): leave alone
   if (req.cache === "only-if-cached" && req.mode !== "same-origin") return;
   event.respondWith(
     fetch(req).then((res) => {
@@ -14,7 +15,7 @@ self.addEventListener("fetch", (event) => {
       const headers = new Headers(res.headers);
       headers.set("Cross-Origin-Embedder-Policy", "require-corp");
       headers.set("Cross-Origin-Opener-Policy", "same-origin");
-      if (new URL(req.url).origin === self.location.origin) headers.set("Cross-Origin-Resource-Policy", "same-origin");
+      headers.set("Cross-Origin-Resource-Policy", "same-origin");
       return new Response(res.body, { status: res.status, statusText: res.statusText, headers });
     })
   );

@@ -44,6 +44,9 @@ nav.main a.active { background: var(--accent-soft); color: var(--text); }
 .py-pill::before { content: "●"; margin-right: .35em; }
 .py-pill.ready::before { color: var(--success); } .py-pill.loading::before, .py-pill.running::before { color: var(--warn); }
 .py-pill.error::before { color: var(--danger); }
+.sync-pill { font-size: .78rem; padding: .2rem .6rem; border-radius: 99px; border: 1px solid var(--border); color: var(--muted); text-decoration: none; white-space: nowrap; }
+.sync-pill.error { color: var(--danger); border-color: var(--danger); }
+.sync-pill.syncing { color: var(--warn); }
 .icon-btn { background: none; border: 1px solid var(--border); color: var(--text); border-radius: 8px; width: 2.1rem; height: 2.1rem; cursor: pointer; font-size: 1rem; }
 
 main#app { max-width: 1100px; margin: 0 auto; padding: 1.5rem 1.25rem 5rem; }
@@ -204,6 +207,9 @@ ul.tests li.pass .mark { color: var(--success); } ul.tests li.fail .mark { color
 dialog.modal { border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); color: var(--text); max-width: 460px; padding: 1.2rem 1.4rem; box-shadow: 0 10px 40px rgb(0 0 0 / .3); }
 dialog.modal::backdrop { background: rgb(0 0 0 / .4); }
 dialog.modal h3 { margin-top: 0; }
+dialog.modal.wide { max-width: 560px; }
+.steps { padding-left: 1.3rem; } .steps li { margin: .35rem 0; }
+.token-input { width: 100%; font: .95rem var(--mono); padding: .55rem .7rem; border-radius: 8px; border: 1px solid var(--border); background: var(--code-bg); color: var(--text); }
 .modal-actions { display: flex; justify-content: flex-end; gap: .5rem; margin-top: 1rem; }
 #toasts { position: fixed; bottom: 1.2rem; right: 1.2rem; display: flex; flex-direction: column; gap: .5rem; z-index: 100; }
 .toast { background: var(--surface); border: 1px solid var(--border); border-left: 4px solid var(--accent); padding: .6rem 1rem; border-radius: 8px; box-shadow: var(--shadow); transition: opacity .4s, transform .4s; }

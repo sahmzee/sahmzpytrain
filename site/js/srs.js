@@ -10,11 +10,12 @@ export function record(conceptIds, grade) {
   for (const id of new Set(conceptIds)) {
     let c = s.concepts[id];
     if (!c) {
-      s.concepts[id] = { box: 0, due: store.addDays(t, 1), lapses: grade === "solution" || grade === "failed" ? 1 : 0, seen: 1, last: t };
+      s.concepts[id] = { box: 0, due: store.addDays(t, 1), lapses: grade === "solution" || grade === "failed" ? 1 : 0, seen: 1, last: t, t: Date.now() };
       continue;
     }
     c.seen++;
     c.last = t;
+    c.t = Date.now();
     if (grade === "solution" || grade === "failed") {
       c.box = 0; c.lapses++; c.due = store.addDays(t, 1);
     } else if (c.due <= t) {
@@ -42,19 +43,23 @@ export function weakConcepts() {
 
 export function dueRedos() {
   const t = store.today();
-  return store.get().redos.filter((r) => r.due <= t);
+  return store.get().redos.filter((r) => !r.done && r.due <= t);
 }
 
 export function queueRedo(exerciseId) {
   const s = store.get();
-  if (!s.redos.some((r) => r.exercise === exerciseId)) s.redos.push({ exercise: exerciseId, due: store.addDays(store.today(), 2) });
-  store.save();
+  const due = store.addDays(store.today(), 2);
+  const r = s.redos.find((x) => x.exercise === exerciseId);
+  if (!r) s.redos.push({ exercise: exerciseId, due, at: Date.now(), done: false });
+  else if (r.done) Object.assign(r, { due, at: Date.now(), done: false });
+  store.save(true);
 }
 
 export function clearRedo(exerciseId) {
   const s = store.get();
-  s.redos = s.redos.filter((r) => r.exercise !== exerciseId);
-  store.save();
+  const r = s.redos.find((x) => x.exercise === exerciseId);
+  if (r) Object.assign(r, { done: true, at: Date.now() });
+  store.save(true);
 }
 
 /**
