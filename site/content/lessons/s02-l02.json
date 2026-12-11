@@ -1,0 +1,152 @@
+{
+ "id": "s02-l02",
+ "title": "Lists II: mutation and aliasing",
+ "stage": 2,
+ "kind": "lesson",
+ "minutes": 25,
+ "concepts": [
+  "list.methods",
+  "list.alias"
+ ],
+ "blocks": [
+  {
+   "kind": "html",
+   "html": "<h2>Lists can change</h2>\n<pre class=\"code-block runnable\" data-code=\"q = [3, 1, 2]&#10;q.append(9)        # add at the end&#10;q.insert(0, 7)     # insert at an index&#10;last = q.pop()     # remove and return the last item&#10;first = q.pop(0)   # remove and return item at index 0&#10;q.remove(1)        # remove the first item equal to 1&#10;print(q, last, first)&#10;\"><code class=\"hl\"><span class=\"n\">q</span> <span class=\"o\">=</span> <span class=\"p\">[</span><span class=\"mi\">3</span><span class=\"p\">,</span> <span class=\"mi\">1</span><span class=\"p\">,</span> <span class=\"mi\">2</span><span class=\"p\">]</span>\n<span class=\"n\">q</span><span class=\"o\">.</span><span class=\"n\">append</span><span class=\"p\">(</span><span class=\"mi\">9</span><span class=\"p\">)</span>        <span class=\"c1\"># add at the end</span>\n<span class=\"n\">q</span><span class=\"o\">.</span><span class=\"n\">insert</span><span class=\"p\">(</span><span class=\"mi\">0</span><span class=\"p\">,</span> <span class=\"mi\">7</span><span class=\"p\">)</span>     <span class=\"c1\"># insert at an index</span>\n<span class=\"n\">last</span> <span class=\"o\">=</span> <span class=\"n\">q</span><span class=\"o\">.</span><span class=\"n\">pop</span><span class=\"p\">()</span>     <span class=\"c1\"># remove and return the last item</span>\n<span class=\"n\">first</span> <span class=\"o\">=</span> <span class=\"n\">q</span><span class=\"o\">.</span><span class=\"n\">pop</span><span class=\"p\">(</span><span class=\"mi\">0</span><span class=\"p\">)</span>   <span class=\"c1\"># remove and return item at index 0</span>\n<span class=\"n\">q</span><span class=\"o\">.</span><span class=\"n\">remove</span><span class=\"p\">(</span><span class=\"mi\">1</span><span class=\"p\">)</span>        <span class=\"c1\"># remove the first item equal to 1</span>\n<span class=\"nb\">print</span><span class=\"p\">(</span><span class=\"n\">q</span><span class=\"p\">,</span> <span class=\"n\">last</span><span class=\"p\">,</span> <span class=\"n\">first</span><span class=\"p\">)</span>\n</code></pre>\n<p><code>xs.sort()</code> sorts <strong>in place</strong> and returns <code>None</code>; <code>sorted(xs)</code> returns a <strong>new</strong> sorted list.</p>\n<h2>Two names, one list</h2>\n<pre class=\"code-block runnable\" data-code=\"a = [1, 2, 3]&#10;b = a            # NOT a copy: both names refer to the same list&#10;b.append(4)&#10;print(a)         # [1, 2, 3, 4]&#10;c = a.copy()     # a real (shallow) copy; a[:] does the same&#10;c.append(5)&#10;print(a, c)&#10;\"><code class=\"hl\"><span class=\"n\">a</span> <span class=\"o\">=</span> <span class=\"p\">[</span><span class=\"mi\">1</span><span class=\"p\">,</span> <span class=\"mi\">2</span><span class=\"p\">,</span> <span class=\"mi\">3</span><span class=\"p\">]</span>\n<span class=\"n\">b</span> <span class=\"o\">=</span> <span class=\"n\">a</span>            <span class=\"c1\"># NOT a copy: both names refer to the same list</span>\n<span class=\"n\">b</span><span class=\"o\">.</span><span class=\"n\">append</span><span class=\"p\">(</span><span class=\"mi\">4</span><span class=\"p\">)</span>\n<span class=\"nb\">print</span><span class=\"p\">(</span><span class=\"n\">a</span><span class=\"p\">)</span>         <span class=\"c1\"># [1, 2, 3, 4]</span>\n<span class=\"n\">c</span> <span class=\"o\">=</span> <span class=\"n\">a</span><span class=\"o\">.</span><span class=\"n\">copy</span><span class=\"p\">()</span>     <span class=\"c1\"># a real (shallow) copy; a[:] does the same</span>\n<span class=\"n\">c</span><span class=\"o\">.</span><span class=\"n\">append</span><span class=\"p\">(</span><span class=\"mi\">5</span><span class=\"p\">)</span>\n<span class=\"nb\">print</span><span class=\"p\">(</span><span class=\"n\">a</span><span class=\"p\">,</span> <span class=\"n\">c</span><span class=\"p\">)</span>\n</code></pre>\n<p>Passing a list to a function gives the function the <strong>same</strong> list, so changing it inside changes it outside.</p>\n"
+  },
+  {
+   "kind": "exercise",
+   "id": "s02-l02/ex1"
+  },
+  {
+   "kind": "exercise",
+   "id": "s02-l02/ex2"
+  },
+  {
+   "kind": "exercise",
+   "id": "s02-l02/ex3"
+  },
+  {
+   "kind": "exercise",
+   "id": "s02-l02/ex4"
+  },
+  {
+   "kind": "html",
+   "html": "<h2>Recap</h2>\n<ul>\n<li><code>append</code>, <code>insert</code>, <code>pop</code>, <code>remove</code>, <code>extend</code>, <code>sort</code> change the list in place.</li>\n<li><code>sorted(xs)</code> makes a new list; <code>b = a</code> makes <strong>no</strong> copy; use <code>a.copy()</code> or <code>a[:]</code>.</li>\n<li>Prefer functions that build and return new lists; mutate only on purpose.</li>\n</ul>\n"
+  }
+ ],
+ "exercises": {
+  "s02-l02/ex1": {
+   "id": "s02-l02/ex1",
+   "localId": "ex1",
+   "type": "predict",
+   "title": "The aliasing trap",
+   "concepts": [
+    "list.alias"
+   ],
+   "reviews": [],
+   "optional": false,
+   "timeout": 10,
+   "seeds": 1,
+   "solutionAfter": 3,
+   "noSolution": false,
+   "prompt": "",
+   "hints": [
+    "<p>Which of <code>b</code> and <code>c</code> share the original list?</p>\n"
+   ],
+   "snippet": "a = [1, 2, 3]\nb = a\nc = a.copy()\nb[0] = 99\nc[1] = 77\nprint(a, b, c)\n",
+   "expected": "[99, 2, 3] [99, 2, 3] [1, 77, 3]\n"
+  },
+  "s02-l02/ex2": {
+   "id": "s02-l02/ex2",
+   "localId": "ex2",
+   "type": "code",
+   "title": "Remove outliers (safely)",
+   "concepts": [
+    "list.alias",
+    "list.methods"
+   ],
+   "reviews": [
+    "loop.for_range",
+    "bool.logic"
+   ],
+   "optional": false,
+   "timeout": 10,
+   "seeds": 1,
+   "solutionAfter": 3,
+   "noSolution": false,
+   "prompt": "<p>Write <code>remove_outliers(xs, lo, hi)</code> returning a <strong>new</strong> list holding only the items with\n<code>lo &lt;= x &lt;= hi</code>, in the original order. The input list must not change.</p>\n",
+   "hints": [
+    "<p>Build up a fresh list rather than deleting from the one you were given.</p>\n",
+    "<p><code>for x in xs:</code> and <code>append</code> the ones satisfying <code>lo &lt;= x &lt;= hi</code>.</p>\n"
+   ],
+   "files": {
+    "main.py": "def remove_outliers(xs, lo, hi):\n    ...\n"
+   },
+   "solution": {
+    "main.py": "def remove_outliers(xs, lo, hi):\n    kept = []\n    for x in xs:\n        if lo <= x <= hi:\n            kept.append(x)\n    return kept\n"
+   },
+   "readonly": [],
+   "entry": "main.py",
+   "tests": "@test(\"example\", visible=True)\ndef _():\n    expect_equal(remove_outliers([1, 50, 3, -20, 7], 0, 10), [1, 3, 7], msg=\"remove_outliers([1, 50, 3, -20, 7], 0, 10)\")\n\n@test(\"the input is not changed\")\ndef _():\n    data = [5, 100, 6]\n    out = remove_outliers(data, 0, 10)\n    expect_equal(data, [5, 100, 6], msg=\"The input list after the call\")\n    expect(out is not data, \"Return a new list, not the same one.\")\n\n@test(\"edges are inclusive; empty input\")\ndef _():\n    expect_equal(remove_outliers([0, 10, 11], 0, 10), [0, 10], msg=\"remove_outliers([0, 10, 11], 0, 10)\")\n    expect_equal(remove_outliers([], 0, 1), [], msg=\"remove_outliers([], 0, 1)\")\n"
+  },
+  "s02-l02/ex3": {
+   "id": "s02-l02/ex3",
+   "localId": "ex3",
+   "type": "code",
+   "title": "A queue of orders",
+   "concepts": [
+    "list.methods"
+   ],
+   "reviews": [],
+   "optional": false,
+   "timeout": 10,
+   "seeds": 1,
+   "solutionAfter": 3,
+   "noSolution": false,
+   "prompt": "<p>Orders arrive at the back and are served from the front (first in, first out). Write\n<code>serve(queue, n)</code> that removes and returns the first <code>n</code> items of <code>queue</code> as a list (in serving\norder), <strong>modifying <code>queue</code></strong> so they're gone. Assume <code>n &lt;= len(queue)</code>.</p>\n",
+   "hints": [
+    "<p><code>pop(0)</code> removes and returns the front item. Repeat it <code>n</code> times.</p>\n",
+    "<p>Collect each popped item in a new list and return that list at the end.</p>\n"
+   ],
+   "files": {
+    "main.py": "def serve(queue, n):\n    ...\n"
+   },
+   "solution": {
+    "main.py": "def serve(queue, n):\n    served = []\n    for _ in range(n):\n        served.append(queue.pop(0))\n    return served\n"
+   },
+   "readonly": [],
+   "entry": "main.py",
+   "tests": "@test(\"example\", visible=True)\ndef _():\n    q = [\"a\", \"b\", \"c\", \"d\"]\n    expect_equal(serve(q, 2), [\"a\", \"b\"], msg=\"serve(q, 2) return value\")\n    expect_equal(q, [\"c\", \"d\"], msg=\"queue afterwards\")\n\n@test(\"serve everything, serve nothing\")\ndef _():\n    q = [1, 2]\n    expect_equal(serve(q, 0), [], msg=\"serve(q, 0)\")\n    expect_equal(q, [1, 2], msg=\"queue after serving 0\")\n    expect_equal(serve(q, 2), [1, 2], msg=\"serve(q, 2)\")\n    expect_equal(q, [], msg=\"queue after serving all\")\n"
+  },
+  "s02-l02/ex4": {
+   "id": "s02-l02/ex4",
+   "localId": "ex4",
+   "type": "fix",
+   "title": "It changed my data!",
+   "concepts": [
+    "list.alias",
+    "list.methods"
+   ],
+   "reviews": [],
+   "optional": false,
+   "timeout": 10,
+   "seeds": 1,
+   "solutionAfter": 3,
+   "noSolution": false,
+   "prompt": "<p><code>sorted_prices(prices)</code> should return a sorted list <strong>without</strong> changing the caller's list,\nand <code>highest(prices)</code> should return the maximum. Right now the caller's data gets reordered.\nFix <code>sorted_prices</code> (one line).</p>\n",
+   "hints": [
+    "<p><code>.sort()</code> changes the list itself. Which tool gives you a new sorted list?</p>\n",
+    "<p>It's a built-in function (not a method) that takes the list as its argument.</p>\n"
+   ],
+   "files": {
+    "main.py": "def sorted_prices(prices):\n    prices.sort()\n    return prices\n\ndef highest(prices):\n    return max(prices)\n"
+   },
+   "solution": {
+    "main.py": "def sorted_prices(prices):\n    return sorted(prices)\n\ndef highest(prices):\n    return max(prices)\n"
+   },
+   "readonly": [],
+   "entry": "main.py",
+   "tests": "@test(\"returns a sorted list\", visible=True)\ndef _():\n    expect_equal(sorted_prices([3, 1, 2]), [1, 2, 3], msg=\"sorted_prices([3, 1, 2])\")\n\n@test(\"does not change its argument\")\ndef _():\n    data = [3, 1, 2]\n    sorted_prices(data)\n    expect_equal(data, [3, 1, 2], msg=\"The original list after sorted_prices\")\n"
+  }
+ }
+}

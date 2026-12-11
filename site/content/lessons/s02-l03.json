@@ -1,0 +1,166 @@
+{
+ "id": "s02-l03",
+ "title": "Iterating over lists",
+ "stage": 2,
+ "kind": "lesson",
+ "minutes": 25,
+ "concepts": [
+  "iter.for_each",
+  "iter.enumerate_zip"
+ ],
+ "blocks": [
+  {
+   "kind": "html",
+   "html": "<h2>Loop over the items, not the indices</h2>\n<pre class=\"code-block runnable\" data-code=\"for p in [101, 99, 104]:&#10;    print(p)&#10;\"><code class=\"hl\"><span class=\"k\">for</span> <span class=\"n\">p</span> <span class=\"ow\">in</span> <span class=\"p\">[</span><span class=\"mi\">101</span><span class=\"p\">,</span> <span class=\"mi\">99</span><span class=\"p\">,</span> <span class=\"mi\">104</span><span class=\"p\">]:</span>\n    <span class=\"nb\">print</span><span class=\"p\">(</span><span class=\"n\">p</span><span class=\"p\">)</span>\n</code></pre>\n<p>Need the position too? <code>enumerate</code> gives <code>(index, item)</code> pairs. Walking two lists together?\n<code>zip</code> pairs them up and stops at the shorter one.</p>\n<pre class=\"code-block runnable\" data-code=\"names = [&quot;bid&quot;, &quot;ask&quot;]&#10;vals = [99.5, 100.5]&#10;for i, n in enumerate(names):&#10;    print(i, n)&#10;for n, v in zip(names, vals):&#10;    print(n, v)&#10;prices = [1, 2, 4, 8]&#10;print(list(zip(prices, prices[1:])))   # consecutive pairs&#10;\"><code class=\"hl\"><span class=\"n\">names</span> <span class=\"o\">=</span> <span class=\"p\">[</span><span class=\"s2\">\"bid\"</span><span class=\"p\">,</span> <span class=\"s2\">\"ask\"</span><span class=\"p\">]</span>\n<span class=\"n\">vals</span> <span class=\"o\">=</span> <span class=\"p\">[</span><span class=\"mf\">99.5</span><span class=\"p\">,</span> <span class=\"mf\">100.5</span><span class=\"p\">]</span>\n<span class=\"k\">for</span> <span class=\"n\">i</span><span class=\"p\">,</span> <span class=\"n\">n</span> <span class=\"ow\">in</span> <span class=\"nb\">enumerate</span><span class=\"p\">(</span><span class=\"n\">names</span><span class=\"p\">):</span>\n    <span class=\"nb\">print</span><span class=\"p\">(</span><span class=\"n\">i</span><span class=\"p\">,</span> <span class=\"n\">n</span><span class=\"p\">)</span>\n<span class=\"k\">for</span> <span class=\"n\">n</span><span class=\"p\">,</span> <span class=\"n\">v</span> <span class=\"ow\">in</span> <span class=\"nb\">zip</span><span class=\"p\">(</span><span class=\"n\">names</span><span class=\"p\">,</span> <span class=\"n\">vals</span><span class=\"p\">):</span>\n    <span class=\"nb\">print</span><span class=\"p\">(</span><span class=\"n\">n</span><span class=\"p\">,</span> <span class=\"n\">v</span><span class=\"p\">)</span>\n<span class=\"n\">prices</span> <span class=\"o\">=</span> <span class=\"p\">[</span><span class=\"mi\">1</span><span class=\"p\">,</span> <span class=\"mi\">2</span><span class=\"p\">,</span> <span class=\"mi\">4</span><span class=\"p\">,</span> <span class=\"mi\">8</span><span class=\"p\">]</span>\n<span class=\"nb\">print</span><span class=\"p\">(</span><span class=\"nb\">list</span><span class=\"p\">(</span><span class=\"nb\">zip</span><span class=\"p\">(</span><span class=\"n\">prices</span><span class=\"p\">,</span> <span class=\"n\">prices</span><span class=\"p\">[</span><span class=\"mi\">1</span><span class=\"p\">:])))</span>   <span class=\"c1\"># consecutive pairs</span>\n</code></pre>\n<blockquote>\n<p>📈 <strong>Market note: positions.</strong> Your <strong>position</strong> is how much of an asset you hold. Buying 100 adds +100,\nselling 40 adds −40 (negative means you are <em>short</em>: you owe the market that asset).\nAfter a list of trades your position is their running total.</p>\n</blockquote>\n"
+  },
+  {
+   "kind": "exercise",
+   "id": "s02-l03/ex1"
+  },
+  {
+   "kind": "exercise",
+   "id": "s02-l03/ex2"
+  },
+  {
+   "kind": "exercise",
+   "id": "s02-l03/ex3"
+  },
+  {
+   "kind": "exercise",
+   "id": "s02-l03/ex4"
+  },
+  {
+   "kind": "html",
+   "html": "<h2>Recap</h2>\n<ul>\n<li><code>for x in xs</code>, <code>enumerate(xs)</code> for indices, <code>zip(a, b)</code> for walking lists together.</li>\n<li><code>zip(xs, xs[1:])</code> gives consecutive pairs.</li>\n<li>Positions are running totals of signed trades; drawdown is the fall from the running peak.</li>\n</ul>\n"
+  }
+ ],
+ "exercises": {
+  "s02-l03/ex1": {
+   "id": "s02-l03/ex1",
+   "localId": "ex1",
+   "type": "code",
+   "title": "Running position",
+   "concepts": [
+    "iter.for_each",
+    "market.position"
+   ],
+   "reviews": [
+    "loop.accumulator"
+   ],
+   "optional": false,
+   "timeout": 10,
+   "seeds": 1,
+   "solutionAfter": 3,
+   "noSolution": false,
+   "prompt": "<p>Write <code>running_position(trades)</code>, where <code>trades</code> is a list of signed quantities, returning the\nlist of positions <strong>after each trade</strong>. <code>[100, -40, -80]</code> gives <code>[100, 60, -20]</code>.</p>\n",
+   "hints": [
+    "<p>An accumulator, but you record its value after every step.</p>\n",
+    "<p><code>position += t</code> then <code>out.append(position)</code> inside the loop.</p>\n"
+   ],
+   "files": {
+    "main.py": "def running_position(trades):\n    ...\n"
+   },
+   "solution": {
+    "main.py": "def running_position(trades):\n    position = 0\n    out = []\n    for t in trades:\n        position += t\n        out.append(position)\n    return out\n"
+   },
+   "readonly": [],
+   "entry": "main.py",
+   "tests": "@test(\"example\", visible=True)\ndef _():\n    expect_equal(running_position([100, -40, -80]), [100, 60, -20], msg=\"running_position([100, -40, -80])\")\n\n@test(\"edge cases\")\ndef _():\n    expect_equal(running_position([]), [], msg=\"running_position([])\")\n    expect_equal(running_position([5]), [5], msg=\"running_position([5])\")\n    expect_equal(running_position([1, 1, 1, 1]), [1, 2, 3, 4], msg=\"running_position([1, 1, 1, 1])\")\n"
+  },
+  "s02-l03/ex2": {
+   "id": "s02-l03/ex2",
+   "localId": "ex2",
+   "type": "code",
+   "title": "Pairwise returns with zip",
+   "concepts": [
+    "iter.enumerate_zip"
+   ],
+   "reviews": [
+    "market.price_return",
+    "list.slice"
+   ],
+   "optional": false,
+   "timeout": 10,
+   "seeds": 1,
+   "solutionAfter": 3,
+   "noSolution": false,
+   "prompt": "<p>Rewrite <code>simple_returns(prices)</code> (the one-step returns) <strong>using <code>zip(prices, prices[1:])</code></strong>\nand no indexing. <code>[100, 110, 99]</code> gives <code>[0.1, -0.1]</code>.</p>\n",
+   "hints": [
+    "<p><code>zip(prices, prices[1:])</code> gives (today, tomorrow) pairs.</p>\n",
+    "<p><code>for old, new in zip(prices, prices[1:]):</code></p>\n"
+   ],
+   "files": {
+    "main.py": "def simple_returns(prices):\n    ...\n"
+   },
+   "solution": {
+    "main.py": "def simple_returns(prices):\n    out = []\n    for old, new in zip(prices, prices[1:]):\n        out.append((new - old) / old)\n    return out\n"
+   },
+   "readonly": [],
+   "entry": "main.py",
+   "tests": "@test(\"example\", visible=True)\ndef _():\n    r = simple_returns([100, 110, 99])\n    expect(len(r) == 2, f\"Expected 2 returns, got {len(r)}.\")\n    expect_close(r[0], 0.1, msg=\"r[0]\")\n    expect_close(r[1], -0.1, msg=\"r[1]\")\n\n@test(\"short inputs\")\ndef _():\n    expect_equal(simple_returns([1]), [], msg=\"simple_returns([1])\")\n    expect_equal(simple_returns([]), [], msg=\"simple_returns([])\")\n\n@test(\"uses zip\")\ndef _():\n    expect_calls(\"zip\")\n"
+  },
+  "s02-l03/ex3": {
+   "id": "s02-l03/ex3",
+   "localId": "ex3",
+   "type": "code",
+   "title": "Worst day",
+   "concepts": [
+    "iter.enumerate_zip"
+   ],
+   "reviews": [
+    "loop.break_continue"
+   ],
+   "optional": false,
+   "timeout": 10,
+   "seeds": 1,
+   "solutionAfter": 3,
+   "noSolution": false,
+   "prompt": "<p>Write <code>worst_day(returns)</code> returning the <strong>index</strong> of the smallest (most negative) item,\nusing <code>enumerate</code>. If there's a tie, return the first. Assume the list isn't empty.</p>\n",
+   "hints": [
+    "<p>Keep the index of the smallest value seen so far and update it when you find something smaller.</p>\n",
+    "<p>Compare <code>r &lt; returns[best_i]</code> inside <code>for i, r in enumerate(returns):</code>.</p>\n"
+   ],
+   "files": {
+    "main.py": "def worst_day(returns):\n    ...\n"
+   },
+   "solution": {
+    "main.py": "def worst_day(returns):\n    best_i = 0\n    for i, r in enumerate(returns):\n        if r < returns[best_i]:\n            best_i = i\n    return best_i\n"
+   },
+   "readonly": [],
+   "entry": "main.py",
+   "tests": "@test(\"example\", visible=True)\ndef _():\n    expect_equal(worst_day([0.01, -0.05, 0.02, -0.03]), 1, msg=\"worst_day([0.01, -0.05, 0.02, -0.03])\")\n\n@test(\"edge cases\")\ndef _():\n    expect_equal(worst_day([3]), 0, msg=\"worst_day([3])\")\n    expect_equal(worst_day([-1, 2, -1]), 0, msg=\"worst_day with a tie\")\n    expect_equal(worst_day([5, 4, 3, 2]), 3, msg=\"worst_day([5, 4, 3, 2])\")\n\n@test(\"uses enumerate\")\ndef _():\n    expect_calls(\"enumerate\")\n"
+  },
+  "s02-l03/ex4": {
+   "id": "s02-l03/ex4",
+   "localId": "ex4",
+   "type": "code",
+   "title": "Maximum drawdown",
+   "concepts": [
+    "iter.for_each",
+    "market.drawdown"
+   ],
+   "reviews": [
+    "loop.accumulator"
+   ],
+   "optional": true,
+   "timeout": 10,
+   "seeds": 1,
+   "solutionAfter": 3,
+   "noSolution": false,
+   "prompt": "<p>A <strong>drawdown</strong> is how far the price has fallen from its highest earlier point. The\n<strong>maximum drawdown</strong> is the largest such fall, a key risk number. Write <code>max_drawdown(prices)</code>\nreturning the maximum of <code>peak - price</code> in <strong>one pass</strong>, where <code>peak</code> is the highest price so far.\nFor <code>[100, 120, 90, 110, 80]</code> it is <code>40</code> (from 120 down to 80). A rising list gives <code>0</code>.</p>\n",
+   "hints": [
+    "<p>Track two things as you go: the highest price so far, and the biggest fall found so far.</p>\n",
+    "<p>For each price: update <code>peak</code> if it's higher, then compare <code>peak - p</code> with the worst fall.</p>\n"
+   ],
+   "files": {
+    "main.py": "def max_drawdown(prices):\n    ...\n"
+   },
+   "solution": {
+    "main.py": "def max_drawdown(prices):\n    peak = prices[0]\n    worst = 0\n    for p in prices:\n        if p > peak:\n            peak = p\n        if peak - p > worst:\n            worst = peak - p\n    return worst\n"
+   },
+   "readonly": [],
+   "entry": "main.py",
+   "tests": "@test(\"examples\")\ndef _():\n    expect_equal(max_drawdown([100, 120, 90, 110, 80]), 40, msg=\"max_drawdown([100, 120, 90, 110, 80])\")\n    expect_equal(max_drawdown([1, 2, 3]), 0, msg=\"max_drawdown([1, 2, 3])\")\n    expect_equal(max_drawdown([5, 4, 3]), 2, msg=\"max_drawdown([5, 4, 3])\")\n\n@test(\"single price, recovery\")\ndef _():\n    expect_equal(max_drawdown([7]), 0, msg=\"max_drawdown([7])\")\n    expect_equal(max_drawdown([10, 5, 20, 18]), 5, msg=\"max_drawdown([10, 5, 20, 18])\")\n"
+  }
+ }
+}

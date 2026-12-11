@@ -1,0 +1,139 @@
+{
+ "id": "s02-l09",
+ "title": "Sets",
+ "stage": 2,
+ "kind": "lesson",
+ "minutes": 20,
+ "concepts": [
+  "set.basic",
+  "set.ops"
+ ],
+ "blocks": [
+  {
+   "kind": "html",
+   "html": "<h2>Unordered, no duplicates</h2>\n<pre class=\"code-block runnable\" data-code=\"s = {3, 1, 3, 2, 1}&#10;print(s, len(s))                  # duplicates vanish&#10;s.add(9)&#10;print(2 in s)                     # fast membership test&#10;print(set([1, 1, 2]), set(&quot;hello&quot;))&#10;a, b = {1, 2, 3}, {3, 4}&#10;print(a | b, a &amp; b, a - b, a ^ b)  # union, intersection, difference, symmetric difference&#10;\"><code class=\"hl\"><span class=\"n\">s</span> <span class=\"o\">=</span> <span class=\"p\">{</span><span class=\"mi\">3</span><span class=\"p\">,</span> <span class=\"mi\">1</span><span class=\"p\">,</span> <span class=\"mi\">3</span><span class=\"p\">,</span> <span class=\"mi\">2</span><span class=\"p\">,</span> <span class=\"mi\">1</span><span class=\"p\">}</span>\n<span class=\"nb\">print</span><span class=\"p\">(</span><span class=\"n\">s</span><span class=\"p\">,</span> <span class=\"nb\">len</span><span class=\"p\">(</span><span class=\"n\">s</span><span class=\"p\">))</span>                  <span class=\"c1\"># duplicates vanish</span>\n<span class=\"n\">s</span><span class=\"o\">.</span><span class=\"n\">add</span><span class=\"p\">(</span><span class=\"mi\">9</span><span class=\"p\">)</span>\n<span class=\"nb\">print</span><span class=\"p\">(</span><span class=\"mi\">2</span> <span class=\"ow\">in</span> <span class=\"n\">s</span><span class=\"p\">)</span>                     <span class=\"c1\"># fast membership test</span>\n<span class=\"nb\">print</span><span class=\"p\">(</span><span class=\"nb\">set</span><span class=\"p\">([</span><span class=\"mi\">1</span><span class=\"p\">,</span> <span class=\"mi\">1</span><span class=\"p\">,</span> <span class=\"mi\">2</span><span class=\"p\">]),</span> <span class=\"nb\">set</span><span class=\"p\">(</span><span class=\"s2\">\"hello\"</span><span class=\"p\">))</span>\n<span class=\"n\">a</span><span class=\"p\">,</span> <span class=\"n\">b</span> <span class=\"o\">=</span> <span class=\"p\">{</span><span class=\"mi\">1</span><span class=\"p\">,</span> <span class=\"mi\">2</span><span class=\"p\">,</span> <span class=\"mi\">3</span><span class=\"p\">},</span> <span class=\"p\">{</span><span class=\"mi\">3</span><span class=\"p\">,</span> <span class=\"mi\">4</span><span class=\"p\">}</span>\n<span class=\"nb\">print</span><span class=\"p\">(</span><span class=\"n\">a</span> <span class=\"o\">|</span> <span class=\"n\">b</span><span class=\"p\">,</span> <span class=\"n\">a</span> <span class=\"o\">&amp;</span> <span class=\"n\">b</span><span class=\"p\">,</span> <span class=\"n\">a</span> <span class=\"o\">-</span> <span class=\"n\">b</span><span class=\"p\">,</span> <span class=\"n\">a</span> <span class=\"o\">^</span> <span class=\"n\">b</span><span class=\"p\">)</span>  <span class=\"c1\"># union, intersection, difference, symmetric difference</span>\n</code></pre>\n<p><code>{}</code> is an empty <strong>dict</strong>; make an empty set with <code>set()</code>. Sets have no order and no indexing.</p>\n"
+  },
+  {
+   "kind": "exercise",
+   "id": "s02-l09/ex1"
+  },
+  {
+   "kind": "exercise",
+   "id": "s02-l09/ex2"
+  },
+  {
+   "kind": "exercise",
+   "id": "s02-l09/ex3"
+  },
+  {
+   "kind": "html",
+   "html": "<h2>Recap</h2>\n<ul>\n<li>Sets hold unique items; <code>x in s</code> is fast.</li>\n<li><code>|</code> union, <code>&amp;</code> intersection, <code>-</code> difference, <code>^</code> exactly-one.</li>\n<li><code>set()</code> for empty; <code>sorted(s)</code> when you need an ordered list.</li>\n</ul>\n"
+  }
+ ],
+ "exercises": {
+  "s02-l09/ex1": {
+   "id": "s02-l09/ex1",
+   "localId": "ex1",
+   "type": "code",
+   "title": "Unique symbols",
+   "concepts": [
+    "set.basic"
+   ],
+   "reviews": [
+    "tuple.unpack"
+   ],
+   "optional": false,
+   "timeout": 10,
+   "seeds": 1,
+   "solutionAfter": 3,
+   "noSolution": false,
+   "prompt": "<p>Write <code>unique_symbols(trades)</code> for <code>(symbol, qty)</code> tuples returning the <strong>sorted list</strong> of\ndistinct symbols traded.</p>\n",
+   "hints": [
+    "<p>Collect the symbols into a set to remove duplicates, then make it a sorted list.</p>\n",
+    "<p><code>sorted(some_set)</code> returns a list.</p>\n"
+   ],
+   "files": {
+    "main.py": "def unique_symbols(trades):\n    ...\n"
+   },
+   "solution": {
+    "main.py": "def unique_symbols(trades):\n    return sorted({symbol for symbol, qty in trades})\n"
+   },
+   "readonly": [],
+   "entry": "main.py",
+   "tests": "@test(\"example\", visible=True)\ndef _():\n    expect_equal(unique_symbols([(\"B\", 1), (\"A\", 2), (\"B\", 3)]), [\"A\", \"B\"], msg=\"unique_symbols(...)\")\n\n@test(\"empty\")\ndef _():\n    expect_equal(unique_symbols([]), [], msg=\"unique_symbols([])\")\n"
+  },
+  "s02-l09/ex2": {
+   "id": "s02-l09/ex2",
+   "localId": "ex2",
+   "type": "code",
+   "title": "Both days, only Monday",
+   "concepts": [
+    "set.ops"
+   ],
+   "reviews": [
+    "set.basic"
+   ],
+   "optional": false,
+   "timeout": 10,
+   "seeds": 1,
+   "solutionAfter": 3,
+   "noSolution": false,
+   "prompt": "<p><code>monday</code> and <code>tuesday</code> are lists of symbols traded on each day. Write\n<code>compare_days(monday, tuesday)</code> returning a tuple of three <strong>sorted lists</strong>:\n(traded on both days, only Monday, only Tuesday).</p>\n",
+   "hints": [
+    "<p>Turn both lists into sets; each answer is one set operator.</p>\n",
+    "<p><code>&amp;</code> both, <code>-</code> only the first, and the reverse subtraction for the third.</p>\n"
+   ],
+   "files": {
+    "main.py": "def compare_days(monday, tuesday):\n    ...\n"
+   },
+   "solution": {
+    "main.py": "def compare_days(monday, tuesday):\n    m, t = set(monday), set(tuesday)\n    return sorted(m & t), sorted(m - t), sorted(t - m)\n"
+   },
+   "readonly": [],
+   "entry": "main.py",
+   "tests": "@test(\"example\", visible=True)\ndef _():\n    expect_equal(compare_days([\"A\", \"B\", \"C\"], [\"B\", \"C\", \"D\", \"D\"]), ([\"B\", \"C\"], [\"A\"], [\"D\"]), msg=\"compare_days(...)\")\n\n@test(\"disjoint and empty\")\ndef _():\n    expect_equal(compare_days([\"A\"], [\"B\"]), ([], [\"A\"], [\"B\"]), msg=\"compare_days(['A'], ['B'])\")\n    expect_equal(compare_days([], []), ([], [], []), msg=\"compare_days([], [])\")\n"
+  },
+  "s02-l09/ex3": {
+   "id": "s02-l09/ex3",
+   "localId": "ex3",
+   "type": "mcq",
+   "title": "Why use a set?",
+   "concepts": [
+    "set.basic"
+   ],
+   "reviews": [],
+   "optional": false,
+   "timeout": 10,
+   "seeds": 1,
+   "solutionAfter": 3,
+   "noSolution": false,
+   "prompt": "<p>You must check millions of times whether an order id is in a collection of 100,000 known ids.\nWhich is best?</p>\n",
+   "hints": [
+    "<p>Which structure is built for &quot;is it in there?&quot; questions?</p>\n"
+   ],
+   "options": [
+    {
+     "html": "<p>A list: <code>id in ids</code></p>\n",
+     "correct": false,
+     "why": "<p>That scans the list item by item (up to 100,000 comparisons per check).</p>\n"
+    },
+    {
+     "html": "<p>A set: <code>id in ids</code></p>\n",
+     "correct": true,
+     "why": "<p>Right: set (and dict) lookups take roughly constant time however big they are.</p>\n"
+    },
+    {
+     "html": "<p>A sorted list with a loop</p>\n",
+     "correct": false,
+     "why": "<p>Still slower, and more code.</p>\n"
+    },
+    {
+     "html": "<p>A string of ids joined together</p>\n",
+     "correct": false,
+     "why": "<p>Awkward and slow, and risks false matches.</p>\n"
+    }
+   ],
+   "multi": false
+  }
+ }
+}

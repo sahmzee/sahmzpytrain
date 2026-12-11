@@ -1,0 +1,142 @@
+{
+ "id": "s02-l12",
+ "title": "Choosing data structures",
+ "stage": 2,
+ "kind": "lesson",
+ "minutes": 25,
+ "concepts": [
+  "ds.choose",
+  "dict.nested"
+ ],
+ "blocks": [
+  {
+   "kind": "html",
+   "html": "<h2>Which container?</h2>\n<table>\n<thead>\n<tr>\n<th>You need…</th>\n<th>Use</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>An ordered collection you change</td>\n<td><code>list</code></td>\n</tr>\n<tr>\n<td>A fixed bundle of values (a record, a dict key)</td>\n<td><code>tuple</code></td>\n</tr>\n<tr>\n<td>Fast lookup by a name or id</td>\n<td><code>dict</code></td>\n</tr>\n<tr>\n<td>Unique items / fast &quot;is it in there?&quot;</td>\n<td><code>set</code></td>\n</tr>\n</tbody>\n</table>\n<p>Real data often combines them: a <strong>list of dicts</strong> is a table, with one dict per row:</p>\n<pre class=\"code-block runnable\" data-code=\"trades = [&#10;    {&quot;id&quot;: 1, &quot;symbol&quot;: &quot;ABC&quot;, &quot;qty&quot;: 10},&#10;    {&quot;id&quot;: 2, &quot;symbol&quot;: &quot;XYZ&quot;, &quot;qty&quot;: -5},&#10;]&#10;print(trades[1][&quot;symbol&quot;])&#10;by_id = {t[&quot;id&quot;]: t for t in trades}   # an index for fast lookup&#10;print(by_id[2][&quot;qty&quot;])&#10;\"><code class=\"hl\"><span class=\"n\">trades</span> <span class=\"o\">=</span> <span class=\"p\">[</span>\n    <span class=\"p\">{</span><span class=\"s2\">\"id\"</span><span class=\"p\">:</span> <span class=\"mi\">1</span><span class=\"p\">,</span> <span class=\"s2\">\"symbol\"</span><span class=\"p\">:</span> <span class=\"s2\">\"ABC\"</span><span class=\"p\">,</span> <span class=\"s2\">\"qty\"</span><span class=\"p\">:</span> <span class=\"mi\">10</span><span class=\"p\">},</span>\n    <span class=\"p\">{</span><span class=\"s2\">\"id\"</span><span class=\"p\">:</span> <span class=\"mi\">2</span><span class=\"p\">,</span> <span class=\"s2\">\"symbol\"</span><span class=\"p\">:</span> <span class=\"s2\">\"XYZ\"</span><span class=\"p\">,</span> <span class=\"s2\">\"qty\"</span><span class=\"p\">:</span> <span class=\"o\">-</span><span class=\"mi\">5</span><span class=\"p\">},</span>\n<span class=\"p\">]</span>\n<span class=\"nb\">print</span><span class=\"p\">(</span><span class=\"n\">trades</span><span class=\"p\">[</span><span class=\"mi\">1</span><span class=\"p\">][</span><span class=\"s2\">\"symbol\"</span><span class=\"p\">])</span>\n<span class=\"n\">by_id</span> <span class=\"o\">=</span> <span class=\"p\">{</span><span class=\"n\">t</span><span class=\"p\">[</span><span class=\"s2\">\"id\"</span><span class=\"p\">]:</span> <span class=\"n\">t</span> <span class=\"k\">for</span> <span class=\"n\">t</span> <span class=\"ow\">in</span> <span class=\"n\">trades</span><span class=\"p\">}</span>   <span class=\"c1\"># an index for fast lookup</span>\n<span class=\"nb\">print</span><span class=\"p\">(</span><span class=\"n\">by_id</span><span class=\"p\">[</span><span class=\"mi\">2</span><span class=\"p\">][</span><span class=\"s2\">\"qty\"</span><span class=\"p\">])</span>\n</code></pre>\n<p>Looking something up in a <strong>list</strong> means scanning it; in a <strong>dict</strong> it's one step. With 100,000 rows that is\nthe difference between instant and painfully slow.</p>\n"
+  },
+  {
+   "kind": "exercise",
+   "id": "s02-l12/ex1"
+  },
+  {
+   "kind": "exercise",
+   "id": "s02-l12/ex2"
+  },
+  {
+   "kind": "exercise",
+   "id": "s02-l12/ex3"
+  },
+  {
+   "kind": "html",
+   "html": "<h2>Recap</h2>\n<ul>\n<li>list = ordered &amp; changeable, tuple = fixed record, dict = lookup by key, set = unique &amp; fast <code>in</code>.</li>\n<li>A list of dicts is a table; build a dict index when you look things up repeatedly.</li>\n<li>Choosing the right structure often matters more than clever code.</li>\n</ul>\n"
+  }
+ ],
+ "exercises": {
+  "s02-l12/ex1": {
+   "id": "s02-l12/ex1",
+   "localId": "ex1",
+   "type": "code",
+   "title": "Index by id",
+   "concepts": [
+    "ds.choose",
+    "dict.comp"
+   ],
+   "reviews": [
+    "dict.nested"
+   ],
+   "optional": false,
+   "timeout": 10,
+   "seeds": 1,
+   "solutionAfter": 3,
+   "noSolution": false,
+   "prompt": "<p>Write <code>index_by_id(records)</code> returning a dict from each record's <code>&quot;id&quot;</code> to the whole record.</p>\n",
+   "hints": [
+    "<p>A dict comprehension: the key is <code>r[&quot;id&quot;]</code>, the value is <code>r</code>.</p>\n",
+    "<p><code>{r[&quot;id&quot;]: r for r in records}</code></p>\n"
+   ],
+   "files": {
+    "main.py": "def index_by_id(records):\n    ...\n"
+   },
+   "solution": {
+    "main.py": "def index_by_id(records):\n    return {r[\"id\"]: r for r in records}\n"
+   },
+   "readonly": [],
+   "entry": "main.py",
+   "tests": "@test(\"example\", visible=True)\ndef _():\n    recs = [{\"id\": 7, \"x\": 1}, {\"id\": 3, \"x\": 2}]\n    idx = index_by_id(recs)\n    expect_equal(idx, {7: {\"id\": 7, \"x\": 1}, 3: {\"id\": 3, \"x\": 2}}, msg=\"index_by_id(recs)\")\n\n@test(\"empty; shares the records\")\ndef _():\n    expect_equal(index_by_id([]), {}, msg=\"index_by_id([])\")\n    r = {\"id\": 1}\n    expect(index_by_id([r])[1] is r, \"The values should be the same record objects.\")\n"
+  },
+  "s02-l12/ex2": {
+   "id": "s02-l12/ex2",
+   "localId": "ex2",
+   "type": "mcq",
+   "title": "Pick the structure",
+   "concepts": [
+    "ds.choose"
+   ],
+   "reviews": [],
+   "optional": false,
+   "timeout": 10,
+   "seeds": 1,
+   "solutionAfter": 3,
+   "noSolution": false,
+   "prompt": "<p>You're tracking the <strong>best price at each price level</strong> of an order book: price → total size, and you\nupdate and look up by price constantly. Which is the most natural?</p>\n",
+   "hints": [
+    "<p>You always ask &quot;what is the size at <strong>this</strong> price?&quot;</p>\n"
+   ],
+   "options": [
+    {
+     "html": "<p>A list of sizes where the index is the price</p>\n",
+     "correct": false,
+     "why": "<p>Prices like 99.75 aren't valid list indices.</p>\n"
+    },
+    {
+     "html": "<p>A dict <code>{price: total_size}</code></p>\n",
+     "correct": true,
+     "why": "<p>Yes: lookup and update by price are single steps.</p>\n"
+    },
+    {
+     "html": "<p>A set of prices</p>\n",
+     "correct": false,
+     "why": "<p>A set remembers which prices exist, but not the size at each.</p>\n"
+    },
+    {
+     "html": "<p>A tuple <code>(price, size)</code></p>\n",
+     "correct": false,
+     "why": "<p>A tuple holds one level only, and can't be updated.</p>\n"
+    }
+   ],
+   "multi": false
+  },
+  "s02-l12/ex3": {
+   "id": "s02-l12/ex3",
+   "localId": "ex3",
+   "type": "fix",
+   "title": "Slow lookups",
+   "concepts": [
+    "ds.choose",
+    "set.basic"
+   ],
+   "reviews": [
+    "loop.nested",
+    "dict.basic"
+   ],
+   "optional": false,
+   "timeout": 10,
+   "seeds": 1,
+   "solutionAfter": 3,
+   "noSolution": false,
+   "prompt": "<p><code>count_known(order_ids, known_ids)</code> counts how many of <code>order_ids</code> appear in <code>known_ids</code>. It works, but\nit scans the whole list for every id. Make it fast by changing the data structure (not the answer).</p>\n",
+   "hints": [
+    "<p>The slow part is looking each id up in a <strong>list</strong>. Which structure answers &quot;is it in there?&quot; quickly?</p>\n",
+    "<p>Convert <code>known_ids</code> to a set once, before the loop.</p>\n"
+   ],
+   "files": {
+    "main.py": "def count_known(order_ids, known_ids):\n    count = 0\n    for oid in order_ids:\n        for k in known_ids:\n            if oid == k:\n                count += 1\n                break\n    return count\n"
+   },
+   "solution": {
+    "main.py": "def count_known(order_ids, known_ids):\n    known = set(known_ids)\n    count = 0\n    for oid in order_ids:\n        if oid in known:\n            count += 1\n    return count\n"
+   },
+   "readonly": [],
+   "entry": "main.py",
+   "tests": "@test(\"correct answers\", visible=True)\ndef _():\n    expect_equal(count_known([1, 2, 3, 4], [2, 4, 9]), 2, msg=\"count_known([1, 2, 3, 4], [2, 4, 9])\")\n    expect_equal(count_known([], [1]), 0, msg=\"count_known([], [1])\")\n    expect_equal(count_known([5, 5], [5]), 2, msg=\"duplicates in order_ids count each time\")\n\n@test(\"fast on big inputs\")\ndef _():\n    import time\n    ids = list(range(20000))\n    t0 = time.time()\n    r = count_known(ids, list(range(10000, 30000)))\n    elapsed = time.time() - t0\n    expect_equal(r, 10000, msg=\"count_known on large lists\")\n    expect(elapsed < 1.0, f\"That took {elapsed:.1f}s: scanning a list for every id is too slow.\")\n"
+  }
+ }
+}

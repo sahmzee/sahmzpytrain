@@ -879,6 +879,790 @@
      ]
     }
    ]
+  },
+  {
+   "n": 2,
+   "title": "Data structures",
+   "goal": "Store and process collections with lists, tuples, dicts and sets, and compute statistics from scratch.",
+   "lessons": [
+    {
+     "id": "s02-l01",
+     "title": "Lists I",
+     "kind": "lesson",
+     "minutes": 25,
+     "concepts": [
+      "list.index",
+      "list.slice"
+     ],
+     "exercises": [
+      {
+       "id": "s02-l01/ex1",
+       "optional": false,
+       "type": "code",
+       "concepts": [
+        "list.index",
+        "func.multi_return"
+       ]
+      },
+      {
+       "id": "s02-l01/ex2",
+       "optional": false,
+       "type": "predict",
+       "concepts": [
+        "list.slice"
+       ]
+      },
+      {
+       "id": "s02-l01/ex3",
+       "optional": false,
+       "type": "code",
+       "concepts": [
+        "list.index",
+        "loop.for_range",
+        "market.price_return",
+        "func.return"
+       ]
+      },
+      {
+       "id": "s02-l01/ex4",
+       "optional": false,
+       "type": "fix",
+       "concepts": [
+        "list.index"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "s02-l02",
+     "title": "Lists II: mutation and aliasing",
+     "kind": "lesson",
+     "minutes": 25,
+     "concepts": [
+      "list.methods",
+      "list.alias"
+     ],
+     "exercises": [
+      {
+       "id": "s02-l02/ex1",
+       "optional": false,
+       "type": "predict",
+       "concepts": [
+        "list.alias"
+       ]
+      },
+      {
+       "id": "s02-l02/ex2",
+       "optional": false,
+       "type": "code",
+       "concepts": [
+        "list.alias",
+        "list.methods",
+        "loop.for_range",
+        "bool.logic"
+       ]
+      },
+      {
+       "id": "s02-l02/ex3",
+       "optional": false,
+       "type": "code",
+       "concepts": [
+        "list.methods"
+       ]
+      },
+      {
+       "id": "s02-l02/ex4",
+       "optional": false,
+       "type": "fix",
+       "concepts": [
+        "list.alias",
+        "list.methods"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "s02-l03",
+     "title": "Iterating over lists",
+     "kind": "lesson",
+     "minutes": 25,
+     "concepts": [
+      "iter.for_each",
+      "iter.enumerate_zip"
+     ],
+     "exercises": [
+      {
+       "id": "s02-l03/ex1",
+       "optional": false,
+       "type": "code",
+       "concepts": [
+        "iter.for_each",
+        "market.position",
+        "loop.accumulator"
+       ]
+      },
+      {
+       "id": "s02-l03/ex2",
+       "optional": false,
+       "type": "code",
+       "concepts": [
+        "iter.enumerate_zip",
+        "market.price_return",
+        "list.slice"
+       ]
+      },
+      {
+       "id": "s02-l03/ex3",
+       "optional": false,
+       "type": "code",
+       "concepts": [
+        "iter.enumerate_zip",
+        "loop.break_continue"
+       ]
+      },
+      {
+       "id": "s02-l03/ex4",
+       "optional": true,
+       "type": "code",
+       "concepts": [
+        "iter.for_each",
+        "market.drawdown",
+        "loop.accumulator"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "s02-l04",
+     "title": "List comprehensions",
+     "kind": "lesson",
+     "minutes": 25,
+     "concepts": [
+      "comp.list"
+     ],
+     "exercises": [
+      {
+       "id": "s02-l04/ex1",
+       "optional": false,
+       "type": "code",
+       "concepts": [
+        "comp.list",
+        "arith.intdiv_mod"
+       ]
+      },
+      {
+       "id": "s02-l04/ex2",
+       "optional": false,
+       "type": "code",
+       "concepts": [
+        "comp.list",
+        "loop.for_range"
+       ]
+      },
+      {
+       "id": "s02-l04/ex3",
+       "optional": false,
+       "type": "code",
+       "concepts": [
+        "comp.list",
+        "iter.enumerate_zip",
+        "math.module",
+        "market.price_return"
+       ]
+      },
+      {
+       "id": "s02-l04/ex4",
+       "optional": false,
+       "type": "predict",
+       "concepts": [
+        "comp.list"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "s02-l05",
+     "title": "Tuples and unpacking",
+     "kind": "lesson",
+     "minutes": 25,
+     "concepts": [
+      "tuple.basic",
+      "tuple.unpack"
+     ],
+     "exercises": [
+      {
+       "id": "s02-l05/ex1",
+       "optional": false,
+       "type": "code",
+       "concepts": [
+        "tuple.unpack",
+        "iter.for_each",
+        "loop.accumulator"
+       ]
+      },
+      {
+       "id": "s02-l05/ex2",
+       "optional": false,
+       "type": "code",
+       "concepts": [
+        "tuple.unpack",
+        "market.bid_ask",
+        "str.format_spec"
+       ]
+      },
+      {
+       "id": "s02-l05/ex3",
+       "optional": false,
+       "type": "predict",
+       "concepts": [
+        "tuple.unpack"
+       ]
+      },
+      {
+       "id": "s02-l05/ex4",
+       "optional": false,
+       "type": "mcq",
+       "concepts": [
+        "tuple.basic"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "s02-l06",
+     "title": "Strings II: splitting and cleaning",
+     "kind": "lesson",
+     "minutes": 25,
+     "concepts": [
+      "str.split_join"
+     ],
+     "exercises": [
+      {
+       "id": "s02-l06/ex1",
+       "optional": false,
+       "type": "code",
+       "concepts": [
+        "str.split_join",
+        "tuple.basic",
+        "types.convert"
+       ]
+      },
+      {
+       "id": "s02-l06/ex2",
+       "optional": false,
+       "type": "code",
+       "concepts": [
+        "str.split_join",
+        "iter.enumerate_zip",
+        "str.fstring",
+        "comp.list"
+       ]
+      },
+      {
+       "id": "s02-l06/ex3",
+       "optional": false,
+       "type": "code",
+       "concepts": [
+        "str.split_join"
+       ]
+      },
+      {
+       "id": "s02-l06/ex4",
+       "optional": true,
+       "type": "code",
+       "concepts": [
+        "str.split_join",
+        "comp.list"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "s02-l07",
+     "title": "Dictionaries I",
+     "kind": "lesson",
+     "minutes": 25,
+     "concepts": [
+      "dict.basic",
+      "dict.get_count"
+     ],
+     "exercises": [
+      {
+       "id": "s02-l07/ex1",
+       "optional": false,
+       "type": "code",
+       "concepts": [
+        "dict.get_count",
+        "random.basic",
+        "loop.for_range",
+        "random.seed"
+       ]
+      },
+      {
+       "id": "s02-l07/ex2",
+       "optional": false,
+       "type": "code",
+       "concepts": [
+        "dict.get_count",
+        "market.position",
+        "tuple.unpack",
+        "str.split_join"
+       ]
+      },
+      {
+       "id": "s02-l07/ex3",
+       "optional": false,
+       "type": "predict",
+       "concepts": [
+        "dict.basic",
+        "dict.get_count"
+       ]
+      },
+      {
+       "id": "s02-l07/ex4",
+       "optional": false,
+       "type": "code",
+       "concepts": [
+        "dict.basic",
+        "iter.for_each"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "s02-l08",
+     "title": "Dictionaries II: structure and comprehension",
+     "kind": "lesson",
+     "minutes": 25,
+     "concepts": [
+      "dict.items",
+      "dict.nested",
+      "dict.comp"
+     ],
+     "exercises": [
+      {
+       "id": "s02-l08/ex1",
+       "optional": false,
+       "type": "code",
+       "concepts": [
+        "dict.nested",
+        "dict.items",
+        "market.position",
+        "arith.ops"
+       ]
+      },
+      {
+       "id": "s02-l08/ex2",
+       "optional": false,
+       "type": "code",
+       "concepts": [
+        "dict.nested",
+        "dict.basic",
+        "tuple.unpack",
+        "list.methods"
+       ]
+      },
+      {
+       "id": "s02-l08/ex3",
+       "optional": false,
+       "type": "code",
+       "concepts": [
+        "dict.comp",
+        "dict.items",
+        "dict.get_count",
+        "prob.estimate"
+       ]
+      },
+      {
+       "id": "s02-l08/ex4",
+       "optional": true,
+       "type": "code",
+       "concepts": [
+        "dict.get_count",
+        "dict.items"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "s02-l09",
+     "title": "Sets",
+     "kind": "lesson",
+     "minutes": 20,
+     "concepts": [
+      "set.basic",
+      "set.ops"
+     ],
+     "exercises": [
+      {
+       "id": "s02-l09/ex1",
+       "optional": false,
+       "type": "code",
+       "concepts": [
+        "set.basic",
+        "tuple.unpack"
+       ]
+      },
+      {
+       "id": "s02-l09/ex2",
+       "optional": false,
+       "type": "code",
+       "concepts": [
+        "set.ops",
+        "set.basic"
+       ]
+      },
+      {
+       "id": "s02-l09/ex3",
+       "optional": false,
+       "type": "mcq",
+       "concepts": [
+        "set.basic"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "s02-l10",
+     "title": "Statistics from scratch",
+     "kind": "lesson",
+     "minutes": 30,
+     "concepts": [
+      "stats.mean_var",
+      "stats.median",
+      "stats.corr"
+     ],
+     "exercises": [
+      {
+       "id": "s02-l10/ex1",
+       "optional": false,
+       "type": "code",
+       "concepts": [
+        "stats.mean_var",
+        "func.defaults",
+        "loop.accumulator",
+        "math.module"
+       ]
+      },
+      {
+       "id": "s02-l10/ex2",
+       "optional": false,
+       "type": "code",
+       "concepts": [
+        "stats.median",
+        "list.methods",
+        "list.alias"
+       ]
+      },
+      {
+       "id": "s02-l10/ex3",
+       "optional": false,
+       "type": "code",
+       "concepts": [
+        "stats.corr",
+        "iter.enumerate_zip",
+        "stats.mean_var",
+        "func.compose"
+       ]
+      },
+      {
+       "id": "s02-l10/ex4",
+       "optional": true,
+       "type": "code",
+       "concepts": [
+        "stats.mean_var",
+        "dict.get_count",
+        "random.seed",
+        "prob.estimate"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "s02-l11",
+     "title": "Sorting with keys",
+     "kind": "lesson",
+     "minutes": 25,
+     "concepts": [
+      "sort.key",
+      "sort.stable",
+      "market.order_priority"
+     ],
+     "exercises": [
+      {
+       "id": "s02-l11/ex1",
+       "optional": false,
+       "type": "code",
+       "concepts": [
+        "sort.key",
+        "tuple.basic"
+       ]
+      },
+      {
+       "id": "s02-l11/ex2",
+       "optional": false,
+       "type": "code",
+       "concepts": [
+        "sort.key",
+        "market.order_priority",
+        "market.bid_ask",
+        "func.multi_return"
+       ]
+      },
+      {
+       "id": "s02-l11/ex3",
+       "optional": false,
+       "type": "code",
+       "concepts": [
+        "sort.key",
+        "dict.items",
+        "dict.get_count",
+        "tuple.unpack"
+       ]
+      },
+      {
+       "id": "s02-l11/ex4",
+       "optional": false,
+       "type": "predict",
+       "concepts": [
+        "sort.stable",
+        "market.order_priority"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "s02-l12",
+     "title": "Choosing data structures",
+     "kind": "lesson",
+     "minutes": 25,
+     "concepts": [
+      "ds.choose",
+      "dict.nested"
+     ],
+     "exercises": [
+      {
+       "id": "s02-l12/ex1",
+       "optional": false,
+       "type": "code",
+       "concepts": [
+        "ds.choose",
+        "dict.comp",
+        "dict.nested"
+       ]
+      },
+      {
+       "id": "s02-l12/ex2",
+       "optional": false,
+       "type": "mcq",
+       "concepts": [
+        "ds.choose"
+       ]
+      },
+      {
+       "id": "s02-l12/ex3",
+       "optional": false,
+       "type": "fix",
+       "concepts": [
+        "ds.choose",
+        "set.basic",
+        "loop.nested",
+        "dict.basic"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "s02-p2",
+     "title": "Project: Random Walk Lab",
+     "kind": "project",
+     "minutes": 45,
+     "concepts": [
+      "walk.random",
+      "dict.get_count",
+      "dict.items",
+      "list.methods",
+      "random.seed"
+     ],
+     "exercises": [
+      {
+       "id": "s02-p2/part1",
+       "optional": false,
+       "type": "code",
+       "concepts": [
+        "walk.random",
+        "list.methods",
+        "random.seed",
+        "loop.for_range"
+       ]
+      },
+      {
+       "id": "s02-p2/part2",
+       "optional": false,
+       "type": "code",
+       "concepts": [
+        "walk.random",
+        "iter.enumerate_zip",
+        "loop.break_continue"
+       ]
+      },
+      {
+       "id": "s02-p2/part3",
+       "optional": false,
+       "type": "code",
+       "concepts": [
+        "walk.random",
+        "dict.get_count",
+        "dict.basic",
+        "loop.for_range"
+       ]
+      },
+      {
+       "id": "s02-p2/part4",
+       "optional": false,
+       "type": "code",
+       "concepts": [
+        "dict.items",
+        "stats.mean_var",
+        "loop.accumulator"
+       ]
+      },
+      {
+       "id": "s02-p2/part5",
+       "optional": false,
+       "type": "code",
+       "concepts": [
+        "walk.random",
+        "prob.estimate",
+        "random.seed",
+        "loop.while"
+       ]
+      },
+      {
+       "id": "s02-p2/part6",
+       "optional": true,
+       "type": "code",
+       "concepts": [
+        "walk.random",
+        "prob.estimate",
+        "loop.counter"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "s02-check",
+     "title": "Checkpoint 2: data structures",
+     "kind": "checkpoint",
+     "minutes": 30,
+     "concepts": [
+      "list.slice",
+      "dict.basic",
+      "comp.list",
+      "stats.mean_var",
+      "sort.key"
+     ],
+     "exercises": [
+      {
+       "id": "s02-check/q1",
+       "optional": false,
+       "type": "predict",
+       "concepts": [
+        "list.slice",
+        "list.alias"
+       ]
+      },
+      {
+       "id": "s02-check/q2",
+       "optional": false,
+       "type": "code",
+       "concepts": [
+        "comp.list",
+        "iter.enumerate_zip",
+        "market.price_return"
+       ]
+      },
+      {
+       "id": "s02-check/q3",
+       "optional": false,
+       "type": "code",
+       "concepts": [
+        "dict.get_count",
+        "str.split_join"
+       ]
+      },
+      {
+       "id": "s02-check/q4",
+       "optional": false,
+       "type": "mcq",
+       "concepts": [
+        "ds.choose",
+        "set.basic"
+       ]
+      },
+      {
+       "id": "s02-check/q5",
+       "optional": false,
+       "type": "code",
+       "concepts": [
+        "stats.mean_var",
+        "func.defaults",
+        "math.module"
+       ]
+      },
+      {
+       "id": "s02-check/q6",
+       "optional": false,
+       "type": "fix",
+       "concepts": [
+        "list.alias",
+        "loop.nested"
+       ]
+      },
+      {
+       "id": "s02-check/q7",
+       "optional": false,
+       "type": "code",
+       "concepts": [
+        "dict.nested",
+        "dict.items",
+        "sort.key",
+        "tuple.unpack"
+       ]
+      },
+      {
+       "id": "s02-check/q8",
+       "optional": false,
+       "type": "code",
+       "concepts": [
+        "sort.key",
+        "tuple.unpack"
+       ]
+      },
+      {
+       "id": "s02-check/q9",
+       "optional": false,
+       "type": "code",
+       "concepts": [
+        "iter.enumerate_zip",
+        "bool.logic",
+        "loop.break_continue"
+       ]
+      },
+      {
+       "id": "s02-check/q10",
+       "optional": false,
+       "type": "code",
+       "concepts": [
+        "dict.get_count",
+        "prob.estimate",
+        "dict.comp",
+        "random.seed"
+       ]
+      }
+     ]
+    }
+   ]
   }
  ],
  "concepts": {
@@ -1049,6 +1833,114 @@
   "market.bid_ask": {
    "name": "Bid, ask and tick size",
    "stage": 1
+  },
+  "list.index": {
+   "name": "List indexing",
+   "stage": 2
+  },
+  "list.slice": {
+   "name": "Slicing",
+   "stage": 2
+  },
+  "list.methods": {
+   "name": "List methods (append, pop, insert, remove, sort)",
+   "stage": 2
+  },
+  "list.alias": {
+   "name": "Aliasing and copying",
+   "stage": 2
+  },
+  "iter.for_each": {
+   "name": "for x in xs",
+   "stage": 2
+  },
+  "iter.enumerate_zip": {
+   "name": "enumerate and zip",
+   "stage": 2
+  },
+  "comp.list": {
+   "name": "List comprehensions",
+   "stage": 2
+  },
+  "tuple.basic": {
+   "name": "Tuples",
+   "stage": 2
+  },
+  "tuple.unpack": {
+   "name": "Unpacking",
+   "stage": 2
+  },
+  "str.split_join": {
+   "name": "split, join, strip, replace",
+   "stage": 2
+  },
+  "dict.basic": {
+   "name": "Dictionaries: lookup and update",
+   "stage": 2
+  },
+  "dict.get_count": {
+   "name": "dict.get and counting",
+   "stage": 2
+  },
+  "dict.items": {
+   "name": "Iterating over dicts",
+   "stage": 2
+  },
+  "dict.nested": {
+   "name": "Nested dicts and dict of lists",
+   "stage": 2
+  },
+  "dict.comp": {
+   "name": "Dict comprehensions",
+   "stage": 2
+  },
+  "set.basic": {
+   "name": "Sets and membership",
+   "stage": 2
+  },
+  "set.ops": {
+   "name": "Set operations",
+   "stage": 2
+  },
+  "stats.mean_var": {
+   "name": "Mean, variance, standard deviation",
+   "stage": 2
+  },
+  "stats.median": {
+   "name": "Median and quantiles",
+   "stage": 2
+  },
+  "stats.corr": {
+   "name": "Covariance and correlation",
+   "stage": 2
+  },
+  "sort.key": {
+   "name": "sorted, min, max with key",
+   "stage": 2
+  },
+  "sort.stable": {
+   "name": "Stable sorting",
+   "stage": 2
+  },
+  "ds.choose": {
+   "name": "Choosing a data structure",
+   "stage": 2
+  },
+  "market.position": {
+   "name": "Positions and trades",
+   "stage": 2
+  },
+  "market.drawdown": {
+   "name": "Drawdown",
+   "stage": 2
+  },
+  "market.order_priority": {
+   "name": "Price-time priority",
+   "stage": 2
+  },
+  "walk.random": {
+   "name": "Random walks",
+   "stage": 2
   }
  }
 }

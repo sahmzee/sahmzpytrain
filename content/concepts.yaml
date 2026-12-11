@@ -44,3 +44,32 @@ concepts:
   market.price_return:  {name: "Prices and returns", stage: 1}
   market.compound:      {name: "Compound growth", stage: 1}
   market.bid_ask:       {name: "Bid, ask and tick size", stage: 1}
+
+  # ---- Stage 2
+  list.index:           {name: "List indexing", stage: 2}
+  list.slice:           {name: "Slicing", stage: 2}
+  list.methods:         {name: "List methods (append, pop, insert, remove, sort)", stage: 2}
+  list.alias:           {name: "Aliasing and copying", stage: 2}
+  iter.for_each:        {name: "for x in xs", stage: 2}
+  iter.enumerate_zip:   {name: "enumerate and zip", stage: 2}
+  comp.list:            {name: "List comprehensions", stage: 2}
+  tuple.basic:          {name: "Tuples", stage: 2}
+  tuple.unpack:         {name: "Unpacking", stage: 2}
+  str.split_join:       {name: "split, join, strip, replace", stage: 2}
+  dict.basic:           {name: "Dictionaries: lookup and update", stage: 2}
+  dict.get_count:       {name: "dict.get and counting", stage: 2}
+  dict.items:           {name: "Iterating over dicts", stage: 2}
+  dict.nested:          {name: "Nested dicts and dict of lists", stage: 2}
+  dict.comp:            {name: "Dict comprehensions", stage: 2}
+  set.basic:            {name: "Sets and membership", stage: 2}
+  set.ops:              {name: "Set operations", stage: 2}
+  stats.mean_var:       {name: "Mean, variance, standard deviation", stage: 2}
+  stats.median:         {name: "Median and quantiles", stage: 2}
+  stats.corr:           {name: "Covariance and correlation", stage: 2}
+  sort.key:             {name: "sorted, min, max with key", stage: 2}
+  sort.stable:          {name: "Stable sorting", stage: 2}
+  ds.choose:            {name: "Choosing a data structure", stage: 2}
+  market.position:      {name: "Positions and trades", stage: 2}
+  market.drawdown:      {name: "Drawdown", stage: 2}
+  market.order_priority: {name: "Price-time priority", stage: 2}
+  walk.random:          {name: "Random walks", stage: 2}

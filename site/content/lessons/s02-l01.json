@@ -1,0 +1,153 @@
+{
+ "id": "s02-l01",
+ "title": "Lists I",
+ "stage": 2,
+ "kind": "lesson",
+ "minutes": 25,
+ "concepts": [
+  "list.index",
+  "list.slice"
+ ],
+ "blocks": [
+  {
+   "kind": "html",
+   "html": "<h2>A list holds many values</h2>\n<pre class=\"code-block runnable\" data-code=\"prices = [101.5, 102.0, 99.75, 100.25]&#10;print(prices[0], prices[2])   # indexing starts at 0&#10;print(prices[-1])             # -1 is the last item&#10;print(len(prices))            # how many items&#10;prices.append(103.0)          # add to the end&#10;print(100.25 in prices)       # membership test&#10;\"><code class=\"hl\"><span class=\"n\">prices</span> <span class=\"o\">=</span> <span class=\"p\">[</span><span class=\"mf\">101.5</span><span class=\"p\">,</span> <span class=\"mf\">102.0</span><span class=\"p\">,</span> <span class=\"mf\">99.75</span><span class=\"p\">,</span> <span class=\"mf\">100.25</span><span class=\"p\">]</span>\n<span class=\"nb\">print</span><span class=\"p\">(</span><span class=\"n\">prices</span><span class=\"p\">[</span><span class=\"mi\">0</span><span class=\"p\">],</span> <span class=\"n\">prices</span><span class=\"p\">[</span><span class=\"mi\">2</span><span class=\"p\">])</span>   <span class=\"c1\"># indexing starts at 0</span>\n<span class=\"nb\">print</span><span class=\"p\">(</span><span class=\"n\">prices</span><span class=\"p\">[</span><span class=\"o\">-</span><span class=\"mi\">1</span><span class=\"p\">])</span>             <span class=\"c1\"># -1 is the last item</span>\n<span class=\"nb\">print</span><span class=\"p\">(</span><span class=\"nb\">len</span><span class=\"p\">(</span><span class=\"n\">prices</span><span class=\"p\">))</span>            <span class=\"c1\"># how many items</span>\n<span class=\"n\">prices</span><span class=\"o\">.</span><span class=\"n\">append</span><span class=\"p\">(</span><span class=\"mf\">103.0</span><span class=\"p\">)</span>          <span class=\"c1\"># add to the end</span>\n<span class=\"nb\">print</span><span class=\"p\">(</span><span class=\"mf\">100.25</span> <span class=\"ow\">in</span> <span class=\"n\">prices</span><span class=\"p\">)</span>       <span class=\"c1\"># membership test</span>\n</code></pre>\n<p>Indices run from <code>0</code> to <code>len(xs) - 1</code>. Going outside that range raises an <strong>IndexError</strong>.</p>\n<h2>Slicing</h2>\n<p><code>xs[a:b]</code> gives the items from index <code>a</code> up to <strong>but not including</strong> <code>b</code> (just like <code>range</code>).\nLeave out an end to mean &quot;from the start&quot; or &quot;to the end&quot;; a third number is the step.</p>\n<pre class=\"code-block runnable\" data-code=\"xs = [10, 20, 30, 40, 50]&#10;print(xs[1:4], xs[:2], xs[-2:], xs[::2], xs[::-1])&#10;\"><code class=\"hl\"><span class=\"n\">xs</span> <span class=\"o\">=</span> <span class=\"p\">[</span><span class=\"mi\">10</span><span class=\"p\">,</span> <span class=\"mi\">20</span><span class=\"p\">,</span> <span class=\"mi\">30</span><span class=\"p\">,</span> <span class=\"mi\">40</span><span class=\"p\">,</span> <span class=\"mi\">50</span><span class=\"p\">]</span>\n<span class=\"nb\">print</span><span class=\"p\">(</span><span class=\"n\">xs</span><span class=\"p\">[</span><span class=\"mi\">1</span><span class=\"p\">:</span><span class=\"mi\">4</span><span class=\"p\">],</span> <span class=\"n\">xs</span><span class=\"p\">[:</span><span class=\"mi\">2</span><span class=\"p\">],</span> <span class=\"n\">xs</span><span class=\"p\">[</span><span class=\"o\">-</span><span class=\"mi\">2</span><span class=\"p\">:],</span> <span class=\"n\">xs</span><span class=\"p\">[::</span><span class=\"mi\">2</span><span class=\"p\">],</span> <span class=\"n\">xs</span><span class=\"p\">[::</span><span class=\"o\">-</span><span class=\"mi\">1</span><span class=\"p\">])</span>\n</code></pre>\n<p>A slice is a <strong>new list</strong>; the original is untouched.</p>\n"
+  },
+  {
+   "kind": "exercise",
+   "id": "s02-l01/ex1"
+  },
+  {
+   "kind": "exercise",
+   "id": "s02-l01/ex2"
+  },
+  {
+   "kind": "exercise",
+   "id": "s02-l01/ex3"
+  },
+  {
+   "kind": "exercise",
+   "id": "s02-l01/ex4"
+  },
+  {
+   "kind": "html",
+   "html": "<h2>Recap</h2>\n<ul>\n<li><code>xs[i]</code>, negative from the end; <code>len</code>, <code>append</code>, <code>in</code>.</li>\n<li><code>xs[a:b:step]</code>: end excluded, makes a new list.</li>\n<li>Valid indices are <code>0 … len(xs) - 1</code>; anything else is an <code>IndexError</code>.</li>\n</ul>\n"
+  }
+ ],
+ "exercises": {
+  "s02-l01/ex1": {
+   "id": "s02-l01/ex1",
+   "localId": "ex1",
+   "type": "code",
+   "title": "First, last, middle",
+   "concepts": [
+    "list.index"
+   ],
+   "reviews": [
+    "func.multi_return"
+   ],
+   "optional": false,
+   "timeout": 10,
+   "seeds": 1,
+   "solutionAfter": 3,
+   "noSolution": false,
+   "prompt": "<p>Write <code>first_last_mid(xs)</code> returning a tuple <code>(first, last, middle)</code> of a list with an <strong>odd</strong>\nnumber of items. For <code>[4, 8, 15, 16, 23]</code> that's <code>(4, 23, 15)</code>.</p>\n",
+   "hints": [
+    "<p>The middle index of 5 items is 2; of 7 items it's 3. How do you get that from <code>len(xs)</code>?</p>\n",
+    "<p><code>len(xs) // 2</code>, and <code>xs[-1]</code> is the last item.</p>\n"
+   ],
+   "files": {
+    "main.py": "def first_last_mid(xs):\n    ...\n"
+   },
+   "solution": {
+    "main.py": "def first_last_mid(xs):\n    return xs[0], xs[-1], xs[len(xs) // 2]\n"
+   },
+   "readonly": [],
+   "entry": "main.py",
+   "tests": "@test(\"example\", visible=True)\ndef _():\n    expect_equal(first_last_mid([4, 8, 15, 16, 23]), (4, 23, 15), msg=\"first_last_mid([4, 8, 15, 16, 23])\")\n\n@test(\"other lengths\")\ndef _():\n    expect_equal(first_last_mid([7]), (7, 7, 7), msg=\"first_last_mid([7])\")\n    expect_equal(first_last_mid([1, 2, 3, 4, 5, 6, 7]), (1, 7, 4), msg=\"first_last_mid([1..7])\")\n"
+  },
+  "s02-l01/ex2": {
+   "id": "s02-l01/ex2",
+   "localId": "ex2",
+   "type": "predict",
+   "title": "Slicing puzzles",
+   "concepts": [
+    "list.slice"
+   ],
+   "reviews": [],
+   "optional": false,
+   "timeout": 10,
+   "seeds": 1,
+   "solutionAfter": 3,
+   "noSolution": false,
+   "prompt": "",
+   "hints": [
+    "<p>The end index is excluded. Out-of-range slice ends are quietly clipped (unlike single indices).</p>\n"
+   ],
+   "snippet": "p = [1, 2, 3, 4, 5, 6]\nprint(p[1:4])\nprint(p[-3:])\nprint(p[::-1])\nprint(p[1::2])\nprint(p[4:100])\n",
+   "expected": "[2, 3, 4]\n[4, 5, 6]\n[6, 5, 4, 3, 2, 1]\n[2, 4, 6]\n[5, 6]\n"
+  },
+  "s02-l01/ex3": {
+   "id": "s02-l01/ex3",
+   "localId": "ex3",
+   "type": "code",
+   "title": "Returns from a list",
+   "concepts": [
+    "list.index",
+    "loop.for_range"
+   ],
+   "reviews": [
+    "market.price_return",
+    "func.return"
+   ],
+   "optional": false,
+   "timeout": 10,
+   "seeds": 1,
+   "solutionAfter": 3,
+   "noSolution": false,
+   "prompt": "<p>Write <code>simple_returns(prices)</code> returning a <strong>list</strong> of the one-step simple returns\n<span class=\"math inline\">(p_{t+1} - p_t)/p_t</span>. For <code>[100, 110, 99]</code> that's <code>[0.1, -0.1]</code>. It has one fewer item than <code>prices</code>.</p>\n",
+   "hints": [
+    "<p>Return number <code>i</code> compares <code>prices[i]</code> with the price just before it. Which indices can <code>i</code> take?</p>\n",
+    "<p><code>for i in range(1, len(prices))</code>, and <code>returns.append(...)</code> inside.</p>\n"
+   ],
+   "files": {
+    "main.py": "def simple_returns(prices):\n    returns = []\n    ...\n    return returns\n"
+   },
+   "solution": {
+    "main.py": "def simple_returns(prices):\n    returns = []\n    for i in range(1, len(prices)):\n        returns.append((prices[i] - prices[i - 1]) / prices[i - 1])\n    return returns\n"
+   },
+   "readonly": [],
+   "entry": "main.py",
+   "tests": "@test(\"example\", visible=True)\ndef _():\n    r = simple_returns([100, 110, 99])\n    expect(len(r) == 2, f\"Expected 2 returns for 3 prices, got {len(r)}.\")\n    expect_close(r[0], 0.1, msg=\"first return\")\n    expect_close(r[1], -0.1, msg=\"second return\")\n\n@test(\"edge cases\")\ndef _():\n    expect_equal(simple_returns([5]), [], msg=\"simple_returns([5])\")\n    expect_equal(simple_returns([]), [], msg=\"simple_returns([])\")\n\n@test(\"longer list\")\ndef _():\n    r = simple_returns([50, 55, 55, 44])\n    expect_close(r[2], -0.2, msg=\"third return\")\n    expect(len(r) == 3, \"One fewer return than prices.\")\n"
+  },
+  "s02-l01/ex4": {
+   "id": "s02-l01/ex4",
+   "localId": "ex4",
+   "type": "fix",
+   "title": "Off by one",
+   "concepts": [
+    "list.index"
+   ],
+   "reviews": [],
+   "optional": false,
+   "timeout": 10,
+   "seeds": 1,
+   "solutionAfter": 3,
+   "noSolution": false,
+   "prompt": "<p><code>last_two(xs)</code> should return the last two items as a list. It raises an error. Find and fix it.</p>\n",
+   "hints": [
+    "<p>A list of length 4 has indices 0 to 3. Is <code>xs[4]</code> valid? Also check the order of the two items.</p>\n",
+    "<p>Negative indices count from the end, so you don't need <code>len</code> at all.</p>\n"
+   ],
+   "files": {
+    "main.py": "def last_two(xs):\n    return [xs[len(xs)], xs[len(xs) - 1]]\n"
+   },
+   "solution": {
+    "main.py": "def last_two(xs):\n    return [xs[-2], xs[-1]]\n"
+   },
+   "readonly": [],
+   "entry": "main.py",
+   "tests": "@test(\"examples\", visible=True)\ndef _():\n    expect_equal(last_two([1, 2, 3, 4]), [3, 4], msg=\"last_two([1, 2, 3, 4])\")\n    expect_equal(last_two([9, 8]), [9, 8], msg=\"last_two([9, 8])\")\n"
+  }
+ }
+}

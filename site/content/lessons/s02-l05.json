@@ -1,0 +1,166 @@
+{
+ "id": "s02-l05",
+ "title": "Tuples and unpacking",
+ "stage": 2,
+ "kind": "lesson",
+ "minutes": 25,
+ "concepts": [
+  "tuple.basic",
+  "tuple.unpack"
+ ],
+ "blocks": [
+  {
+   "kind": "html",
+   "html": "<h2>A tuple is a fixed list</h2>\n<pre class=\"code-block runnable\" data-code=\"quote = (99.5, 100.5)     # (bid, ask)&#10;print(quote[0], len(quote))&#10;bid, ask = quote          # unpacking&#10;print(ask - bid)&#10;\"><code class=\"hl\"><span class=\"n\">quote</span> <span class=\"o\">=</span> <span class=\"p\">(</span><span class=\"mf\">99.5</span><span class=\"p\">,</span> <span class=\"mf\">100.5</span><span class=\"p\">)</span>     <span class=\"c1\"># (bid, ask)</span>\n<span class=\"nb\">print</span><span class=\"p\">(</span><span class=\"n\">quote</span><span class=\"p\">[</span><span class=\"mi\">0</span><span class=\"p\">],</span> <span class=\"nb\">len</span><span class=\"p\">(</span><span class=\"n\">quote</span><span class=\"p\">))</span>\n<span class=\"n\">bid</span><span class=\"p\">,</span> <span class=\"n\">ask</span> <span class=\"o\">=</span> <span class=\"n\">quote</span>          <span class=\"c1\"># unpacking</span>\n<span class=\"nb\">print</span><span class=\"p\">(</span><span class=\"n\">ask</span> <span class=\"o\">-</span> <span class=\"n\">bid</span><span class=\"p\">)</span>\n</code></pre>\n<p>A tuple can't be changed after creation (<code>quote[0] = 1</code> is a <code>TypeError</code>), which makes it a good\n<strong>record</strong>: a small bundle of related values such as <code>(price, qty)</code>. Functions that &quot;return two\nvalues&quot; really return a tuple.</p>\n<p><code>*</code> collects the leftovers when unpacking:</p>\n<pre class=\"code-block runnable\" data-code=\"first, *middle, last = [1, 2, 3, 4, 5]&#10;print(first, middle, last)&#10;\"><code class=\"hl\"><span class=\"n\">first</span><span class=\"p\">,</span> <span class=\"o\">*</span><span class=\"n\">middle</span><span class=\"p\">,</span> <span class=\"n\">last</span> <span class=\"o\">=</span> <span class=\"p\">[</span><span class=\"mi\">1</span><span class=\"p\">,</span> <span class=\"mi\">2</span><span class=\"p\">,</span> <span class=\"mi\">3</span><span class=\"p\">,</span> <span class=\"mi\">4</span><span class=\"p\">,</span> <span class=\"mi\">5</span><span class=\"p\">]</span>\n<span class=\"nb\">print</span><span class=\"p\">(</span><span class=\"n\">first</span><span class=\"p\">,</span> <span class=\"n\">middle</span><span class=\"p\">,</span> <span class=\"n\">last</span><span class=\"p\">)</span>\n</code></pre>\n"
+  },
+  {
+   "kind": "exercise",
+   "id": "s02-l05/ex1"
+  },
+  {
+   "kind": "exercise",
+   "id": "s02-l05/ex2"
+  },
+  {
+   "kind": "exercise",
+   "id": "s02-l05/ex3"
+  },
+  {
+   "kind": "exercise",
+   "id": "s02-l05/ex4"
+  },
+  {
+   "kind": "html",
+   "html": "<h2>Recap</h2>\n<ul>\n<li>Tuples are immutable sequences, good for small records and for dict keys.</li>\n<li>Unpack with <code>a, b = pair</code>, in loop headers, and with <code>*rest</code>.</li>\n<li><code>a, b = b, a</code> swaps; multiple return values are a tuple.</li>\n</ul>\n"
+  }
+ ],
+ "exercises": {
+  "s02-l05/ex1": {
+   "id": "s02-l05/ex1",
+   "localId": "ex1",
+   "type": "code",
+   "title": "Total notional",
+   "concepts": [
+    "tuple.unpack",
+    "iter.for_each"
+   ],
+   "reviews": [
+    "loop.accumulator"
+   ],
+   "optional": false,
+   "timeout": 10,
+   "seeds": 1,
+   "solutionAfter": 3,
+   "noSolution": false,
+   "prompt": "<p>A trade is a tuple <code>(price, qty)</code>. The <strong>notional</strong> of a trade is <code>price * qty</code>. Write\n<code>total_notional(trades)</code> returning the sum over a list of trades, unpacking each tuple in the loop header.\n<code>[(100, 5), (50, 2)]</code> gives <code>600</code>.</p>\n",
+   "hints": [
+    "<p><code>for price, qty in trades:</code> unpacks each pair as you loop.</p>\n",
+    "<p>Add <code>price * qty</code> to an accumulator starting at 0.</p>\n"
+   ],
+   "files": {
+    "main.py": "def total_notional(trades):\n    ...\n"
+   },
+   "solution": {
+    "main.py": "def total_notional(trades):\n    total = 0\n    for price, qty in trades:\n        total += price * qty\n    return total\n"
+   },
+   "readonly": [],
+   "entry": "main.py",
+   "tests": "@test(\"example\", visible=True)\ndef _():\n    expect_equal(total_notional([(100, 5), (50, 2)]), 600, msg=\"total_notional([(100, 5), (50, 2)])\")\n\n@test(\"edge cases\")\ndef _():\n    expect_equal(total_notional([]), 0, msg=\"total_notional([])\")\n    expect_close(total_notional([(99.5, 10), (100.5, -10)]), -10.0, msg=\"mixed signs\")\n"
+  },
+  "s02-l05/ex2": {
+   "id": "s02-l05/ex2",
+   "localId": "ex2",
+   "type": "code",
+   "title": "Spread of a quote",
+   "concepts": [
+    "tuple.unpack",
+    "market.bid_ask"
+   ],
+   "reviews": [
+    "str.format_spec"
+   ],
+   "optional": false,
+   "timeout": 10,
+   "seeds": 1,
+   "solutionAfter": 3,
+   "noSolution": false,
+   "prompt": "<p>Write <code>describe_quote(quote)</code> for a <code>(bid, ask)</code> tuple returning a string such as\n<code>&quot;99.50 / 100.50 (spread 1.00)&quot;</code>.</p>\n",
+   "hints": [
+    "<p>Unpack the tuple into two names first.</p>\n",
+    "<p>An f-string with <code>:.2f</code> three times: bid, ask and <code>ask - bid</code>.</p>\n"
+   ],
+   "files": {
+    "main.py": "def describe_quote(quote):\n    ...\n"
+   },
+   "solution": {
+    "main.py": "def describe_quote(quote):\n    bid, ask = quote\n    return f\"{bid:.2f} / {ask:.2f} (spread {ask - bid:.2f})\"\n"
+   },
+   "readonly": [],
+   "entry": "main.py",
+   "tests": "@test(\"example\", visible=True)\ndef _():\n    expect_equal(describe_quote((99.5, 100.5)), \"99.50 / 100.50 (spread 1.00)\", msg=\"describe_quote((99.5, 100.5))\")\n    expect_equal(describe_quote((10, 10.25)), \"10.00 / 10.25 (spread 0.25)\", msg=\"describe_quote((10, 10.25))\")\n"
+  },
+  "s02-l05/ex3": {
+   "id": "s02-l05/ex3",
+   "localId": "ex3",
+   "type": "predict",
+   "title": "Unpacking with *",
+   "concepts": [
+    "tuple.unpack"
+   ],
+   "reviews": [],
+   "optional": false,
+   "timeout": 10,
+   "seeds": 1,
+   "solutionAfter": 3,
+   "noSolution": false,
+   "prompt": "",
+   "hints": [
+    "<p>The right side is evaluated completely before assigning. <code>*name</code> always becomes a list.</p>\n"
+   ],
+   "snippet": "a, b = 1, 2\na, b = b, a + b\nhead, *tail = (10, 20, 30, 40)\n*init, last = \"abc\"\nprint(a, b)\nprint(head, tail)\nprint(init, last)\n",
+   "expected": "2 3\n10 [20, 30, 40]\n['a', 'b'] c\n"
+  },
+  "s02-l05/ex4": {
+   "id": "s02-l05/ex4",
+   "localId": "ex4",
+   "type": "mcq",
+   "title": "Why tuples can be dict keys",
+   "concepts": [
+    "tuple.basic"
+   ],
+   "reviews": [],
+   "optional": false,
+   "timeout": 10,
+   "seeds": 1,
+   "solutionAfter": 3,
+   "noSolution": false,
+   "prompt": "<p>Python allows <code>{(1, 2): &quot;a&quot;}</code> but not <code>{[1, 2]: &quot;a&quot;}</code>. Why?</p>\n",
+   "hints": [
+    "<p>What would happen to the dictionary's lookup if a key changed after being stored?</p>\n"
+   ],
+   "options": [
+    {
+     "html": "<p>Tuples can't be changed, so their value (and hash) is stable; lists could change while stored as a key.</p>\n",
+     "correct": true,
+     "why": "<p>Right: dictionary keys must be hashable, which in practice means immutable.</p>\n"
+    },
+    {
+     "html": "<p>Tuples are faster than lists.</p>\n",
+     "correct": false,
+     "why": "<p>They're slightly cheaper, but that isn't the reason.</p>\n"
+    },
+    {
+     "html": "<p>Lists can't contain numbers.</p>\n",
+     "correct": false,
+     "why": "<p>They can; this has nothing to do with the contents.</p>\n"
+    },
+    {
+     "html": "<p>Brackets <code>[ ]</code> are reserved for indexing.</p>\n",
+     "correct": false,
+     "why": "<p><code>[1, 2]</code> is a perfectly good list value; the problem is mutability.</p>\n"
+    }
+   ],
+   "multi": false
+  }
+ }
+}

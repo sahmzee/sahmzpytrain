@@ -1,6 +1,6 @@
 # PROGRESS
 
-_Last updated: 2026-12-11_
+_Last updated: 2026-12-11 (Stage 2 done)_
 
 ## Decisions made with the user
 - Session length 20–30 min → lessons of 3–5 exercises.
@@ -30,7 +30,11 @@ _Last updated: 2026-12-11_
     Engine tweaks made while writing it: review cards are only offered once **every** concept on the
     card has been learned (`srs.buildQueue`); `build_content.py` keeps computed predict outputs when a
     snippet is unchanged; `validate.mjs` prints per-exercise timings.
-- [ ] Step 3: Stages 2–13, one at a time
+- [ ] Step 3: Stages 3–13, one at a time
+  - [x] Stage 2 — Data structures (2026-12-11): L01–L12 (lists, mutation/aliasing, iterating, comprehensions,
+    tuples, strings II, dicts I/II, sets, statistics from scratch, sorting with keys, choosing structures),
+    P2 Random Walk Lab (6 parts incl. gambler's ruin), Checkpoint 2 (10 items), 54 review cards
+    (`content/reviews/stage02.md`, ≥ 2 per concept, 27 new concepts). `tools/build.sh`: 247/247 valid.
 
 ## Hosting
 - Website: GitHub Pages at https://sahmzee.github.io/sahmzpytrain/, deployed by
@@ -48,10 +52,10 @@ _Last updated: 2026-12-11_
 `tools/build.sh` (needs `pip install markdown-it-py mdit-py-plugins pygments pyyaml` and Node 18+).
 
 ## Next action
-Step 3, Stage 2 (Data structures): write `content/stage02-*/` (stage.yaml, lessons, project P2
-Random Walk Lab, checkpoint), add the new concepts to `content/concepts.yaml`, and write
-`content/reviews/stage02.md`. Follow CURRICULUM.md and docs/AUTHORING.md; validate with
-`tools/build.sh`; run `node tools/e2e/smoke.mjs`; update this file; commit and push.
+Stage 3 (Errors and debugging): write `content/stage03-*/` (stage.yaml, lessons S3-L01…, checkpoint if
+CURRICULUM.md lists one), add concepts to `content/concepts.yaml`, write `content/reviews/stage03.md`.
+Follow CURRICULUM.md and docs/AUTHORING.md; validate with `tools/build.sh`; run
+`node tools/e2e/smoke.mjs`; update this file; commit and push.
 Recommended model: Sonnet, medium effort.
 
 ## Lessons learned while authoring
@@ -60,6 +64,9 @@ Recommended model: Sonnet, medium effort.
 - Avoid examples that land exactly on a rounding tie (1000 × 1.05³ = 1157.625 prints 1,157.62).
 - Avoid predict snippets whose output has float noise (110.00000000000001) unless that's the point.
 - Pyodide in Node is fast (~0.1–0.5 s for 20 seeds × 20k trials), but keep tests well under 1 s in the browser.
+
+- Every non-mcq/predict exercise needs ≥ 2 hints (the build enforces it); write both while drafting.
+- Tests that compare against statistical limits need `seeds: N` on the exercise so the validator tries several seeds.
 
 ## Known issues / ideas
 - Capstone workspace (zip download/upload) isn't built yet: planned before Stage 13.

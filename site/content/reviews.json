@@ -1727,6 +1727,1576 @@
    ],
    "multi": false,
    "stage": 1
+  },
+  {
+   "id": "r-s02/li-1",
+   "localId": "li-1",
+   "type": "predict",
+   "title": "Indexing",
+   "concepts": [
+    "list.index"
+   ],
+   "reviews": [],
+   "optional": false,
+   "timeout": 10,
+   "seeds": 1,
+   "solutionAfter": 3,
+   "noSolution": false,
+   "prompt": "",
+   "hints": [
+    "<p>Negative indices count from the end; the last valid index is <code>len(xs) - 1</code>.</p>\n"
+   ],
+   "snippet": "xs = [10, 20, 30, 40]\nprint(xs[0], xs[-1], xs[len(xs) - 2], len(xs))\n",
+   "expected": "10 40 30 4\n",
+   "stage": 2
+  },
+  {
+   "id": "r-s02/li-2",
+   "localId": "li-2",
+   "type": "code",
+   "title": "Second to last",
+   "concepts": [
+    "list.index"
+   ],
+   "reviews": [],
+   "optional": false,
+   "timeout": 10,
+   "seeds": 1,
+   "solutionAfter": 3,
+   "noSolution": false,
+   "prompt": "<p>Write <code>second_last(xs)</code> returning the second-to-last item of a list with at least two items.</p>\n",
+   "hints": [
+    "<p>Think negative indices.</p>\n",
+    "<p><code>xs[-1]</code> is the last item, so what is <code>xs[-2]</code>?</p>\n"
+   ],
+   "files": {
+    "main.py": "def second_last(xs):\n    ...\n"
+   },
+   "solution": {
+    "main.py": "def second_last(xs):\n    return xs[-2]\n"
+   },
+   "readonly": [],
+   "entry": "main.py",
+   "tests": "@test(\"examples\")\ndef _():\n    expect_equal(second_last([1, 2, 3]), 2, msg=\"second_last([1, 2, 3])\")\n    expect_equal(second_last([\"a\", \"b\"]), \"a\", msg=\"second_last(['a', 'b'])\")\n",
+   "stage": 2
+  },
+  {
+   "id": "r-s02/ls-1",
+   "localId": "ls-1",
+   "type": "predict",
+   "title": "Slices",
+   "concepts": [
+    "list.slice"
+   ],
+   "reviews": [],
+   "optional": false,
+   "timeout": 10,
+   "seeds": 1,
+   "solutionAfter": 3,
+   "noSolution": false,
+   "prompt": "",
+   "hints": [
+    "<p>The end index is excluded; <code>::3</code> takes every third item.</p>\n"
+   ],
+   "snippet": "xs = [0, 1, 2, 3, 4, 5, 6]\nprint(xs[2:5], xs[:3], xs[-2:], xs[::3])\n",
+   "expected": "[2, 3, 4] [0, 1, 2] [5, 6] [0, 3, 6]\n",
+   "stage": 2
+  },
+  {
+   "id": "r-s02/ls-2",
+   "localId": "ls-2",
+   "type": "code",
+   "title": "Every other price",
+   "concepts": [
+    "list.slice"
+   ],
+   "reviews": [],
+   "optional": false,
+   "timeout": 10,
+   "seeds": 1,
+   "solutionAfter": 3,
+   "noSolution": false,
+   "prompt": "<p>Write <code>every_other(xs)</code> returning the 1st, 3rd, 5th, … items as a new list, using a slice.</p>\n",
+   "hints": [
+    "<p>The third number in a slice is the step.</p>\n",
+    "<p><code>xs[::2]</code></p>\n"
+   ],
+   "files": {
+    "main.py": "def every_other(xs):\n    ...\n"
+   },
+   "solution": {
+    "main.py": "def every_other(xs):\n    return xs[::2]\n"
+   },
+   "readonly": [],
+   "entry": "main.py",
+   "tests": "@test(\"examples\")\ndef _():\n    expect_equal(every_other([1, 2, 3, 4, 5]), [1, 3, 5], msg=\"every_other([1, 2, 3, 4, 5])\")\n    expect_equal(every_other([]), [], msg=\"every_other([])\")\n    expect_equal(every_other([9, 8]), [9], msg=\"every_other([9, 8])\")\n",
+   "stage": 2
+  },
+  {
+   "id": "r-s02/lm-1",
+   "localId": "lm-1",
+   "type": "predict",
+   "title": "List methods",
+   "concepts": [
+    "list.methods"
+   ],
+   "reviews": [],
+   "optional": false,
+   "timeout": 10,
+   "seeds": 1,
+   "solutionAfter": 3,
+   "noSolution": false,
+   "prompt": "",
+   "hints": [
+    "<p>Track the list after each line.</p>\n"
+   ],
+   "snippet": "q = [5, 3]\nq.append(8)\nq.insert(1, 4)\nx = q.pop(0)\nq.remove(8)\nprint(q, x)\n",
+   "expected": "[4, 3] 5\n",
+   "stage": 2
+  },
+  {
+   "id": "r-s02/lm-2",
+   "localId": "lm-2",
+   "type": "code",
+   "title": "Latest first",
+   "concepts": [
+    "list.methods"
+   ],
+   "reviews": [],
+   "optional": false,
+   "timeout": 10,
+   "seeds": 1,
+   "solutionAfter": 3,
+   "noSolution": false,
+   "prompt": "<p>Write <code>newest_first(items)</code> returning a <strong>new</strong> list with the items in reverse order. The input must not change (don't use <code>.reverse()</code> on it).</p>\n",
+   "hints": [
+    "<p><code>.reverse()</code> changes a list in place, so avoid it here.</p>\n",
+    "<p>A slice with a negative step gives a reversed copy.</p>\n"
+   ],
+   "files": {
+    "main.py": "def newest_first(items):\n    ...\n"
+   },
+   "solution": {
+    "main.py": "def newest_first(items):\n    return items[::-1]\n"
+   },
+   "readonly": [],
+   "entry": "main.py",
+   "tests": "@test(\"examples\")\ndef _():\n    data = [1, 2, 3]\n    expect_equal(newest_first(data), [3, 2, 1], msg=\"newest_first([1, 2, 3])\")\n    expect_equal(data, [1, 2, 3], msg=\"The original list\")\n",
+   "stage": 2
+  },
+  {
+   "id": "r-s02/la-1",
+   "localId": "la-1",
+   "type": "predict",
+   "title": "Who changed?",
+   "concepts": [
+    "list.alias"
+   ],
+   "reviews": [],
+   "optional": false,
+   "timeout": 10,
+   "seeds": 1,
+   "solutionAfter": 3,
+   "noSolution": false,
+   "prompt": "",
+   "hints": [
+    "<p><code>b</code> is another name for <code>a</code>; <code>a[:]</code> makes a copy.</p>\n"
+   ],
+   "snippet": "a = [1, 2]\nb = a\nc = a[:]\nb.append(3)\nc.append(4)\nprint(a, c)\n",
+   "expected": "[1, 2, 3] [1, 2, 4]\n",
+   "stage": 2
+  },
+  {
+   "id": "r-s02/la-2",
+   "localId": "la-2",
+   "type": "mcq",
+   "title": "Copying",
+   "concepts": [
+    "list.alias"
+   ],
+   "reviews": [],
+   "optional": false,
+   "timeout": 10,
+   "seeds": 1,
+   "solutionAfter": 3,
+   "noSolution": false,
+   "prompt": "<p>Which line makes an <strong>independent</strong> copy of the list <code>a</code>?</p>\n",
+   "hints": [
+    "<p>Think about whether new list <em>objects</em> are created.</p>\n"
+   ],
+   "options": [
+    {
+     "html": "<p><code>b = a</code></p>\n",
+     "correct": false,
+     "why": "<p>That's a second name for the same list.</p>\n"
+    },
+    {
+     "html": "<p><code>b = a.copy()</code></p>\n",
+     "correct": true,
+     "why": "<p>Yes: a new list with the same items.</p>\n"
+    },
+    {
+     "html": "<p><code>b = list</code></p>\n",
+     "correct": false,
+     "why": "<p>That just names the <code>list</code> type.</p>\n"
+    },
+    {
+     "html": "<p><code>b == a</code></p>\n",
+     "correct": false,
+     "why": "<p>That's a comparison, not an assignment.</p>\n"
+    }
+   ],
+   "multi": false,
+   "stage": 2
+  },
+  {
+   "id": "r-s02/ie-1",
+   "localId": "ie-1",
+   "type": "predict",
+   "title": "Looping over items",
+   "concepts": [
+    "iter.for_each"
+   ],
+   "reviews": [],
+   "optional": false,
+   "timeout": 10,
+   "seeds": 1,
+   "solutionAfter": 3,
+   "noSolution": false,
+   "prompt": "",
+   "hints": [
+    "<p>Only items above 2 are added.</p>\n"
+   ],
+   "snippet": "total = 0\nfor x in [3, 1, 4, 1, 5]:\n    if x > 2:\n        total += x\nprint(total)\n",
+   "expected": "12\n",
+   "stage": 2
+  },
+  {
+   "id": "r-s02/ie-2",
+   "localId": "ie-2",
+   "type": "code",
+   "title": "Largest absolute value",
+   "concepts": [
+    "iter.for_each"
+   ],
+   "reviews": [],
+   "optional": false,
+   "timeout": 10,
+   "seeds": 1,
+   "solutionAfter": 3,
+   "noSolution": false,
+   "prompt": "<p>Write <code>largest_abs(xs)</code> returning the largest absolute value in a non-empty list, with a <code>for</code> loop over the items (no <code>max</code>).</p>\n",
+   "hints": [
+    "<p>Keep the best value so far, starting from the first item.</p>\n",
+    "<p><code>abs(x) &gt; best</code> decides whether to update.</p>\n"
+   ],
+   "files": {
+    "main.py": "def largest_abs(xs):\n    ...\n"
+   },
+   "solution": {
+    "main.py": "def largest_abs(xs):\n    best = abs(xs[0])\n    for x in xs:\n        if abs(x) > best:\n            best = abs(x)\n    return best\n"
+   },
+   "readonly": [],
+   "entry": "main.py",
+   "tests": "@test(\"examples\")\ndef _():\n    expect_equal(largest_abs([3, -7, 5]), 7, msg=\"largest_abs([3, -7, 5])\")\n    expect_equal(largest_abs([-1]), 1, msg=\"largest_abs([-1])\")\n    expect_equal(largest_abs([0, 0]), 0, msg=\"largest_abs([0, 0])\")\n",
+   "stage": 2
+  },
+  {
+   "id": "r-s02/iz-1",
+   "localId": "iz-1",
+   "type": "predict",
+   "title": "enumerate and zip",
+   "concepts": [
+    "iter.enumerate_zip"
+   ],
+   "reviews": [],
+   "optional": false,
+   "timeout": 10,
+   "seeds": 1,
+   "solutionAfter": 3,
+   "noSolution": false,
+   "prompt": "",
+   "hints": [
+    "<p><code>zip</code> stops at the shorter input.</p>\n"
+   ],
+   "snippet": "for i, ch in enumerate(\"abc\"):\n    print(i, ch)\nprint(list(zip([1, 2, 3], \"xy\")))\n",
+   "expected": "0 a\n1 b\n2 c\n[(1, 'x'), (2, 'y')]\n",
+   "stage": 2
+  },
+  {
+   "id": "r-s02/iz-2",
+   "localId": "iz-2",
+   "type": "code",
+   "title": "Dot product",
+   "concepts": [
+    "iter.enumerate_zip"
+   ],
+   "reviews": [],
+   "optional": false,
+   "timeout": 10,
+   "seeds": 1,
+   "solutionAfter": 3,
+   "noSolution": false,
+   "prompt": "<p>Write <code>dot(xs, ys)</code> returning <span class=\"math inline\">\\sum x_i y_i</span> for two equal-length lists, using <code>zip</code>.</p>\n",
+   "hints": [
+    "<p>Walk both lists at the same time.</p>\n",
+    "<p>Add <code>x * y</code> for each pair from <code>zip(xs, ys)</code>.</p>\n"
+   ],
+   "files": {
+    "main.py": "def dot(xs, ys):\n    ...\n"
+   },
+   "solution": {
+    "main.py": "def dot(xs, ys):\n    total = 0\n    for x, y in zip(xs, ys):\n        total += x * y\n    return total\n"
+   },
+   "readonly": [],
+   "entry": "main.py",
+   "tests": "@test(\"examples\")\ndef _():\n    expect_equal(dot([1, 2, 3], [4, 5, 6]), 32, msg=\"dot([1, 2, 3], [4, 5, 6])\")\n    expect_equal(dot([], []), 0, msg=\"dot([], [])\")\n",
+   "stage": 2
+  },
+  {
+   "id": "r-s02/cl-1",
+   "localId": "cl-1",
+   "type": "predict",
+   "title": "Comprehension",
+   "concepts": [
+    "comp.list"
+   ],
+   "reviews": [],
+   "optional": false,
+   "timeout": 10,
+   "seeds": 1,
+   "solutionAfter": 3,
+   "noSolution": false,
+   "prompt": "",
+   "hints": [
+    "<p>The <code>if</code> filters before the expression is applied.</p>\n"
+   ],
+   "snippet": "print([x * x for x in range(6) if x % 2 == 0])\nprint([c.upper() for c in \"abc\"])\n",
+   "expected": "[0, 4, 16]\n['A', 'B', 'C']\n",
+   "stage": 2
+  },
+  {
+   "id": "r-s02/cl-2",
+   "localId": "cl-2",
+   "type": "code",
+   "title": "Cubes of multiples of 3",
+   "concepts": [
+    "comp.list"
+   ],
+   "reviews": [],
+   "optional": false,
+   "timeout": 10,
+   "seeds": 1,
+   "solutionAfter": 3,
+   "noSolution": false,
+   "prompt": "<p>Write <code>cubes_of_threes(n)</code> returning the cubes of the multiples of 3 in <code>range(n)</code>, as one comprehension.</p>\n",
+   "hints": [
+    "<p>Filter with <code>k % 3 == 0</code>.</p>\n",
+    "<p><code>[k ** 3 for k in range(n) if ...]</code></p>\n"
+   ],
+   "files": {
+    "main.py": "def cubes_of_threes(n):\n    ...\n"
+   },
+   "solution": {
+    "main.py": "def cubes_of_threes(n):\n    return [k ** 3 for k in range(n) if k % 3 == 0]\n"
+   },
+   "readonly": [],
+   "entry": "main.py",
+   "tests": "@test(\"examples\")\ndef _():\n    expect_equal(cubes_of_threes(10), [0, 27, 216, 729], msg=\"cubes_of_threes(10)\")\n    expect_equal(cubes_of_threes(1), [0], msg=\"cubes_of_threes(1)\")\n    expect_equal(cubes_of_threes(0), [], msg=\"cubes_of_threes(0)\")\n",
+   "stage": 2
+  },
+  {
+   "id": "r-s02/tb-1",
+   "localId": "tb-1",
+   "type": "mcq",
+   "title": "Tuples",
+   "concepts": [
+    "tuple.basic"
+   ],
+   "reviews": [],
+   "optional": false,
+   "timeout": 10,
+   "seeds": 1,
+   "solutionAfter": 3,
+   "noSolution": false,
+   "prompt": "<p>What happens with <code>t = (1, 2); t[0] = 9</code>?</p>\n",
+   "hints": [
+    "<p>Tuples versus lists.</p>\n"
+   ],
+   "options": [
+    {
+     "html": "<p><code>t</code> becomes <code>(9, 2)</code></p>\n",
+     "correct": false,
+     "why": "<p>That would need tuples to be mutable.</p>\n"
+    },
+    {
+     "html": "<p>A <code>TypeError</code>: tuples can't be changed</p>\n",
+     "correct": true,
+     "why": "<p>Right: tuples are immutable.</p>\n"
+    },
+    {
+     "html": "<p><code>t</code> becomes <code>(9,)</code></p>\n",
+     "correct": false,
+     "why": "<p>Nothing like that happens.</p>\n"
+    },
+    {
+     "html": "<p>It works but prints a warning</p>\n",
+     "correct": false,
+     "why": "<p>Python gives an error, not a warning.</p>\n"
+    }
+   ],
+   "multi": false,
+   "stage": 2
+  },
+  {
+   "id": "r-s02/tb-2",
+   "localId": "tb-2",
+   "type": "predict",
+   "title": "Tuples as records",
+   "concepts": [
+    "tuple.basic",
+    "tuple.unpack"
+   ],
+   "reviews": [],
+   "optional": false,
+   "timeout": 10,
+   "seeds": 1,
+   "solutionAfter": 3,
+   "noSolution": false,
+   "prompt": "",
+   "hints": [
+    "<p>Unpacking assigns by position.</p>\n"
+   ],
+   "snippet": "trade = (\"ABC\", 100, 99.5)\nsymbol, qty, price = trade\nprint(len(trade), symbol, qty * price)\n",
+   "expected": "3 ABC 9950.0\n",
+   "stage": 2
+  },
+  {
+   "id": "r-s02/tu-1",
+   "localId": "tu-1",
+   "type": "predict",
+   "title": "Swap and star",
+   "concepts": [
+    "tuple.unpack"
+   ],
+   "reviews": [],
+   "optional": false,
+   "timeout": 10,
+   "seeds": 1,
+   "solutionAfter": 3,
+   "noSolution": false,
+   "prompt": "",
+   "hints": [
+    "<p>The right-hand side is evaluated before assignment.</p>\n"
+   ],
+   "snippet": "a, b = 3, 8\na, b = b, a\nfirst, *rest = [1, 2, 3]\nprint(a, b, first, rest)\n",
+   "expected": "8 3 1 [2, 3]\n",
+   "stage": 2
+  },
+  {
+   "id": "r-s02/tu-2",
+   "localId": "tu-2",
+   "type": "code",
+   "title": "Min and max together",
+   "concepts": [
+    "tuple.unpack",
+    "func.multi_return"
+   ],
+   "reviews": [],
+   "optional": false,
+   "timeout": 10,
+   "seeds": 1,
+   "solutionAfter": 3,
+   "noSolution": false,
+   "prompt": "<p>Write <code>bounds(xs)</code> returning the tuple <code>(smallest, largest)</code> of a non-empty list.</p>\n",
+   "hints": [
+    "<p>A function can return two values.</p>\n",
+    "<p><code>return min(xs), max(xs)</code></p>\n"
+   ],
+   "files": {
+    "main.py": "def bounds(xs):\n    ...\n"
+   },
+   "solution": {
+    "main.py": "def bounds(xs):\n    return min(xs), max(xs)\n"
+   },
+   "readonly": [],
+   "entry": "main.py",
+   "tests": "@test(\"examples\")\ndef _():\n    expect_equal(bounds([3, 1, 4]), (1, 4), msg=\"bounds([3, 1, 4])\")\n    expect_equal(bounds([7]), (7, 7), msg=\"bounds([7])\")\n",
+   "stage": 2
+  },
+  {
+   "id": "r-s02/sj-1",
+   "localId": "sj-1",
+   "type": "predict",
+   "title": "split and join",
+   "concepts": [
+    "str.split_join"
+   ],
+   "reviews": [],
+   "optional": false,
+   "timeout": 10,
+   "seeds": 1,
+   "solutionAfter": 3,
+   "noSolution": false,
+   "prompt": "",
+   "hints": [
+    "<p>Empty pieces are kept when you split on a separator.</p>\n"
+   ],
+   "snippet": "words = \"a,b,,c\".split(\",\")\nprint(words)\nprint(\"-\".join(words))\nprint(\"  pad \".strip() + \"|\")\n",
+   "expected": "['a', 'b', '', 'c']\na-b--c\npad|\n",
+   "stage": 2
+  },
+  {
+   "id": "r-s02/sj-2",
+   "localId": "sj-2",
+   "type": "code",
+   "title": "Title-case a name",
+   "concepts": [
+    "str.split_join"
+   ],
+   "reviews": [],
+   "optional": false,
+   "timeout": 10,
+   "seeds": 1,
+   "solutionAfter": 3,
+   "noSolution": false,
+   "prompt": "<p>Write <code>tidy_name(raw)</code> turning <code>&quot;  ada   LOVELACE &quot;</code> into <code>&quot;Ada Lovelace&quot;</code> (each word capitalised, single spaces). Use <code>split</code>, <code>capitalize</code> and <code>join</code>.</p>\n",
+   "hints": [
+    "<p><code>split()</code> with no argument also removes the extra whitespace.</p>\n",
+    "<p><code>&quot; &quot;.join(...)</code> of the capitalised words.</p>\n"
+   ],
+   "files": {
+    "main.py": "def tidy_name(raw):\n    ...\n"
+   },
+   "solution": {
+    "main.py": "def tidy_name(raw):\n    return \" \".join(w.capitalize() for w in raw.split())\n"
+   },
+   "readonly": [],
+   "entry": "main.py",
+   "tests": "@test(\"examples\")\ndef _():\n    expect_equal(tidy_name(\"  ada   LOVELACE \"), \"Ada Lovelace\", msg=\"tidy_name(...)\")\n    expect_equal(tidy_name(\"x\"), \"X\", msg=\"tidy_name('x')\")\n    expect_equal(tidy_name(\"\"), \"\", msg=\"tidy_name('')\")\n",
+   "stage": 2
+  },
+  {
+   "id": "r-s02/db-1",
+   "localId": "db-1",
+   "type": "predict",
+   "title": "Dict basics",
+   "concepts": [
+    "dict.basic"
+   ],
+   "reviews": [],
+   "optional": false,
+   "timeout": 10,
+   "seeds": 1,
+   "solutionAfter": 3,
+   "noSolution": false,
+   "prompt": "",
+   "hints": [
+    "<p>Assigning to a new key adds it; to an existing key, updates it.</p>\n"
+   ],
+   "snippet": "d = {\"a\": 1, \"b\": 2}\nd[\"c\"] = 3\nd[\"a\"] = 10\nprint(d, \"b\" in d, len(d))\n",
+   "expected": "{'a': 10, 'b': 2, 'c': 3} True 3\n",
+   "stage": 2
+  },
+  {
+   "id": "r-s02/db-2",
+   "localId": "db-2",
+   "type": "mcq",
+   "title": "Missing key",
+   "concepts": [
+    "dict.basic",
+    "dict.get_count"
+   ],
+   "reviews": [],
+   "optional": false,
+   "timeout": 10,
+   "seeds": 1,
+   "solutionAfter": 3,
+   "noSolution": false,
+   "prompt": "<p><code>d = {&quot;a&quot;: 1}</code>. What does <code>d[&quot;z&quot;]</code> do?</p>\n",
+   "hints": [
+    "<p>Compare <code>[]</code> with <code>.get</code>.</p>\n"
+   ],
+   "options": [
+    {
+     "html": "<p>Returns <code>None</code></p>\n",
+     "correct": false,
+     "why": "<p>That's what <code>d.get(&quot;z&quot;)</code> does.</p>\n"
+    },
+    {
+     "html": "<p>Returns 0</p>\n",
+     "correct": false,
+     "why": "<p>Only if you ask with <code>.get(&quot;z&quot;, 0)</code>.</p>\n"
+    },
+    {
+     "html": "<p>Raises a <code>KeyError</code></p>\n",
+     "correct": true,
+     "why": "<p>Yes: plain lookup of a missing key is an error.</p>\n"
+    },
+    {
+     "html": "<p>Adds the key with an empty value</p>\n",
+     "correct": false,
+     "why": "<p>Lookup never adds anything.</p>\n"
+    }
+   ],
+   "multi": false,
+   "stage": 2
+  },
+  {
+   "id": "r-s02/dg-1",
+   "localId": "dg-1",
+   "type": "code",
+   "title": "Letter counts",
+   "concepts": [
+    "dict.get_count"
+   ],
+   "reviews": [],
+   "optional": false,
+   "timeout": 10,
+   "seeds": 1,
+   "solutionAfter": 3,
+   "noSolution": false,
+   "prompt": "<p>Write <code>letter_counts(s)</code> returning <code>{letter: count}</code> for the characters of <code>s</code>.</p>\n",
+   "hints": [
+    "<p>Use <code>.get(key, 0)</code> so the first sighting starts at 0.</p>\n",
+    "<p><code>counts[ch] = counts.get(ch, 0) + 1</code></p>\n"
+   ],
+   "files": {
+    "main.py": "def letter_counts(s):\n    ...\n"
+   },
+   "solution": {
+    "main.py": "def letter_counts(s):\n    counts = {}\n    for ch in s:\n        counts[ch] = counts.get(ch, 0) + 1\n    return counts\n"
+   },
+   "readonly": [],
+   "entry": "main.py",
+   "tests": "@test(\"examples\")\ndef _():\n    expect_equal(letter_counts(\"abca\"), {\"a\": 2, \"b\": 1, \"c\": 1}, msg=\"letter_counts('abca')\")\n    expect_equal(letter_counts(\"\"), {}, msg=\"letter_counts('')\")\n",
+   "stage": 2
+  },
+  {
+   "id": "r-s02/dg-2",
+   "localId": "dg-2",
+   "type": "predict",
+   "title": "get with a default",
+   "concepts": [
+    "dict.get_count"
+   ],
+   "reviews": [],
+   "optional": false,
+   "timeout": 10,
+   "seeds": 1,
+   "solutionAfter": 3,
+   "noSolution": false,
+   "prompt": "",
+   "hints": [
+    "<p>Each item adds 1 to its own counter.</p>\n"
+   ],
+   "snippet": "d = {}\nfor x in [2, 3, 2, 2]:\n    d[x] = d.get(x, 0) + 1\nprint(d, d.get(9, -1))\n",
+   "expected": "{2: 3, 3: 1} -1\n",
+   "stage": 2
+  },
+  {
+   "id": "r-s02/di-1",
+   "localId": "di-1",
+   "type": "predict",
+   "title": "Iterating a dict",
+   "concepts": [
+    "dict.items"
+   ],
+   "reviews": [],
+   "optional": false,
+   "timeout": 10,
+   "seeds": 1,
+   "solutionAfter": 3,
+   "noSolution": false,
+   "prompt": "",
+   "hints": [
+    "<p><code>.items()</code> gives <code>(key, value)</code> pairs.</p>\n"
+   ],
+   "snippet": "d = {\"x\": 1, \"y\": 2}\nfor k, v in d.items():\n    print(k, v * 10)\nprint(sum(d.values()), list(d.keys()))\n",
+   "expected": "x 10\ny 20\n3 ['x', 'y']\n",
+   "stage": 2
+  },
+  {
+   "id": "r-s02/di-2",
+   "localId": "di-2",
+   "type": "code",
+   "title": "Largest value's key",
+   "concepts": [
+    "dict.items"
+   ],
+   "reviews": [],
+   "optional": false,
+   "timeout": 10,
+   "seeds": 1,
+   "solutionAfter": 3,
+   "noSolution": false,
+   "prompt": "<p>Write <code>argmax(d)</code> returning the key whose value is largest (no ties, non-empty dict), by looping over <code>d.items()</code>.</p>\n",
+   "hints": [
+    "<p>Remember the best key and value so far.</p>\n",
+    "<p>Update them when <code>v</code> beats the best value.</p>\n"
+   ],
+   "files": {
+    "main.py": "def argmax(d):\n    ...\n"
+   },
+   "solution": {
+    "main.py": "def argmax(d):\n    best_k, best_v = None, None\n    for k, v in d.items():\n        if best_v is None or v > best_v:\n            best_k, best_v = k, v\n    return best_k\n"
+   },
+   "readonly": [],
+   "entry": "main.py",
+   "tests": "@test(\"examples\")\ndef _():\n    expect_equal(argmax({\"a\": 1, \"b\": 9, \"c\": 4}), \"b\", msg=\"argmax(...)\")\n    expect_equal(argmax({\"only\": -5}), \"only\", msg=\"argmax({'only': -5})\")\n",
+   "stage": 2
+  },
+  {
+   "id": "r-s02/dn-1",
+   "localId": "dn-1",
+   "type": "predict",
+   "title": "Nested lookup",
+   "concepts": [
+    "dict.nested"
+   ],
+   "reviews": [],
+   "optional": false,
+   "timeout": 10,
+   "seeds": 1,
+   "solutionAfter": 3,
+   "noSolution": false,
+   "prompt": "",
+   "hints": [
+    "<p>Index the outer dict first, then the inner one.</p>\n"
+   ],
+   "snippet": "book = {\"bids\": {99: 5, 98: 8}, \"asks\": {101: 3}}\nprint(book[\"bids\"][99], len(book[\"asks\"]))\nbook[\"asks\"][102] = 7\nprint(sorted(book[\"asks\"]))\n",
+   "expected": "5 1\n[101, 102]\n",
+   "stage": 2
+  },
+  {
+   "id": "r-s02/dn-2",
+   "localId": "dn-2",
+   "type": "code",
+   "title": "Group words by first letter",
+   "concepts": [
+    "dict.nested"
+   ],
+   "reviews": [],
+   "optional": false,
+   "timeout": 10,
+   "seeds": 1,
+   "solutionAfter": 3,
+   "noSolution": false,
+   "prompt": "<p>Write <code>by_first_letter(words)</code> returning <code>{first letter: [words starting with it]}</code>, words in original order.</p>\n",
+   "hints": [
+    "<p>Each key needs its own list to append to.</p>\n",
+    "<p><code>groups.setdefault(key, []).append(w)</code> creates the list on first use.</p>\n"
+   ],
+   "files": {
+    "main.py": "def by_first_letter(words):\n    ...\n"
+   },
+   "solution": {
+    "main.py": "def by_first_letter(words):\n    groups = {}\n    for w in words:\n        groups.setdefault(w[0], []).append(w)\n    return groups\n"
+   },
+   "readonly": [],
+   "entry": "main.py",
+   "tests": "@test(\"examples\")\ndef _():\n    expect_equal(by_first_letter([\"apple\", \"bat\", \"ant\"]), {\"a\": [\"apple\", \"ant\"], \"b\": [\"bat\"]}, msg=\"by_first_letter(...)\")\n    expect_equal(by_first_letter([]), {}, msg=\"by_first_letter([])\")\n",
+   "stage": 2
+  },
+  {
+   "id": "r-s02/dc-1",
+   "localId": "dc-1",
+   "type": "predict",
+   "title": "Dict comprehension",
+   "concepts": [
+    "dict.comp"
+   ],
+   "reviews": [],
+   "optional": false,
+   "timeout": 10,
+   "seeds": 1,
+   "solutionAfter": 3,
+   "noSolution": false,
+   "prompt": "",
+   "hints": [
+    "<p><code>{key: value for item in iterable}</code></p>\n"
+   ],
+   "snippet": "print({k: k * k for k in range(4)})\nprint({w: len(w) for w in [\"a\", \"bcd\"]})\n",
+   "expected": "{0: 0, 1: 1, 2: 4, 3: 9}\n{'a': 1, 'bcd': 3}\n",
+   "stage": 2
+  },
+  {
+   "id": "r-s02/dc-2",
+   "localId": "dc-2",
+   "type": "code",
+   "title": "Round the prices",
+   "concepts": [
+    "dict.comp",
+    "dict.items"
+   ],
+   "reviews": [],
+   "optional": false,
+   "timeout": 10,
+   "seeds": 1,
+   "solutionAfter": 3,
+   "noSolution": false,
+   "prompt": "<p>Write <code>rounded(prices)</code> returning a new dict with every value rounded to 1 decimal place.</p>\n",
+   "hints": [
+    "<p>A dict comprehension over <code>.items()</code>.</p>\n",
+    "<p><code>{k: round(v, 1) for k, v in prices.items()}</code></p>\n"
+   ],
+   "files": {
+    "main.py": "def rounded(prices):\n    ...\n"
+   },
+   "solution": {
+    "main.py": "def rounded(prices):\n    return {k: round(v, 1) for k, v in prices.items()}\n"
+   },
+   "readonly": [],
+   "entry": "main.py",
+   "tests": "@test(\"examples\")\ndef _():\n    expect_equal(rounded({\"a\": 1.26, \"b\": 2.0}), {\"a\": 1.3, \"b\": 2.0}, msg=\"rounded(...)\")\n    expect_equal(rounded({}), {}, msg=\"rounded({})\")\n",
+   "stage": 2
+  },
+  {
+   "id": "r-s02/sb-1",
+   "localId": "sb-1",
+   "type": "predict",
+   "title": "Sets",
+   "concepts": [
+    "set.basic"
+   ],
+   "reviews": [],
+   "optional": false,
+   "timeout": 10,
+   "seeds": 1,
+   "solutionAfter": 3,
+   "noSolution": false,
+   "prompt": "",
+   "hints": [
+    "<p>Duplicates vanish; <code>sorted</code> gives a list.</p>\n"
+   ],
+   "snippet": "s = {3, 1, 3, 2}\ns.add(2)\ns.add(7)\nprint(sorted(s), len(s), 3 in s)\n",
+   "expected": "[1, 2, 3, 7] 4 True\n",
+   "stage": 2
+  },
+  {
+   "id": "r-s02/sb-2",
+   "localId": "sb-2",
+   "type": "code",
+   "title": "Any repeats?",
+   "concepts": [
+    "set.basic"
+   ],
+   "reviews": [],
+   "optional": false,
+   "timeout": 10,
+   "seeds": 1,
+   "solutionAfter": 3,
+   "noSolution": false,
+   "prompt": "<p>Write <code>has_duplicates(xs)</code> returning <code>True</code> if any item appears more than once, using a set.</p>\n",
+   "hints": [
+    "<p>Converting to a set drops duplicates. How does its length compare?</p>\n",
+    "<p><code>len(set(xs)) &lt; len(xs)</code></p>\n"
+   ],
+   "files": {
+    "main.py": "def has_duplicates(xs):\n    ...\n"
+   },
+   "solution": {
+    "main.py": "def has_duplicates(xs):\n    return len(set(xs)) < len(xs)\n"
+   },
+   "readonly": [],
+   "entry": "main.py",
+   "tests": "@test(\"examples\")\ndef _():\n    expect_equal(has_duplicates([1, 2, 3, 2]), True, msg=\"has_duplicates([1, 2, 3, 2])\")\n    expect_equal(has_duplicates([1, 2, 3]), False, msg=\"has_duplicates([1, 2, 3])\")\n    expect_equal(has_duplicates([]), False, msg=\"has_duplicates([])\")\n",
+   "stage": 2
+  },
+  {
+   "id": "r-s02/so-1",
+   "localId": "so-1",
+   "type": "predict",
+   "title": "Set operators",
+   "concepts": [
+    "set.ops"
+   ],
+   "reviews": [],
+   "optional": false,
+   "timeout": 10,
+   "seeds": 1,
+   "solutionAfter": 3,
+   "noSolution": false,
+   "prompt": "",
+   "hints": [
+    "<p>Union, intersection, difference, symmetric difference.</p>\n"
+   ],
+   "snippet": "a = {1, 2, 3, 4}\nb = {3, 4, 5}\nprint(sorted(a | b), sorted(a & b), sorted(a - b), sorted(a ^ b))\n",
+   "expected": "[1, 2, 3, 4, 5] [3, 4] [1, 2] [1, 2, 5]\n",
+   "stage": 2
+  },
+  {
+   "id": "r-s02/so-2",
+   "localId": "so-2",
+   "type": "code",
+   "title": "New symbols today",
+   "concepts": [
+    "set.ops"
+   ],
+   "reviews": [],
+   "optional": false,
+   "timeout": 10,
+   "seeds": 1,
+   "solutionAfter": 3,
+   "noSolution": false,
+   "prompt": "<p>Write <code>new_symbols(yesterday, today)</code> returning the <strong>sorted list</strong> of symbols in <code>today</code> that are not in <code>yesterday</code>.</p>\n",
+   "hints": [
+    "<p>Which set operator means &quot;in one but not the other&quot;?</p>\n",
+    "<p><code>set(today) - set(yesterday)</code></p>\n"
+   ],
+   "files": {
+    "main.py": "def new_symbols(yesterday, today):\n    ...\n"
+   },
+   "solution": {
+    "main.py": "def new_symbols(yesterday, today):\n    return sorted(set(today) - set(yesterday))\n"
+   },
+   "readonly": [],
+   "entry": "main.py",
+   "tests": "@test(\"examples\")\ndef _():\n    expect_equal(new_symbols([\"A\", \"B\"], [\"B\", \"C\", \"C\", \"D\"]), [\"C\", \"D\"], msg=\"new_symbols(...)\")\n    expect_equal(new_symbols([\"A\"], [\"A\"]), [], msg=\"new_symbols(['A'], ['A'])\")\n",
+   "stage": 2
+  },
+  {
+   "id": "r-s02/sv-1",
+   "localId": "sv-1",
+   "type": "predict",
+   "title": "Mean and variance",
+   "concepts": [
+    "stats.mean_var"
+   ],
+   "reviews": [],
+   "optional": false,
+   "timeout": 10,
+   "seeds": 1,
+   "solutionAfter": 3,
+   "noSolution": false,
+   "prompt": "",
+   "hints": [
+    "<p>Population variance divides by n, sample variance by n − 1.</p>\n"
+   ],
+   "snippet": "xs = [2, 4, 6, 8, 10]\nm = sum(xs) / len(xs)\nprint(m, sum((x - m) ** 2 for x in xs) / len(xs), sum((x - m) ** 2 for x in xs) / (len(xs) - 1))\n",
+   "expected": "6.0 8.0 10.0\n",
+   "stage": 2
+  },
+  {
+   "id": "r-s02/sv-2",
+   "localId": "sv-2",
+   "type": "mcq",
+   "title": "ddof",
+   "concepts": [
+    "stats.mean_var"
+   ],
+   "reviews": [],
+   "optional": false,
+   "timeout": 10,
+   "seeds": 1,
+   "solutionAfter": 3,
+   "noSolution": false,
+   "prompt": "<p>You have 20 daily returns and want an unbiased estimate of the underlying variance. Divide the sum of squared deviations by:</p>\n",
+   "hints": [
+    "<p>Bessel's correction.</p>\n"
+   ],
+   "options": [
+    {
+     "html": "<p>20</p>\n",
+     "correct": false,
+     "why": "<p>That's the population formula (ddof = 0).</p>\n"
+    },
+    {
+     "html": "<p>19</p>\n",
+     "correct": true,
+     "why": "<p>Yes: the sample variance uses n − 1 (ddof = 1).</p>\n"
+    },
+    {
+     "html": "<p>21</p>\n",
+     "correct": false,
+     "why": "<p>Never n + 1.</p>\n"
+    },
+    {
+     "html": "<p>√20</p>\n",
+     "correct": false,
+     "why": "<p>That would be for a standard deviation scale, not a variance.</p>\n"
+    }
+   ],
+   "multi": false,
+   "stage": 2
+  },
+  {
+   "id": "r-s02/sm-1",
+   "localId": "sm-1",
+   "type": "predict",
+   "title": "Median",
+   "concepts": [
+    "stats.median"
+   ],
+   "reviews": [],
+   "optional": false,
+   "timeout": 10,
+   "seeds": 1,
+   "solutionAfter": 3,
+   "noSolution": false,
+   "prompt": "",
+   "hints": [
+    "<p>With four values the median is the average of the middle two.</p>\n"
+   ],
+   "snippet": "xs = sorted([9, 1, 4, 7])\nprint(xs, (xs[1] + xs[2]) / 2)\n",
+   "expected": "[1, 4, 7, 9] 5.5\n",
+   "stage": 2
+  },
+  {
+   "id": "r-s02/sm-2",
+   "localId": "sm-2",
+   "type": "code",
+   "title": "Median or mean?",
+   "concepts": [
+    "stats.median",
+    "stats.mean_var"
+   ],
+   "reviews": [],
+   "optional": false,
+   "timeout": 10,
+   "seeds": 1,
+   "solutionAfter": 3,
+   "noSolution": false,
+   "prompt": "<p>Write <code>robust_center(xs)</code> returning the <strong>median</strong> of a non-empty list (average of the two middle values for an even count), without changing <code>xs</code>.</p>\n",
+   "hints": [
+    "<p>Sort a copy first.</p>\n",
+    "<p>Odd count: the middle one. Even count: average the two middle ones.</p>\n"
+   ],
+   "files": {
+    "main.py": "def robust_center(xs):\n    ...\n"
+   },
+   "solution": {
+    "main.py": "def robust_center(xs):\n    s = sorted(xs)\n    n = len(s)\n    if n % 2:\n        return s[n // 2]\n    return (s[n // 2 - 1] + s[n // 2]) / 2\n"
+   },
+   "readonly": [],
+   "entry": "main.py",
+   "tests": "@test(\"examples\")\ndef _():\n    expect_equal(robust_center([1, 100, 2]), 2, msg=\"robust_center([1, 100, 2])\")\n    expect_close(robust_center([4, 1, 3, 2]), 2.5, msg=\"robust_center([4, 1, 3, 2])\")\n    d = [3, 1]\n    robust_center(d)\n    expect_equal(d, [3, 1], msg=\"input after the call\")\n",
+   "stage": 2
+  },
+  {
+   "id": "r-s02/sc-1",
+   "localId": "sc-1",
+   "type": "mcq",
+   "title": "Correlation",
+   "concepts": [
+    "stats.corr"
+   ],
+   "reviews": [],
+   "optional": false,
+   "timeout": 10,
+   "seeds": 1,
+   "solutionAfter": 3,
+   "noSolution": false,
+   "prompt": "<p><code>correlation(xs, ys)</code> is −1. What does that tell you?</p>\n",
+   "hints": [
+    "<p>Think of the line y = −2x + 1.</p>\n"
+   ],
+   "options": [
+    {
+     "html": "<p><code>ys</code> is exactly a decreasing linear function of <code>xs</code></p>\n",
+     "correct": true,
+     "why": "<p>Yes: perfect negative linear relationship.</p>\n"
+    },
+    {
+     "html": "<p><code>xs</code> and <code>ys</code> are independent</p>\n",
+     "correct": false,
+     "why": "<p>Independence would give a correlation near 0.</p>\n"
+    },
+    {
+     "html": "<p>There's a bug: correlations are ≥ 0</p>\n",
+     "correct": false,
+     "why": "<p>Correlations lie in [−1, 1].</p>\n"
+    },
+    {
+     "html": "<p><code>ys</code> is always smaller than <code>xs</code></p>\n",
+     "correct": false,
+     "why": "<p>Correlation is about co-movement, not size.</p>\n"
+    }
+   ],
+   "multi": false,
+   "stage": 2
+  },
+  {
+   "id": "r-s02/sc-2",
+   "localId": "sc-2",
+   "type": "code",
+   "title": "Covariance",
+   "concepts": [
+    "stats.corr",
+    "iter.enumerate_zip"
+   ],
+   "reviews": [],
+   "optional": false,
+   "timeout": 10,
+   "seeds": 1,
+   "solutionAfter": 3,
+   "noSolution": false,
+   "prompt": "<p>Write <code>cov(xs, ys)</code>: the population covariance (divide by <code>n</code>) of two equal-length lists.</p>\n",
+   "hints": [
+    "<p>Average the products of paired deviations from the means.</p>\n",
+    "<p>Use <code>zip(xs, ys)</code> to pair them up.</p>\n"
+   ],
+   "files": {
+    "main.py": "def cov(xs, ys):\n    ...\n"
+   },
+   "solution": {
+    "main.py": "def cov(xs, ys):\n    mx = sum(xs) / len(xs)\n    my = sum(ys) / len(ys)\n    return sum((x - mx) * (y - my) for x, y in zip(xs, ys)) / len(xs)\n"
+   },
+   "readonly": [],
+   "entry": "main.py",
+   "tests": "@test(\"examples\")\ndef _():\n    expect_close(cov([1, 2, 3], [2, 4, 6]), 4 / 3, msg=\"cov([1, 2, 3], [2, 4, 6])\")\n    expect_close(cov([1, 2, 3], [5, 5, 5]), 0.0, msg=\"cov with a constant\")\n",
+   "stage": 2
+  },
+  {
+   "id": "r-s02/sk-1",
+   "localId": "sk-1",
+   "type": "predict",
+   "title": "Sorting with a key",
+   "concepts": [
+    "sort.key"
+   ],
+   "reviews": [],
+   "optional": false,
+   "timeout": 10,
+   "seeds": 1,
+   "solutionAfter": 3,
+   "noSolution": false,
+   "prompt": "",
+   "hints": [
+    "<p>The key function turns each item into the thing that's compared.</p>\n"
+   ],
+   "snippet": "words = [\"pear\", \"fig\", \"banana\"]\nprint(sorted(words, key=len))\nprint(sorted(words, key=len, reverse=True))\nprint(max(words, key=lambda w: w[-1]))\n",
+   "expected": "['fig', 'pear', 'banana']\n['banana', 'pear', 'fig']\npear\n",
+   "stage": 2
+  },
+  {
+   "id": "r-s02/sk-2",
+   "localId": "sk-2",
+   "type": "code",
+   "title": "Cheapest order",
+   "concepts": [
+    "sort.key"
+   ],
+   "reviews": [],
+   "optional": false,
+   "timeout": 10,
+   "seeds": 1,
+   "solutionAfter": 3,
+   "noSolution": false,
+   "prompt": "<p>Orders are <code>(id, price)</code> tuples. Write <code>cheapest(orders)</code> returning the id of the order with the lowest price (non-empty list, no ties).</p>\n",
+   "hints": [
+    "<p><code>min</code> accepts <code>key=</code> like <code>sorted</code>.</p>\n",
+    "<p><code>min(orders, key=lambda o: o[1])</code> gives an order; you want its id.</p>\n"
+   ],
+   "files": {
+    "main.py": "def cheapest(orders):\n    ...\n"
+   },
+   "solution": {
+    "main.py": "def cheapest(orders):\n    return min(orders, key=lambda o: o[1])[0]\n"
+   },
+   "readonly": [],
+   "entry": "main.py",
+   "tests": "@test(\"examples\")\ndef _():\n    expect_equal(cheapest([(1, 9.5), (2, 7.0), (3, 8.0)]), 2, msg=\"cheapest(...)\")\n    expect_equal(cheapest([(5, 1)]), 5, msg=\"cheapest([(5, 1)])\")\n",
+   "stage": 2
+  },
+  {
+   "id": "r-s02/ss-1",
+   "localId": "ss-1",
+   "type": "predict",
+   "title": "Stable sort",
+   "concepts": [
+    "sort.stable"
+   ],
+   "reviews": [],
+   "optional": false,
+   "timeout": 10,
+   "seeds": 1,
+   "solutionAfter": 3,
+   "noSolution": false,
+   "prompt": "",
+   "hints": [
+    "<p>Items with equal keys keep their original order.</p>\n"
+   ],
+   "snippet": "items = [(\"a\", 2), (\"b\", 1), (\"c\", 2), (\"d\", 1)]\nprint([n for n, k in sorted(items, key=lambda t: t[1])])\n",
+   "expected": "['b', 'd', 'a', 'c']\n",
+   "stage": 2
+  },
+  {
+   "id": "r-s02/ss-2",
+   "localId": "ss-2",
+   "type": "mcq",
+   "title": "Why stability matters",
+   "concepts": [
+    "sort.stable",
+    "market.order_priority"
+   ],
+   "reviews": [],
+   "optional": false,
+   "timeout": 10,
+   "seeds": 1,
+   "solutionAfter": 3,
+   "noSolution": false,
+   "prompt": "<p>Orders at the same price were appended in arrival order. After <code>sorted(orders, key=price)</code>, which order is first among equal prices?</p>\n",
+   "hints": [
+    "<p>Python guarantees the stability of <code>sorted</code>.</p>\n"
+   ],
+   "options": [
+    {
+     "html": "<p>The earliest arrival</p>\n",
+     "correct": true,
+     "why": "<p>Yes: a stable sort keeps arrival order among ties, which is price-time priority.</p>\n"
+    },
+    {
+     "html": "<p>The latest arrival</p>\n",
+     "correct": false,
+     "why": "<p>Only with <code>reverse=True</code> applied to the <em>whole</em> sort would that matter, and even then ties keep their order.</p>\n"
+    },
+    {
+     "html": "<p>A random one</p>\n",
+     "correct": false,
+     "why": "<p>Python's sort is deterministic.</p>\n"
+    },
+    {
+     "html": "<p>It depends on the Python version</p>\n",
+     "correct": false,
+     "why": "<p>Stability is guaranteed by the language.</p>\n"
+    }
+   ],
+   "multi": false,
+   "stage": 2
+  },
+  {
+   "id": "r-s02/dsc-1",
+   "localId": "dsc-1",
+   "type": "mcq",
+   "title": "Pick a structure",
+   "concepts": [
+    "ds.choose"
+   ],
+   "reviews": [],
+   "optional": false,
+   "timeout": 10,
+   "seeds": 1,
+   "solutionAfter": 3,
+   "noSolution": false,
+   "prompt": "<p>You need to look up a customer's record by their account number thousands of times. Best choice?</p>\n",
+   "hints": [
+    "<p>What do you query by?</p>\n"
+   ],
+   "options": [
+    {
+     "html": "<p>A list of records, scanned each time</p>\n",
+     "correct": false,
+     "why": "<p>Every lookup would take a full scan.</p>\n"
+    },
+    {
+     "html": "<p>A dict <code>{account_number: record}</code></p>\n",
+     "correct": true,
+     "why": "<p>Direct lookup by key.</p>\n"
+    },
+    {
+     "html": "<p>A set of account numbers</p>\n",
+     "correct": false,
+     "why": "<p>It would tell you who exists, but not give the record.</p>\n"
+    },
+    {
+     "html": "<p>A tuple of records</p>\n",
+     "correct": false,
+     "why": "<p>Same scanning problem as a list, and it can't change.</p>\n"
+    }
+   ],
+   "multi": false,
+   "stage": 2
+  },
+  {
+   "id": "r-s02/dsc-2",
+   "localId": "dsc-2",
+   "type": "mcq",
+   "title": "Unique and fast",
+   "concepts": [
+    "ds.choose",
+    "set.basic"
+   ],
+   "reviews": [],
+   "optional": false,
+   "timeout": 10,
+   "seeds": 1,
+   "solutionAfter": 3,
+   "noSolution": false,
+   "prompt": "<p>Which is best for 'have I seen this id before?' checks while reading a huge stream?</p>\n",
+   "hints": [
+    "<p>Which structure is made for membership tests?</p>\n"
+   ],
+   "options": [
+    {
+     "html": "<p>A list</p>\n",
+     "correct": false,
+     "why": "<p><code>in</code> on a list scans it item by item.</p>\n"
+    },
+    {
+     "html": "<p>A set</p>\n",
+     "correct": true,
+     "why": "<p>Fast membership and automatic uniqueness.</p>\n"
+    },
+    {
+     "html": "<p>A string</p>\n",
+     "correct": false,
+     "why": "<p>Searching text is slow and error-prone.</p>\n"
+    },
+    {
+     "html": "<p>A tuple</p>\n",
+     "correct": false,
+     "why": "<p>Immutable, so you couldn't add new ids.</p>\n"
+    }
+   ],
+   "multi": false,
+   "stage": 2
+  },
+  {
+   "id": "r-s02/mp-1",
+   "localId": "mp-1",
+   "type": "predict",
+   "title": "Position after trades",
+   "concepts": [
+    "market.position"
+   ],
+   "reviews": [],
+   "optional": false,
+   "timeout": 10,
+   "seeds": 1,
+   "solutionAfter": 3,
+   "noSolution": false,
+   "prompt": "",
+   "hints": [
+    "<p>Buys are positive, sells negative. A negative position means being short.</p>\n"
+   ],
+   "snippet": "position = 0\nfor qty in [100, -30, -90, 50]:\n    position += qty\nprint(position)\n",
+   "expected": "30\n",
+   "stage": 2
+  },
+  {
+   "id": "r-s02/mp-2",
+   "localId": "mp-2",
+   "type": "code",
+   "title": "Is it flat?",
+   "concepts": [
+    "market.position",
+    "iter.for_each"
+   ],
+   "reviews": [],
+   "optional": false,
+   "timeout": 10,
+   "seeds": 1,
+   "solutionAfter": 3,
+   "noSolution": false,
+   "prompt": "<p>Write <code>ends_flat(trades)</code> returning <code>True</code> if the signed quantities in <code>trades</code> sum to zero (the final position is flat).</p>\n",
+   "hints": [
+    "<p>The final position is the total of all trades.</p>\n",
+    "<p><code>sum(trades) == 0</code></p>\n"
+   ],
+   "files": {
+    "main.py": "def ends_flat(trades):\n    ...\n"
+   },
+   "solution": {
+    "main.py": "def ends_flat(trades):\n    return sum(trades) == 0\n"
+   },
+   "readonly": [],
+   "entry": "main.py",
+   "tests": "@test(\"examples\")\ndef _():\n    expect_equal(ends_flat([100, -60, -40]), True, msg=\"ends_flat([100, -60, -40])\")\n    expect_equal(ends_flat([5, -3]), False, msg=\"ends_flat([5, -3])\")\n    expect_equal(ends_flat([]), True, msg=\"ends_flat([])\")\n",
+   "stage": 2
+  },
+  {
+   "id": "r-s02/md-1",
+   "localId": "md-1",
+   "type": "predict",
+   "title": "Drawdown by hand",
+   "concepts": [
+    "market.drawdown"
+   ],
+   "reviews": [],
+   "optional": false,
+   "timeout": 10,
+   "seeds": 1,
+   "solutionAfter": 3,
+   "noSolution": false,
+   "prompt": "",
+   "hints": [
+    "<p>Track the highest price so far and the largest gap below it.</p>\n"
+   ],
+   "snippet": "peak = 0\nworst = 0\nfor p in [10, 14, 11, 9, 12]:\n    peak = max(peak, p)\n    worst = max(worst, peak - p)\nprint(peak, worst)\n",
+   "expected": "14 5\n",
+   "stage": 2
+  },
+  {
+   "id": "r-s02/md-2",
+   "localId": "md-2",
+   "type": "mcq",
+   "title": "What drawdown measures",
+   "concepts": [
+    "market.drawdown"
+   ],
+   "reviews": [],
+   "optional": false,
+   "timeout": 10,
+   "seeds": 1,
+   "solutionAfter": 3,
+   "noSolution": false,
+   "prompt": "<p>The maximum drawdown of a price history is:</p>\n",
+   "hints": [
+    "<p>Peak first, then a trough after it.</p>\n"
+   ],
+   "options": [
+    {
+     "html": "<p>The biggest one-day fall</p>\n",
+     "correct": false,
+     "why": "<p>Drawdown can be built up over many days.</p>\n"
+    },
+    {
+     "html": "<p>The largest fall from a previous peak to a later low</p>\n",
+     "correct": true,
+     "why": "<p>Yes: how bad it got from the best point so far.</p>\n"
+    },
+    {
+     "html": "<p>The difference between highest and lowest price</p>\n",
+     "correct": false,
+     "why": "<p>The lowest might come <em>before</em> the highest, which isn't a loss.</p>\n"
+    },
+    {
+     "html": "<p>The average loss</p>\n",
+     "correct": false,
+     "why": "<p>It's a worst-case measure, not an average.</p>\n"
+    }
+   ],
+   "multi": false,
+   "stage": 2
+  },
+  {
+   "id": "r-s02/mo-1",
+   "localId": "mo-1",
+   "type": "mcq",
+   "title": "Best bid",
+   "concepts": [
+    "market.order_priority",
+    "market.bid_ask"
+   ],
+   "reviews": [],
+   "optional": false,
+   "timeout": 10,
+   "seeds": 1,
+   "solutionAfter": 3,
+   "noSolution": false,
+   "prompt": "<p>Bids at 99.0, 99.5 and 98.5 are resting in an order book. Which is the best bid, and why?</p>\n",
+   "hints": [
+    "<p>Sellers want the most money.</p>\n"
+   ],
+   "options": [
+    {
+     "html": "<p>99.5: the highest price a buyer will pay</p>\n",
+     "correct": true,
+     "why": "<p>Yes: a seller would rather hit the highest bid.</p>\n"
+    },
+    {
+     "html": "<p>98.5: the lowest price</p>\n",
+     "correct": false,
+     "why": "<p>That's the <em>worst</em> bid.</p>\n"
+    },
+    {
+     "html": "<p>99.0: the middle one</p>\n",
+     "correct": false,
+     "why": "<p>Nothing special about the middle.</p>\n"
+    },
+    {
+     "html": "<p>The one that arrived first</p>\n",
+     "correct": false,
+     "why": "<p>Arrival time breaks ties at the <em>same</em> price only.</p>\n"
+    }
+   ],
+   "multi": false,
+   "stage": 2
+  },
+  {
+   "id": "r-s02/mo-2",
+   "localId": "mo-2",
+   "type": "code",
+   "title": "Who gets filled first?",
+   "concepts": [
+    "market.order_priority",
+    "sort.key"
+   ],
+   "reviews": [],
+   "optional": false,
+   "timeout": 10,
+   "seeds": 1,
+   "solutionAfter": 3,
+   "noSolution": false,
+   "prompt": "<p>Sell orders are <code>(price, arrival_time)</code> tuples. Write <code>fill_order(asks)</code> returning the list sorted by lowest price first, earlier arrival first among equal prices.</p>\n",
+   "hints": [
+    "<p>Price first, then time.</p>\n",
+    "<p>A tuple key: <code>(a[0], a[1])</code>.</p>\n"
+   ],
+   "files": {
+    "main.py": "def fill_order(asks):\n    ...\n"
+   },
+   "solution": {
+    "main.py": "def fill_order(asks):\n    return sorted(asks, key=lambda a: (a[0], a[1]))\n"
+   },
+   "readonly": [],
+   "entry": "main.py",
+   "tests": "@test(\"examples\")\ndef _():\n    asks = [(101, 3), (100, 5), (101, 1), (100, 2)]\n    expect_equal(fill_order(asks), [(100, 2), (100, 5), (101, 1), (101, 3)], msg=\"fill_order(...)\")\n    expect_equal(fill_order([]), [], msg=\"fill_order([])\")\n",
+   "stage": 2
+  },
+  {
+   "id": "r-s02/wr-1",
+   "localId": "wr-1",
+   "type": "predict",
+   "title": "One walk, by hand",
+   "concepts": [
+    "walk.random"
+   ],
+   "reviews": [],
+   "optional": false,
+   "timeout": 10,
+   "seeds": 1,
+   "solutionAfter": 3,
+   "noSolution": false,
+   "prompt": "",
+   "hints": [
+    "<p>Follow the running total.</p>\n"
+   ],
+   "snippet": "steps = [1, -1, -1, 1, 1, 1]\npos = 0\npath = [pos]\nfor s in steps:\n    pos += s\n    path.append(pos)\nprint(path, max(path))\n",
+   "expected": "[0, 1, 0, -1, 0, 1, 2] 2\n",
+   "stage": 2
+  },
+  {
+   "id": "r-s02/wr-2",
+   "localId": "wr-2",
+   "type": "code",
+   "title": "Did it ever go negative?",
+   "concepts": [
+    "walk.random",
+    "iter.for_each"
+   ],
+   "reviews": [],
+   "optional": false,
+   "timeout": 10,
+   "seeds": 1,
+   "solutionAfter": 3,
+   "noSolution": false,
+   "prompt": "<p>Write <code>went_negative(path)</code> returning <code>True</code> if any position in the path is below 0.</p>\n",
+   "hints": [
+    "<p>Return early as soon as you find one.</p>\n",
+    "<p>Only return <code>False</code> after the whole loop finishes.</p>\n"
+   ],
+   "files": {
+    "main.py": "def went_negative(path):\n    ...\n"
+   },
+   "solution": {
+    "main.py": "def went_negative(path):\n    for x in path:\n        if x < 0:\n            return True\n    return False\n"
+   },
+   "readonly": [],
+   "entry": "main.py",
+   "tests": "@test(\"examples\")\ndef _():\n    expect_equal(went_negative([0, 1, 0, -1, 0]), True, msg=\"went_negative([0, 1, 0, -1, 0])\")\n    expect_equal(went_negative([0, 1, 2]), False, msg=\"went_negative([0, 1, 2])\")\n    expect_equal(went_negative([]), False, msg=\"went_negative([])\")\n",
+   "stage": 2
   }
  ]
 }

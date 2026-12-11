@@ -1,0 +1,162 @@
+{
+ "id": "s02-l06",
+ "title": "Strings II: splitting and cleaning",
+ "stage": 2,
+ "kind": "lesson",
+ "minutes": 25,
+ "concepts": [
+  "str.split_join"
+ ],
+ "blocks": [
+  {
+   "kind": "html",
+   "html": "<h2>Text processing tools</h2>\n<pre class=\"code-block runnable\" data-code=\"line = &quot;  BUY 100 abc @ 99.50\\n&quot;&#10;clean = line.strip()                  # remove surrounding whitespace&#10;parts = clean.split()                 # split on whitespace -&gt; list of strings&#10;print(parts)&#10;print(&quot;,&quot;.join([&quot;a&quot;, &quot;b&quot;, &quot;c&quot;]))      # join a list into one string&#10;print(&quot;abc&quot;.upper(), &quot;a-b&quot;.replace(&quot;-&quot;, &quot;+&quot;), &quot;ABC&quot;.startswith(&quot;AB&quot;))&#10;print(clean.split(&quot;@&quot;))               # split on a separator&#10;\"><code class=\"hl\"><span class=\"n\">line</span> <span class=\"o\">=</span> <span class=\"s2\">\"  BUY 100 abc @ 99.50</span><span class=\"se\">\\n</span><span class=\"s2\">\"</span>\n<span class=\"n\">clean</span> <span class=\"o\">=</span> <span class=\"n\">line</span><span class=\"o\">.</span><span class=\"n\">strip</span><span class=\"p\">()</span>                  <span class=\"c1\"># remove surrounding whitespace</span>\n<span class=\"n\">parts</span> <span class=\"o\">=</span> <span class=\"n\">clean</span><span class=\"o\">.</span><span class=\"n\">split</span><span class=\"p\">()</span>                 <span class=\"c1\"># split on whitespace -&gt; list of strings</span>\n<span class=\"nb\">print</span><span class=\"p\">(</span><span class=\"n\">parts</span><span class=\"p\">)</span>\n<span class=\"nb\">print</span><span class=\"p\">(</span><span class=\"s2\">\",\"</span><span class=\"o\">.</span><span class=\"n\">join</span><span class=\"p\">([</span><span class=\"s2\">\"a\"</span><span class=\"p\">,</span> <span class=\"s2\">\"b\"</span><span class=\"p\">,</span> <span class=\"s2\">\"c\"</span><span class=\"p\">]))</span>      <span class=\"c1\"># join a list into one string</span>\n<span class=\"nb\">print</span><span class=\"p\">(</span><span class=\"s2\">\"abc\"</span><span class=\"o\">.</span><span class=\"n\">upper</span><span class=\"p\">(),</span> <span class=\"s2\">\"a-b\"</span><span class=\"o\">.</span><span class=\"n\">replace</span><span class=\"p\">(</span><span class=\"s2\">\"-\"</span><span class=\"p\">,</span> <span class=\"s2\">\"+\"</span><span class=\"p\">),</span> <span class=\"s2\">\"ABC\"</span><span class=\"o\">.</span><span class=\"n\">startswith</span><span class=\"p\">(</span><span class=\"s2\">\"AB\"</span><span class=\"p\">))</span>\n<span class=\"nb\">print</span><span class=\"p\">(</span><span class=\"n\">clean</span><span class=\"o\">.</span><span class=\"n\">split</span><span class=\"p\">(</span><span class=\"s2\">\"@\"</span><span class=\"p\">))</span>               <span class=\"c1\"># split on a separator</span>\n</code></pre>\n<p><code>int(&quot;100&quot;)</code> and <code>float(&quot;99.50&quot;)</code> turn text into numbers. Remember strings are immutable:\nmethods return <strong>new</strong> strings.</p>\n"
+  },
+  {
+   "kind": "exercise",
+   "id": "s02-l06/ex1"
+  },
+  {
+   "kind": "exercise",
+   "id": "s02-l06/ex2"
+  },
+  {
+   "kind": "exercise",
+   "id": "s02-l06/ex3"
+  },
+  {
+   "kind": "exercise",
+   "id": "s02-l06/ex4"
+  },
+  {
+   "kind": "html",
+   "html": "<h2>Recap</h2>\n<ul>\n<li><code>strip</code>, <code>split</code>, <code>join</code>, <code>replace</code>, <code>upper</code>, <code>startswith</code>, <code>isalpha</code> return new values.</li>\n<li><code>sep.join(list_of_strings)</code> is the inverse of <code>split</code>.</li>\n<li>Parsing means split, convert types, validate, and handle the junk.</li>\n</ul>\n"
+  }
+ ],
+ "exercises": {
+  "s02-l06/ex1": {
+   "id": "s02-l06/ex1",
+   "localId": "ex1",
+   "type": "code",
+   "title": "Parse an order",
+   "concepts": [
+    "str.split_join",
+    "tuple.basic"
+   ],
+   "reviews": [
+    "types.convert"
+   ],
+   "optional": false,
+   "timeout": 10,
+   "seeds": 1,
+   "solutionAfter": 3,
+   "noSolution": false,
+   "prompt": "<p>Write <code>parse_order(text)</code> turning <code>&quot;BUY 100 ABC @ 99.50&quot;</code> into the tuple\n<code>(&quot;BUY&quot;, 100, &quot;ABC&quot;, 99.5)</code>, with the quantity as an <code>int</code> and the price as a <code>float</code>.</p>\n",
+   "hints": [
+    "<p><code>split()</code> with no argument splits on any whitespace and ignores extra spaces. How many pieces do you get?</p>\n",
+    "<p>Unpack the five pieces into names (you can call the <code>@</code> one <code>_</code>), then convert two of them.</p>\n"
+   ],
+   "files": {
+    "main.py": "def parse_order(text):\n    ...\n"
+   },
+   "solution": {
+    "main.py": "def parse_order(text):\n    side, qty, symbol, _, price = text.split()\n    return side, int(qty), symbol, float(price)\n"
+   },
+   "readonly": [],
+   "entry": "main.py",
+   "tests": "@test(\"example\", visible=True)\ndef _():\n    expect_equal(parse_order(\"BUY 100 ABC @ 99.50\"), (\"BUY\", 100, \"ABC\", 99.5), msg='parse_order(\"BUY 100 ABC @ 99.50\")')\n\n@test(\"other orders; extra spaces\")\ndef _():\n    expect_equal(parse_order(\"SELL 5 XYZ @ 10\"), (\"SELL\", 5, \"XYZ\", 10.0), msg='parse_order(\"SELL 5 XYZ @ 10\")')\n    expect_equal(parse_order(\"  BUY  7 Q @ 1.5 \\n\"), (\"BUY\", 7, \"Q\", 1.5), msg=\"extra whitespace\")\n\n@test(\"types\")\ndef _():\n    t = parse_order(\"BUY 100 ABC @ 99.50\")\n    expect(type(t[1]) is int and type(t[3]) is float, \"Quantity must be an int and price a float.\")\n"
+  },
+  "s02-l06/ex2": {
+   "id": "s02-l06/ex2",
+   "localId": "ex2",
+   "type": "code",
+   "title": "One-line report",
+   "concepts": [
+    "str.split_join",
+    "iter.enumerate_zip"
+   ],
+   "reviews": [
+    "str.fstring",
+    "comp.list"
+   ],
+   "optional": false,
+   "timeout": 10,
+   "seeds": 1,
+   "solutionAfter": 3,
+   "noSolution": false,
+   "prompt": "<p>Given parallel lists of symbols and prices, write <code>report(symbols, prices)</code> returning one string like\n<code>&quot;ABC=99.50, XYZ=10.25&quot;</code>: pairs joined by <code>&quot;, &quot;</code>, prices with 2 decimals.</p>\n",
+   "hints": [
+    "<p>Build a list of the little <code>&quot;ABC=99.50&quot;</code> strings, then join it.</p>\n",
+    "<p><code>&quot;, &quot;.join(...)</code> accepts a list (or a generator expression) of strings.</p>\n"
+   ],
+   "files": {
+    "main.py": "def report(symbols, prices):\n    ...\n"
+   },
+   "solution": {
+    "main.py": "def report(symbols, prices):\n    return \", \".join(f\"{s}={p:.2f}\" for s, p in zip(symbols, prices))\n"
+   },
+   "readonly": [],
+   "entry": "main.py",
+   "tests": "@test(\"example\", visible=True)\ndef _():\n    expect_equal(report([\"ABC\", \"XYZ\"], [99.5, 10.25]), \"ABC=99.50, XYZ=10.25\", msg=\"report(...)\")\n\n@test(\"edge cases\")\ndef _():\n    expect_equal(report([], []), \"\", msg=\"report([], [])\")\n    expect_equal(report([\"Q\"], [1]), \"Q=1.00\", msg='report([\"Q\"], [1])')\n"
+  },
+  "s02-l06/ex3": {
+   "id": "s02-l06/ex3",
+   "localId": "ex3",
+   "type": "code",
+   "title": "Clean the symbol",
+   "concepts": [
+    "str.split_join"
+   ],
+   "reviews": [],
+   "optional": false,
+   "timeout": 10,
+   "seeds": 1,
+   "solutionAfter": 3,
+   "noSolution": false,
+   "prompt": "<p>Raw data is messy. Write <code>clean_symbol(raw)</code> that strips whitespace, upper-cases, and returns\n<code>None</code> if the result is empty or contains anything other than letters.\n<code>&quot; abc\\n&quot;</code> gives <code>&quot;ABC&quot;</code>; <code>&quot;AB1&quot;</code> and <code>&quot;  &quot;</code> give <code>None</code>.</p>\n",
+   "hints": [
+    "<p>Clean first (<code>strip</code>, <code>upper</code>), then check. <code>&quot;ABC&quot;.isalpha()</code> is <code>True</code> only for non-empty, all-letter strings.</p>\n",
+    "<p><code>if s.isalpha(): return s</code>, otherwise <code>return None</code>.</p>\n"
+   ],
+   "files": {
+    "main.py": "def clean_symbol(raw):\n    ...\n"
+   },
+   "solution": {
+    "main.py": "def clean_symbol(raw):\n    s = raw.strip().upper()\n    if s.isalpha():\n        return s\n    return None\n"
+   },
+   "readonly": [],
+   "entry": "main.py",
+   "tests": "@test(\"examples\", visible=True)\ndef _():\n    expect_equal(clean_symbol(\" abc\\n\"), \"ABC\", msg='clean_symbol(\" abc\\\\n\")')\n    expect_equal(clean_symbol(\"xyz\"), \"XYZ\", msg='clean_symbol(\"xyz\")')\n\n@test(\"invalid input\")\ndef _():\n    expect(clean_symbol(\"AB1\") is None, 'clean_symbol(\"AB1\") should be None.')\n    expect(clean_symbol(\"  \") is None, 'clean_symbol(\"  \") should be None.')\n    expect(clean_symbol(\"\") is None, 'clean_symbol(\"\") should be None.')\n    expect(clean_symbol(\"A B\") is None, 'clean_symbol(\"A B\") should be None (inner space).')\n"
+  },
+  "s02-l06/ex4": {
+   "id": "s02-l06/ex4",
+   "localId": "ex4",
+   "type": "code",
+   "title": "A tiny CSV",
+   "concepts": [
+    "str.split_join",
+    "comp.list"
+   ],
+   "reviews": [],
+   "optional": true,
+   "timeout": 10,
+   "seeds": 1,
+   "solutionAfter": 3,
+   "noSolution": false,
+   "prompt": "<p>Write <code>parse_csv(text)</code> turning lines of comma-separated values into a <strong>list of rows</strong>\n(each a list of stripped strings), ignoring blank lines.\n<code>&quot;a, b\\n1,2\\n\\n&quot;</code> gives <code>[[&quot;a&quot;, &quot;b&quot;], [&quot;1&quot;, &quot;2&quot;]]</code>.</p>\n",
+   "hints": [
+    "<p>Split the text into lines first, skip the empty ones, then split each line on commas.</p>\n",
+    "<p><code>text.split(&quot;\\n&quot;)</code> gives lines; a cleaned row is <code>[cell.strip() for cell in line.split(&quot;,&quot;)]</code>.</p>\n"
+   ],
+   "files": {
+    "main.py": "def parse_csv(text):\n    ...\n"
+   },
+   "solution": {
+    "main.py": "def parse_csv(text):\n    rows = []\n    for line in text.split(\"\\n\"):\n        if line.strip() == \"\":\n            continue\n        rows.append([cell.strip() for cell in line.split(\",\")])\n    return rows\n"
+   },
+   "readonly": [],
+   "entry": "main.py",
+   "tests": "@test(\"example\", visible=True)\ndef _():\n    expect_equal(parse_csv(\"a, b\\n1,2\\n\\n\"), [[\"a\", \"b\"], [\"1\", \"2\"]], msg=\"parse_csv('a, b\\\\n1,2\\\\n\\\\n')\")\n\n@test(\"other inputs\")\ndef _():\n    expect_equal(parse_csv(\"\"), [], msg=\"parse_csv('')\")\n    expect_equal(parse_csv(\"x\\n y \\n\"), [[\"x\"], [\"y\"]], msg=\"single column\")\n"
+  }
+ }
+}

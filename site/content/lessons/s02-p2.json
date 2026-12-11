@@ -1,0 +1,245 @@
+{
+ "id": "s02-p2",
+ "title": "Project: Random Walk Lab",
+ "stage": 2,
+ "kind": "project",
+ "minutes": 45,
+ "concepts": [
+  "walk.random",
+  "dict.get_count",
+  "dict.items",
+  "list.methods",
+  "random.seed"
+ ],
+ "blocks": [
+  {
+   "kind": "html",
+   "html": "<h2>What you'll build</h2>\n<p>A <strong>random walk</strong> starts at 0 and, at each step, moves +1 with probability <span class=\"math inline\">p</span> or −1 with probability\n<span class=\"math inline\">1-p</span>. It is the simplest model of a price (or of a gambler's fortune), and the ancestor of the price\nprocess in your final simulator.</p>\n<p>In this lab you'll simulate walks, find when they hit a level, study the <strong>distribution</strong> of where they\nend up, and test a famous theoretical result, the <strong>gambler's ruin</strong>, by simulation. Each part\nbuilds on the last, and earlier functions are included in the starter code.</p>\n"
+  },
+  {
+   "kind": "exercise",
+   "id": "s02-p2/part1"
+  },
+  {
+   "kind": "exercise",
+   "id": "s02-p2/part2"
+  },
+  {
+   "kind": "exercise",
+   "id": "s02-p2/part3"
+  },
+  {
+   "kind": "exercise",
+   "id": "s02-p2/part4"
+  },
+  {
+   "kind": "exercise",
+   "id": "s02-p2/part5"
+  },
+  {
+   "kind": "exercise",
+   "id": "s02-p2/part6"
+  },
+  {
+   "kind": "html",
+   "html": "<h2>What you built</h2>\n<ul>\n<li><code>simulate_walk</code>: a <strong>stochastic process</strong> you can reproduce from its seed.</li>\n<li><code>first_passage_time</code>: a statistic of a <em>whole path</em>, not just its end.</li>\n<li><code>final_distribution</code> and <code>distribution_stats</code>: the <strong>distribution</strong> of an outcome, as a dict of counts.</li>\n<li><code>prob_up_first</code>: a Monte Carlo estimate checked against an exact formula (gambler's ruin).</li>\n</ul>\n<p>Soon your walk's steps will be price moves, and &quot;hit −b&quot; will mean &quot;hit a stop-loss&quot;.</p>\n"
+  }
+ ],
+ "exercises": {
+  "s02-p2/part1": {
+   "id": "s02-p2/part1",
+   "localId": "part1",
+   "type": "code",
+   "title": "Part 1: one walk",
+   "concepts": [
+    "walk.random",
+    "list.methods"
+   ],
+   "reviews": [
+    "random.seed",
+    "loop.for_range"
+   ],
+   "optional": false,
+   "timeout": 10,
+   "seeds": 5,
+   "solutionAfter": 5,
+   "noSolution": false,
+   "prompt": "<p>Write <code>simulate_walk(n_steps, p, seed)</code>: seed the generator, then return the <strong>path</strong> as a list of\n<code>n_steps + 1</code> positions starting at <code>0</code>. Each step adds <code>+1</code> with probability <code>p</code> and <code>-1</code> otherwise.</p>\n",
+   "hints": [
+    "<p>Keep the path in a list. The next position is the last one plus a step: <code>path[-1] + step</code>.</p>\n",
+    "<p>Draw <code>random.random()</code>: if it's below <code>p</code> step up, otherwise down. Remember <code>random.seed(seed)</code> first.</p>\n"
+   ],
+   "files": {
+    "main.py": "import random\n\ndef simulate_walk(n_steps, p, seed):\n    ...\n"
+   },
+   "solution": {
+    "main.py": "import random\n\ndef simulate_walk(n_steps, p, seed):\n    random.seed(seed)\n    path = [0]\n    for _ in range(n_steps):\n        step = 1 if random.random() < p else -1\n        path.append(path[-1] + step)\n    return path\n"
+   },
+   "readonly": [],
+   "entry": "main.py",
+   "tests": "@test(\"shape of the path\", visible=True)\ndef _():\n    path = simulate_walk(10, 0.5, 1)\n    expect(isinstance(path, list), \"Return a list.\")\n    expect_equal(len(path), 11, msg=\"len(simulate_walk(10, 0.5, 1))\")\n    expect_equal(path[0], 0, msg=\"The first position\")\n\n@test(\"each step is +1 or -1\")\ndef _():\n    path = simulate_walk(200, 0.5, 2)\n    steps = [b - a for a, b in zip(path, path[1:])]\n    expect(all(s in (1, -1) for s in steps), \"Every step must be exactly +1 or -1.\")\n\n@test(\"reproducible, and different seeds differ\")\ndef _():\n    expect_equal(simulate_walk(50, 0.5, 9), simulate_walk(50, 0.5, 9), msg=\"Same seed\")\n    expect(simulate_walk(50, 0.5, 1) != simulate_walk(50, 0.5, 2), \"Different seeds gave identical paths.\")\n\n@test(\"p = 1 and p = 0 are deterministic\")\ndef _():\n    expect_equal(simulate_walk(4, 1, 0), [0, 1, 2, 3, 4], msg=\"simulate_walk(4, 1, 0)\")\n    expect_equal(simulate_walk(4, 0, 0), [0, -1, -2, -3, -4], msg=\"simulate_walk(4, 0, 0)\")\n\n@test(\"p controls the drift\")\ndef _():\n    path = simulate_walk(4000, 0.7, 3)\n    steps = [(b - a) for a, b in zip(path, path[1:])]\n    expect_mean_near(steps, 0.4, sigma=(1 - 0.4 ** 2) ** 0.5, msg=\"Mean step for p = 0.7\")\n"
+  },
+  "s02-p2/part2": {
+   "id": "s02-p2/part2",
+   "localId": "part2",
+   "type": "code",
+   "title": "Part 2: first passage time",
+   "concepts": [
+    "walk.random",
+    "iter.enumerate_zip"
+   ],
+   "reviews": [
+    "loop.break_continue"
+   ],
+   "optional": false,
+   "timeout": 10,
+   "seeds": 1,
+   "solutionAfter": 5,
+   "noSolution": false,
+   "prompt": "<p>Write <code>first_passage_time(path, level)</code> returning the <strong>first index</strong> at which the path equals\n<code>level</code>, or <code>None</code> if it never does. (Since steps are ±1 a walk can't jump over a level.)</p>\n",
+   "hints": [
+    "<p>You need positions <em>and</em> their indices, which tool gives you both?</p>\n",
+    "<p><code>for i, x in enumerate(path)</code>; return <code>i</code> as soon as <code>x == level</code>, and <code>None</code> after the loop.</p>\n"
+   ],
+   "files": {
+    "main.py": "def first_passage_time(path, level):\n    ...\n"
+   },
+   "solution": {
+    "main.py": "def first_passage_time(path, level):\n    for i, x in enumerate(path):\n        if x == level:\n            return i\n    return None\n"
+   },
+   "readonly": [],
+   "entry": "main.py",
+   "tests": "@test(\"examples\", visible=True)\ndef _():\n    path = [0, 1, 0, 1, 2, 3, 2]\n    expect_equal(first_passage_time(path, 2), 4, msg=\"first_passage_time(path, 2)\")\n    expect_equal(first_passage_time(path, 3), 5, msg=\"first_passage_time(path, 3)\")\n\n@test(\"never reached; start; negative level\")\ndef _():\n    expect(first_passage_time([0, 1, 2], 5) is None, \"A level that is never reached should give None.\")\n    expect_equal(first_passage_time([0, 1, 2], 0), 0, msg=\"Level 0 is hit at index 0\")\n    expect_equal(first_passage_time([0, -1, -2, -1], -2), 2, msg=\"first_passage_time(..., -2)\")\n"
+  },
+  "s02-p2/part3": {
+   "id": "s02-p2/part3",
+   "localId": "part3",
+   "type": "code",
+   "title": "Part 3: where do walks end up?",
+   "concepts": [
+    "walk.random",
+    "dict.get_count"
+   ],
+   "reviews": [
+    "dict.basic",
+    "loop.for_range"
+   ],
+   "optional": false,
+   "timeout": 20,
+   "seeds": 3,
+   "solutionAfter": 5,
+   "noSolution": false,
+   "prompt": "<p>Write <code>final_distribution(n_steps, p, n_paths, seed)</code> that simulates <code>n_paths</code> walks and returns a dict\n<code>{final_position: how many walks ended there}</code>. Use <strong>one</strong> seed for the whole experiment: seed once, then\ngenerate all the walks from that stream.</p>\n",
+   "hints": [
+    "<p>Same shape as counting dice sums: a dict, and <code>counts[key] = counts.get(key, 0) + 1</code>.</p>\n",
+    "<p>For each path you only need its final position, so you don't have to store the whole path.</p>\n"
+   ],
+   "files": {
+    "main.py": "import random\n\ndef simulate_walk(n_steps, p, seed):\n    random.seed(seed)\n    path = [0]\n    for _ in range(n_steps):\n        step = 1 if random.random() < p else -1\n        path.append(path[-1] + step)\n    return path\n\ndef final_distribution(n_steps, p, n_paths, seed):\n    ...\n"
+   },
+   "solution": {
+    "main.py": "import random\n\ndef simulate_walk(n_steps, p, seed):\n    random.seed(seed)\n    path = [0]\n    for _ in range(n_steps):\n        step = 1 if random.random() < p else -1\n        path.append(path[-1] + step)\n    return path\n\ndef final_distribution(n_steps, p, n_paths, seed):\n    random.seed(seed)\n    counts = {}\n    for _ in range(n_paths):\n        pos = 0\n        for _ in range(n_steps):\n            pos += 1 if random.random() < p else -1\n        counts[pos] = counts.get(pos, 0) + 1\n    return counts\n"
+   },
+   "readonly": [],
+   "entry": "main.py",
+   "tests": "@test(\"counts add up\", visible=True)\ndef _():\n    d = final_distribution(10, 0.5, 500, 1)\n    expect(isinstance(d, dict), \"Return a dict.\")\n    expect_equal(sum(d.values()), 500, msg=\"Total number of walks\")\n\n@test(\"parity: after 10 steps the position is even and within ±10\")\ndef _():\n    d = final_distribution(10, 0.5, 300, 2)\n    expect(all(k % 2 == 0 and -10 <= k <= 10 for k in d), f\"Impossible final positions after 10 steps: {sorted(d)}\")\n\n@test(\"reproducible\")\ndef _():\n    expect_equal(final_distribution(8, 0.5, 200, 5), final_distribution(8, 0.5, 200, 5), msg=\"Same seed\")\n\n@test(\"matches the exact probability of 0 after 10 steps (252/1024)\")\ndef _():\n    n = 4000\n    d = final_distribution(10, 0.5, n, 3)\n    p = 252 / 1024\n    est = d.get(0, 0) / n\n    expect(abs(est - p) < 4.5 * (p * (1 - p) / n) ** 0.5, f\"P(final = 0) estimated as {est:.3f}; the exact value is {p:.3f}.\")\n"
+  },
+  "s02-p2/part4": {
+   "id": "s02-p2/part4",
+   "localId": "part4",
+   "type": "code",
+   "title": "Part 4: mean and variance from a distribution",
+   "concepts": [
+    "dict.items",
+    "stats.mean_var"
+   ],
+   "reviews": [
+    "loop.accumulator"
+   ],
+   "optional": false,
+   "timeout": 10,
+   "seeds": 1,
+   "solutionAfter": 5,
+   "noSolution": false,
+   "prompt": "<p>Write <code>distribution_stats(counts)</code> taking a dict <code>{value: count}</code> and returning <code>(mean, variance)</code> of the\nunderlying data (population variance, dividing by the total count). Work from the dict directly. Don't\nexpand it into a list.</p>\n<p>For a fair walk of <span class=\"math inline\">n</span> steps, theory says the mean is <span class=\"math inline\">0</span> and the variance is <span class=\"math inline\">n</span>. You'll check that next.</p>\n",
+   "hints": [
+    "<p>Each value counts <code>count</code> times: the mean is <span class=\"math inline\">\\sum v\\cdot c / \\sum c</span>.</p>\n",
+    "<p>Compute the mean first, then <span class=\"math inline\">\\sum c\\,(v-\\text{mean})^2 / \\sum c</span>.</p>\n"
+   ],
+   "files": {
+    "main.py": "def distribution_stats(counts):\n    ...\n"
+   },
+   "solution": {
+    "main.py": "def distribution_stats(counts):\n    total = sum(counts.values())\n    mean = sum(v * c for v, c in counts.items()) / total\n    var = sum(c * (v - mean) ** 2 for v, c in counts.items()) / total\n    return mean, var\n"
+   },
+   "readonly": [],
+   "entry": "main.py",
+   "tests": "@test(\"small example\", visible=True)\ndef _():\n    m, v = distribution_stats({1: 2, 3: 2})\n    expect_close(m, 2.0, msg=\"mean of {1: 2, 3: 2}\")\n    expect_close(v, 1.0, msg=\"variance of {1: 2, 3: 2}\")\n\n@test(\"uneven counts\")\ndef _():\n    m, v = distribution_stats({0: 1, 10: 3})\n    expect_close(m, 7.5, msg=\"mean of {0: 1, 10: 3}\")\n    expect_close(v, 18.75, msg=\"variance of {0: 1, 10: 3}\")\n\n@test(\"single value has zero variance\")\ndef _():\n    m, v = distribution_stats({4: 9})\n    expect_close(m, 4.0, msg=\"mean\")\n    expect_close(v, 0.0, msg=\"variance\")\n"
+  },
+  "s02-p2/part5": {
+   "id": "s02-p2/part5",
+   "localId": "part5",
+   "type": "code",
+   "title": "Part 5: the gambler's ruin",
+   "concepts": [
+    "walk.random",
+    "prob.estimate"
+   ],
+   "reviews": [
+    "random.seed",
+    "loop.while"
+   ],
+   "optional": false,
+   "timeout": 20,
+   "seeds": 3,
+   "solutionAfter": 5,
+   "noSolution": false,
+   "prompt": "<p>A gambler starts with 0 and plays a <strong>fair</strong> game (±1 per round). What's the chance of reaching\n<strong>+a before −b</strong>?</p>\n<p><em>Theory (sketch).</em> Let <span class=\"math inline\">h(x)</span> be the probability of success from position <span class=\"math inline\">x</span>, so <span class=\"math inline\">h(a)=1</span>, <span class=\"math inline\">h(-b)=0</span> and, by\nconditioning on the first step, <span class=\"math inline\">h(x)=\\tfrac12 h(x+1)+\\tfrac12 h(x-1)</span>. So <span class=\"math inline\">h</span> is linear, and\n<div class=\"math inline\">h(0)=\\frac{b}{a+b}.</div></p>\n<p>Write <code>prob_up_first(a, b, trials, seed)</code>: seed once, then play <code>trials</code> independent fair games,\neach ending when the position reaches <code>+a</code> or <code>-b</code>, and return the <strong>fraction</strong> that ended at <code>+a</code>.</p>\n",
+   "hints": [
+    "<p>The game isn't a fixed length, so it's a <code>while</code> loop: keep going while the position is strictly between\n<code>-b</code> and <code>a</code>.</p>\n",
+    "<p><code>while -b &lt; pos &lt; a:</code> step; afterwards <code>pos</code> is either <code>a</code> (a win) or <code>-b</code>.</p>\n"
+   ],
+   "files": {
+    "main.py": "import random\n\ndef prob_up_first(a, b, trials, seed):\n    random.seed(seed)\n    wins = 0\n    for _ in range(trials):\n        pos = 0\n        # keep stepping until pos reaches +a or -b\n        ...\n    return wins / trials\n"
+   },
+   "solution": {
+    "main.py": "import random\n\ndef prob_up_first(a, b, trials, seed):\n    random.seed(seed)\n    wins = 0\n    for _ in range(trials):\n        pos = 0\n        while -b < pos < a:\n            pos += 1 if random.random() < 0.5 else -1\n        if pos == a:\n            wins += 1\n    return wins / trials\n"
+   },
+   "readonly": [],
+   "entry": "main.py",
+   "tests": "@test(\"returns a fraction\", visible=True)\ndef _():\n    p = prob_up_first(3, 2, 200, 1)\n    expect(isinstance(p, float) and 0 <= p <= 1, f\"Got {p!r}; expected a fraction between 0 and 1.\")\n\n@test(\"a = 3, b = 2: theory says 2/5\")\ndef _():\n    n = 4000\n    est = prob_up_first(3, 2, n, 4)\n    p = 0.4\n    expect(abs(est - p) < 4.5 * (p * (1 - p) / n) ** 0.5, f\"Estimated {est:.3f}; theory says {p}.\")\n\n@test(\"a = 1, b = 4: theory says 4/5\")\ndef _():\n    n = 4000\n    est = prob_up_first(1, 4, n, 6)\n    p = 0.8\n    expect(abs(est - p) < 4.5 * (p * (1 - p) / n) ** 0.5, f\"Estimated {est:.3f}; theory says {p}.\")\n\n@test(\"reproducible\")\ndef _():\n    expect_equal(prob_up_first(2, 2, 300, 8), prob_up_first(2, 2, 300, 8), msg=\"Same seed\")\n"
+  },
+  "s02-p2/part6": {
+   "id": "s02-p2/part6",
+   "localId": "part6",
+   "type": "code",
+   "title": "Bonus: how long does the game last?",
+   "concepts": [
+    "walk.random",
+    "prob.estimate"
+   ],
+   "reviews": [
+    "loop.counter"
+   ],
+   "optional": true,
+   "timeout": 20,
+   "seeds": 3,
+   "solutionAfter": 5,
+   "noSolution": false,
+   "prompt": "<p>Theory also says the expected number of rounds of the fair game above is <span class=\"math inline\">a \\times b</span>. Write\n<code>mean_duration(a, b, trials, seed)</code> returning the <strong>average number of rounds</strong> over <code>trials</code> games.</p>\n",
+   "hints": [
+    "<p>Same loop as before, but count every round across all games, then divide by <code>trials</code>.</p>\n",
+    "<p>Add 1 to a running total inside the <code>while</code> loop, after each step.</p>\n"
+   ],
+   "files": {
+    "main.py": "import random\n\ndef mean_duration(a, b, trials, seed):\n    ...\n"
+   },
+   "solution": {
+    "main.py": "import random\n\ndef mean_duration(a, b, trials, seed):\n    random.seed(seed)\n    total_rounds = 0\n    for _ in range(trials):\n        pos = 0\n        while -b < pos < a:\n            pos += 1 if random.random() < 0.5 else -1\n            total_rounds += 1\n    return total_rounds / trials\n"
+   },
+   "readonly": [],
+   "entry": "main.py",
+   "tests": "@test(\"a = 3, b = 2: about 6 rounds\")\ndef _():\n    m = mean_duration(3, 2, 4000, 2)\n    expect(abs(m - 6) < 0.4, f\"mean_duration(3, 2, 4000, 2) = {m:.3f}; theory says 6.\")\n\n@test(\"a = 1, b = 1: always exactly 1 round\")\ndef _():\n    expect_close(mean_duration(1, 1, 200, 1), 1.0, msg=\"mean_duration(1, 1, 200, 1)\")\n"
+  }
+ }
+}

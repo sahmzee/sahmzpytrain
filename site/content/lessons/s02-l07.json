@@ -1,0 +1,157 @@
+{
+ "id": "s02-l07",
+ "title": "Dictionaries I",
+ "stage": 2,
+ "kind": "lesson",
+ "minutes": 25,
+ "concepts": [
+  "dict.basic",
+  "dict.get_count"
+ ],
+ "blocks": [
+  {
+   "kind": "html",
+   "html": "<h2>Key → value</h2>\n<p>A <strong>dictionary</strong> maps keys to values, with fast lookup by key:</p>\n<pre class=\"code-block runnable\" data-code=\"prices = {&quot;ABC&quot;: 99.5, &quot;XYZ&quot;: 10.25}&#10;print(prices[&quot;ABC&quot;])          # lookup&#10;prices[&quot;QRS&quot;] = 55.0          # add&#10;prices[&quot;ABC&quot;] = 100.0         # update&#10;print(&quot;XYZ&quot; in prices)        # key membership&#10;print(prices.get(&quot;NOPE&quot;, 0))  # a default instead of an error&#10;print(len(prices))&#10;\"><code class=\"hl\"><span class=\"n\">prices</span> <span class=\"o\">=</span> <span class=\"p\">{</span><span class=\"s2\">\"ABC\"</span><span class=\"p\">:</span> <span class=\"mf\">99.5</span><span class=\"p\">,</span> <span class=\"s2\">\"XYZ\"</span><span class=\"p\">:</span> <span class=\"mf\">10.25</span><span class=\"p\">}</span>\n<span class=\"nb\">print</span><span class=\"p\">(</span><span class=\"n\">prices</span><span class=\"p\">[</span><span class=\"s2\">\"ABC\"</span><span class=\"p\">])</span>          <span class=\"c1\"># lookup</span>\n<span class=\"n\">prices</span><span class=\"p\">[</span><span class=\"s2\">\"QRS\"</span><span class=\"p\">]</span> <span class=\"o\">=</span> <span class=\"mf\">55.0</span>          <span class=\"c1\"># add</span>\n<span class=\"n\">prices</span><span class=\"p\">[</span><span class=\"s2\">\"ABC\"</span><span class=\"p\">]</span> <span class=\"o\">=</span> <span class=\"mf\">100.0</span>         <span class=\"c1\"># update</span>\n<span class=\"nb\">print</span><span class=\"p\">(</span><span class=\"s2\">\"XYZ\"</span> <span class=\"ow\">in</span> <span class=\"n\">prices</span><span class=\"p\">)</span>        <span class=\"c1\"># key membership</span>\n<span class=\"nb\">print</span><span class=\"p\">(</span><span class=\"n\">prices</span><span class=\"o\">.</span><span class=\"n\">get</span><span class=\"p\">(</span><span class=\"s2\">\"NOPE\"</span><span class=\"p\">,</span> <span class=\"mi\">0</span><span class=\"p\">))</span>  <span class=\"c1\"># a default instead of an error</span>\n<span class=\"nb\">print</span><span class=\"p\">(</span><span class=\"nb\">len</span><span class=\"p\">(</span><span class=\"n\">prices</span><span class=\"p\">))</span>\n</code></pre>\n<p><code>prices[&quot;NOPE&quot;]</code> raises a <strong>KeyError</strong>; <code>.get(key, default)</code> doesn't.</p>\n<p><strong>Counting</strong> is the classic dictionary job:</p>\n<pre class=\"code-block runnable\" data-code=\"counts = {}&#10;for ch in &quot;mississippi&quot;:&#10;    counts[ch] = counts.get(ch, 0) + 1&#10;print(counts)&#10;\"><code class=\"hl\"><span class=\"n\">counts</span> <span class=\"o\">=</span> <span class=\"p\">{}</span>\n<span class=\"k\">for</span> <span class=\"n\">ch</span> <span class=\"ow\">in</span> <span class=\"s2\">\"mississippi\"</span><span class=\"p\">:</span>\n    <span class=\"n\">counts</span><span class=\"p\">[</span><span class=\"n\">ch</span><span class=\"p\">]</span> <span class=\"o\">=</span> <span class=\"n\">counts</span><span class=\"o\">.</span><span class=\"n\">get</span><span class=\"p\">(</span><span class=\"n\">ch</span><span class=\"p\">,</span> <span class=\"mi\">0</span><span class=\"p\">)</span> <span class=\"o\">+</span> <span class=\"mi\">1</span>\n<span class=\"nb\">print</span><span class=\"p\">(</span><span class=\"n\">counts</span><span class=\"p\">)</span>\n</code></pre>\n"
+  },
+  {
+   "kind": "exercise",
+   "id": "s02-l07/ex1"
+  },
+  {
+   "kind": "exercise",
+   "id": "s02-l07/ex2"
+  },
+  {
+   "kind": "exercise",
+   "id": "s02-l07/ex3"
+  },
+  {
+   "kind": "exercise",
+   "id": "s02-l07/ex4"
+  },
+  {
+   "kind": "html",
+   "html": "<h2>Recap</h2>\n<ul>\n<li><code>d[k]</code>, <code>d[k] = v</code>, <code>k in d</code>, <code>d.get(k, default)</code>, <code>len(d)</code>.</li>\n<li>Counting and summing per key: <code>d[k] = d.get(k, 0) + x</code>.</li>\n<li>Looping over a dict gives its keys.</li>\n</ul>\n"
+  }
+ ],
+ "exercises": {
+  "s02-l07/ex1": {
+   "id": "s02-l07/ex1",
+   "localId": "ex1",
+   "type": "code",
+   "title": "Frequency of dice sums",
+   "concepts": [
+    "dict.get_count",
+    "random.basic"
+   ],
+   "reviews": [
+    "loop.for_range",
+    "random.seed"
+   ],
+   "optional": false,
+   "timeout": 10,
+   "seeds": 5,
+   "solutionAfter": 3,
+   "noSolution": false,
+   "prompt": "<p>Write <code>sum_counts(n_rolls, seed)</code>: seed the generator, roll <strong>two dice</strong> <code>n_rolls</code> times, and\nreturn a dict <code>{total: how many times it occurred}</code>. Only totals that occurred appear as keys.</p>\n",
+   "hints": [
+    "<p>Same shape as counting letters: <code>counts[key] = counts.get(key, 0) + 1</code>.</p>\n",
+    "<p>The key is the <strong>total of the two dice</strong> for that roll.</p>\n"
+   ],
+   "files": {
+    "main.py": "import random\n\ndef sum_counts(n_rolls, seed):\n    ...\n"
+   },
+   "solution": {
+    "main.py": "import random\n\ndef sum_counts(n_rolls, seed):\n    random.seed(seed)\n    counts = {}\n    for _ in range(n_rolls):\n        total = random.randint(1, 6) + random.randint(1, 6)\n        counts[total] = counts.get(total, 0) + 1\n    return counts\n"
+   },
+   "readonly": [],
+   "entry": "main.py",
+   "tests": "@test(\"counts add up\", visible=True)\ndef _():\n    c = sum_counts(1000, 1)\n    expect(isinstance(c, dict), \"Return a dict.\")\n    expect_equal(sum(c.values()), 1000, msg=\"Total of all counts\")\n    expect(all(2 <= k <= 12 for k in c), f\"Keys must be sums of two dice (2 to 12); got {sorted(c)}.\")\n\n@test(\"reproducible\")\ndef _():\n    expect_equal(sum_counts(300, 7), sum_counts(300, 7), msg=\"Same seed, same counts\")\n\n@test(\"7 is the most common sum\")\ndef _():\n    c = sum_counts(6000, 3)\n    expect(max(c, key=c.get) == 7, f\"With 6000 rolls the most common total should be 7; counts: {dict(sorted(c.items()))}.\")\n"
+  },
+  "s02-l07/ex2": {
+   "id": "s02-l07/ex2",
+   "localId": "ex2",
+   "type": "code",
+   "title": "Positions per symbol",
+   "concepts": [
+    "dict.get_count",
+    "market.position"
+   ],
+   "reviews": [
+    "tuple.unpack",
+    "str.split_join"
+   ],
+   "optional": false,
+   "timeout": 10,
+   "seeds": 1,
+   "solutionAfter": 3,
+   "noSolution": false,
+   "prompt": "<p>A list of trades is <code>(symbol, signed_qty)</code> tuples. Write <code>positions(trades)</code> returning\n<code>{symbol: net position}</code>. <code>[(&quot;A&quot;, 10), (&quot;B&quot;, 5), (&quot;A&quot;, -4)]</code> gives <code>{&quot;A&quot;: 6, &quot;B&quot;: 5}</code>.</p>\n",
+   "hints": [
+    "<p>Like counting, but you add <code>qty</code> instead of 1.</p>\n",
+    "<p><code>pos[symbol] = pos.get(symbol, 0) + qty</code></p>\n"
+   ],
+   "files": {
+    "main.py": "def positions(trades):\n    ...\n"
+   },
+   "solution": {
+    "main.py": "def positions(trades):\n    pos = {}\n    for symbol, qty in trades:\n        pos[symbol] = pos.get(symbol, 0) + qty\n    return pos\n"
+   },
+   "readonly": [],
+   "entry": "main.py",
+   "tests": "@test(\"example\", visible=True)\ndef _():\n    expect_equal(positions([(\"A\", 10), (\"B\", 5), (\"A\", -4)]), {\"A\": 6, \"B\": 5}, msg=\"positions(...)\")\n\n@test(\"edge cases\")\ndef _():\n    expect_equal(positions([]), {}, msg=\"positions([])\")\n    expect_equal(positions([(\"A\", 5), (\"A\", -5)]), {\"A\": 0}, msg=\"a flat position stays in the dict\")\n"
+  },
+  "s02-l07/ex3": {
+   "id": "s02-l07/ex3",
+   "localId": "ex3",
+   "type": "predict",
+   "title": "KeyError or default?",
+   "concepts": [
+    "dict.basic",
+    "dict.get_count"
+   ],
+   "reviews": [],
+   "optional": false,
+   "timeout": 10,
+   "seeds": 1,
+   "solutionAfter": 3,
+   "noSolution": false,
+   "prompt": "",
+   "hints": [
+    "<p><code>.get</code> with a default never raises; plain <code>[]</code> on a missing key does.</p>\n"
+   ],
+   "snippet": "d = {\"a\": 1}\nprint(d.get(\"b\", 0), d.get(\"a\", 0))\nd[\"b\"] = d.get(\"b\", 0) + 5\nprint(d)\ntry:\n    print(d[\"c\"])\nexcept KeyError as e:\n    print(\"KeyError\", e)\n",
+   "expected": "0 1\n{'a': 1, 'b': 5}\nKeyError 'c'\n"
+  },
+  "s02-l07/ex4": {
+   "id": "s02-l07/ex4",
+   "localId": "ex4",
+   "type": "code",
+   "title": "Invert a dict",
+   "concepts": [
+    "dict.basic",
+    "iter.for_each"
+   ],
+   "reviews": [],
+   "optional": false,
+   "timeout": 10,
+   "seeds": 1,
+   "solutionAfter": 3,
+   "noSolution": false,
+   "prompt": "<p>Write <code>invert(d)</code> returning a new dict with keys and values swapped. Assume the values are\nunique and hashable. <code>{&quot;a&quot;: 1, &quot;b&quot;: 2}</code> gives <code>{1: &quot;a&quot;, 2: &quot;b&quot;}</code>.</p>\n",
+   "hints": [
+    "<p>Loop over the keys of <code>d</code>; each one gives you a key and (via <code>d[k]</code>) a value.</p>\n",
+    "<p><code>out[d[k]] = k</code></p>\n"
+   ],
+   "files": {
+    "main.py": "def invert(d):\n    ...\n"
+   },
+   "solution": {
+    "main.py": "def invert(d):\n    out = {}\n    for k in d:\n        out[d[k]] = k\n    return out\n"
+   },
+   "readonly": [],
+   "entry": "main.py",
+   "tests": "@test(\"example\", visible=True)\ndef _():\n    expect_equal(invert({\"a\": 1, \"b\": 2}), {1: \"a\", 2: \"b\"}, msg='invert({\"a\": 1, \"b\": 2})')\n\n@test(\"edge cases; input unchanged\")\ndef _():\n    expect_equal(invert({}), {}, msg=\"invert({})\")\n    src = {\"x\": \"y\"}\n    expect_equal(invert(src), {\"y\": \"x\"}, msg='invert({\"x\": \"y\"})')\n    expect_equal(src, {\"x\": \"y\"}, msg=\"The original dict\")\n"
+  }
+ }
+}
