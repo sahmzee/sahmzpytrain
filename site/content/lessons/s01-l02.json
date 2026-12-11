@@ -1,0 +1,217 @@
+{
+ "id": "s01-l02",
+ "title": "Numbers and arithmetic",
+ "stage": 1,
+ "kind": "lesson",
+ "minutes": 25,
+ "concepts": [
+  "arith.ops",
+  "arith.intdiv_mod",
+  "arith.power",
+  "arith.precedence",
+  "float.imprecision",
+  "math.module"
+ ],
+ "blocks": [
+  {
+   "kind": "html",
+   "html": "<h2>Python as a calculator</h2>\n<p>Python has two main kinds of number:</p>\n<ul>\n<li><strong><code>int</code></strong>: whole numbers like <code>7</code>, <code>-3</code> and <code>1000000</code>. They can be as big as you like.</li>\n<li><strong><code>float</code></strong>: numbers with a decimal point, like <code>2.5</code>, <code>0.1</code> and <code>1e6</code> (which means 1 × 10⁶).</li>\n</ul>\n<table>\n<thead>\n<tr>\n<th>Operator</th>\n<th>Meaning</th>\n<th>Example</th>\n<th>Result</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td><code>+</code> <code>-</code> <code>*</code></td>\n<td>add, subtract, multiply</td>\n<td><code>6 * 7</code></td>\n<td><code>42</code></td>\n</tr>\n<tr>\n<td><code>/</code></td>\n<td>divide (always gives a float)</td>\n<td><code>7 / 2</code></td>\n<td><code>3.5</code></td>\n</tr>\n<tr>\n<td><code>//</code></td>\n<td><strong>floor division</strong>: divide and round <em>down</em></td>\n<td><code>7 // 2</code></td>\n<td><code>3</code></td>\n</tr>\n<tr>\n<td><code>%</code></td>\n<td><strong>remainder</strong> (modulo)</td>\n<td><code>7 % 2</code></td>\n<td><code>1</code></td>\n</tr>\n<tr>\n<td><code>**</code></td>\n<td>power</td>\n<td><code>2 ** 10</code></td>\n<td><code>1024</code></td>\n</tr>\n</tbody>\n</table>\n<pre class=\"code-block runnable\" data-code=\"print(7 / 2, 7 // 2, 7 % 2)&#10;print(2 ** 10, 2 ** 0.5)&#10;print(6 / 3)   # even an exact division gives a float&#10;\"><code class=\"hl\"><span class=\"nb\">print</span><span class=\"p\">(</span><span class=\"mi\">7</span> <span class=\"o\">/</span> <span class=\"mi\">2</span><span class=\"p\">,</span> <span class=\"mi\">7</span> <span class=\"o\">//</span> <span class=\"mi\">2</span><span class=\"p\">,</span> <span class=\"mi\">7</span> <span class=\"o\">%</span> <span class=\"mi\">2</span><span class=\"p\">)</span>\n<span class=\"nb\">print</span><span class=\"p\">(</span><span class=\"mi\">2</span> <span class=\"o\">**</span> <span class=\"mi\">10</span><span class=\"p\">,</span> <span class=\"mi\">2</span> <span class=\"o\">**</span> <span class=\"mf\">0.5</span><span class=\"p\">)</span>\n<span class=\"nb\">print</span><span class=\"p\">(</span><span class=\"mi\">6</span> <span class=\"o\">/</span> <span class=\"mi\">3</span><span class=\"p\">)</span>   <span class=\"c1\"># even an exact division gives a float</span>\n</code></pre>\n<p><code>//</code> and <code>%</code> come as a pair: for positive numbers, <code>a == (a // b) * b + a % b</code>. That's the\ndivision-with-remainder from school: 17 ÷ 5 = 3 remainder 2.</p>\n"
+  },
+  {
+   "kind": "exercise",
+   "id": "s01-l02/ex1"
+  },
+  {
+   "kind": "html",
+   "html": "<h2>Precedence: which operation goes first</h2>\n<p>Python follows the usual maths rules: brackets first, then <code>**</code>, then <code>*</code> <code>/</code> <code>//</code> <code>%</code>, then\n<code>+</code> <code>-</code>. Two details often surprise people:</p>\n<ul>\n<li><code>**</code> binds tighter than a minus sign in front: <code>-2 ** 2</code> is <code>-(2 ** 2)</code> = <code>-4</code>.</li>\n<li><code>**</code> is evaluated right to left: <code>2 ** 3 ** 2</code> is <code>2 ** 9</code> = <code>512</code>.</li>\n<li><code>//</code> rounds <strong>down</strong> (towards −∞), so <code>-7 // 2</code> is <code>-4</code>, not <code>-3</code>.</li>\n</ul>\n<p>When in doubt, add brackets: they cost nothing and make code clearer.</p>\n"
+  },
+  {
+   "kind": "exercise",
+   "id": "s01-l02/ex2"
+  },
+  {
+   "kind": "html",
+   "html": "<h2>The math module</h2>\n<p>Python's built-in toolbox <code>math</code> has the functions and constants you'd expect: <code>math.sqrt</code>,\n<code>math.exp</code>, <code>math.log</code> (natural log), <code>math.pi</code> and <code>math.e</code>. You switch it on with\n<code>import math</code> at the top of your program, then write <code>math.</code> before each name.</p>\n<pre class=\"code-block runnable\" data-code=\"import math&#10;print(math.sqrt(2), math.pi)&#10;print(math.log(math.e))   # ln(e) = 1&#10;\"><code class=\"hl\"><span class=\"kn\">import</span><span class=\"w\"> </span><span class=\"nn\">math</span>\n<span class=\"nb\">print</span><span class=\"p\">(</span><span class=\"n\">math</span><span class=\"o\">.</span><span class=\"n\">sqrt</span><span class=\"p\">(</span><span class=\"mi\">2</span><span class=\"p\">),</span> <span class=\"n\">math</span><span class=\"o\">.</span><span class=\"n\">pi</span><span class=\"p\">)</span>\n<span class=\"nb\">print</span><span class=\"p\">(</span><span class=\"n\">math</span><span class=\"o\">.</span><span class=\"n\">log</span><span class=\"p\">(</span><span class=\"n\">math</span><span class=\"o\">.</span><span class=\"n\">e</span><span class=\"p\">))</span>   <span class=\"c1\"># ln(e) = 1</span>\n</code></pre>\n"
+  },
+  {
+   "kind": "exercise",
+   "id": "s01-l02/ex3"
+  },
+  {
+   "kind": "html",
+   "html": "<h2>Floats are not exact</h2>\n<p>Computers store floats in binary, and most decimals (like 0.1) can't be written exactly in\nbinary, just as 1/3 can't be written exactly in decimal. So tiny errors appear:</p>\n<pre class=\"code-block runnable\" data-code=\"print(0.1 + 0.2)&#10;print(0.1 + 0.2 == 0.3)&#10;\"><code class=\"hl\"><span class=\"nb\">print</span><span class=\"p\">(</span><span class=\"mf\">0.1</span> <span class=\"o\">+</span> <span class=\"mf\">0.2</span><span class=\"p\">)</span>\n<span class=\"nb\">print</span><span class=\"p\">(</span><span class=\"mf\">0.1</span> <span class=\"o\">+</span> <span class=\"mf\">0.2</span> <span class=\"o\">==</span> <span class=\"mf\">0.3</span><span class=\"p\">)</span>\n</code></pre>\n<p>That's not a Python bug; every language does this. <strong>Never test floats with <code>==</code>.</strong> Ask whether\nthey are <em>close</em> instead: <code>math.isclose(a, b)</code>.</p>\n"
+  },
+  {
+   "kind": "exercise",
+   "id": "s01-l02/ex4"
+  },
+  {
+   "kind": "exercise",
+   "id": "s01-l02/ex5"
+  },
+  {
+   "kind": "html",
+   "html": "<h2>Recap</h2>\n<ul>\n<li><code>int</code> for whole numbers, <code>float</code> for decimals. <code>/</code> always gives a float.</li>\n<li><code>//</code> is floor division (rounds towards −∞), <code>%</code> is the remainder, <code>**</code> is the power.</li>\n<li>Precedence: brackets → <code>**</code> → <code>* / // %</code> → <code>+ -</code>. Use brackets when unsure.</li>\n<li><code>import math</code> gives <code>sqrt</code>, <code>exp</code>, <code>log</code>, <code>pi</code> and <code>e</code>.</li>\n<li>Floats aren't exact: compare them with <code>math.isclose</code>, never <code>==</code>.</li>\n</ul>\n"
+  }
+ ],
+ "exercises": {
+  "s01-l02/ex1": {
+   "id": "s01-l02/ex1",
+   "localId": "ex1",
+   "type": "code",
+   "title": "Seconds to hours, minutes and seconds",
+   "concepts": [
+    "arith.intdiv_mod"
+   ],
+   "reviews": [
+    "print.basic"
+   ],
+   "optional": false,
+   "timeout": 10,
+   "seeds": 1,
+   "solutionAfter": 3,
+   "noSolution": false,
+   "prompt": "<p>A simulation ran for <strong>7384 seconds</strong>. Print how long that is in this exact format:</p>\n<pre class=\"code-block\"><code class=\"hl\">2 h 3 min 4 s\n</code></pre>\n<p>Use <code>//</code> and <code>%</code> so Python works out each part. Don't type the 2, 3 or 4 yourself.</p>\n",
+   "hints": [
+    "<p>Hours: how many whole 3600s fit into 7384? That's floor division. What's left over after taking\nthe hours out is a remainder.</p>\n",
+    "<p>Seconds left after removing hours: <code>7384 % 3600</code>. Minutes are the whole 60s in that number.\nThe final seconds are <code>7384 % 60</code>.</p>\n"
+   ],
+   "files": {
+    "main.py": "# 1 hour = 3600 seconds, 1 minute = 60 seconds.\n# print(<hours>, \"h\", <minutes>, \"min\", <seconds>, \"s\")\n\n"
+   },
+   "solution": {
+    "main.py": "print(7384 // 3600, \"h\", (7384 % 3600) // 60, \"min\", 7384 % 60, \"s\")\n"
+   },
+   "readonly": [],
+   "entry": "main.py",
+   "tests": "@test(\"prints 2 h 3 min 4 s\", visible=True)\ndef _():\n    expect_output(printed(), \"2 h 3 min 4 s\")\n\n@test(\"uses // and % (Python does the arithmetic)\")\ndef _():\n    expect(\"//\" in source() and \"%\" in source(), \"Use both // and % to compute the parts.\")\n    expect(\"7384\" in source(), \"Start from the number 7384 in your code.\")\n"
+  },
+  "s01-l02/ex2": {
+   "id": "s01-l02/ex2",
+   "localId": "ex2",
+   "type": "predict",
+   "title": "Predict the results",
+   "concepts": [
+    "arith.precedence",
+    "arith.intdiv_mod",
+    "arith.power"
+   ],
+   "reviews": [],
+   "optional": false,
+   "timeout": 10,
+   "seeds": 1,
+   "solutionAfter": 3,
+   "noSolution": false,
+   "prompt": "<p>What does this print? (Remember <code>/</code> always gives a float, so <code>8 / 2</code> prints <code>4.0</code>.)</p>\n",
+   "hints": [
+    "<p>Line 1: power first (4² = 16), then multiply, then add. Line 2: floor division rounds <strong>down</strong>,\ntowards −∞. Line 5: a negative power means &quot;one over&quot;: 2⁻¹ = ½.</p>\n"
+   ],
+   "snippet": "print(2 + 3 * 4 ** 2)\nprint(-7 // 2)\nprint(17 % 5)\nprint(8 / 2)\nprint(2 ** -1)\nprint((2 + 3) * 4)\n",
+   "expected": "50\n-4\n2\n4.0\n0.5\n20\n"
+  },
+  "s01-l02/ex3": {
+   "id": "s01-l02/ex3",
+   "localId": "ex3",
+   "type": "code",
+   "title": "Where e comes from",
+   "concepts": [
+    "math.module",
+    "arith.power"
+   ],
+   "reviews": [
+    "print.basic"
+   ],
+   "optional": false,
+   "timeout": 10,
+   "seeds": 1,
+   "solutionAfter": 3,
+   "noSolution": false,
+   "prompt": "<p>You may know that <span class=\"math inline\">\\left(1 + \\frac{1}{n}\\right)^n \\to e</span> as <span class=\"math inline\">n \\to \\infty</span>. Check it: print\nthe value of <span class=\"math inline\">\\left(1 + \\frac{1}{n}\\right)^n</span> for <span class=\"math inline\">n = 10</span>, <span class=\"math inline\">n = 1000</span> and <span class=\"math inline\">n = 10^6</span> (each on\nits own line), and then <code>math.e</code> on a fourth line.</p>\n",
+   "hints": [
+    "<p>Brackets matter. <code>(1 + 1/10) ** 10</code> is not the same as <code>1 + 1/10 ** 10</code>. Why not?</p>\n",
+    "<p>Write <code>10**6</code> for a million. You'll need four <code>print(...)</code> lines; the last is <code>print(math.e)</code>.</p>\n"
+   ],
+   "files": {
+    "main.py": "import math\n\n# print (1 + 1/n) ** n for n = 10, then 1000, then 10 ** 6\n\n# then print math.e\n\n"
+   },
+   "solution": {
+    "main.py": "import math\n\nprint((1 + 1 / 10) ** 10)\nprint((1 + 1 / 1000) ** 1000)\nprint((1 + 1 / 10**6) ** 10**6)\nprint(math.e)\n"
+   },
+   "readonly": [],
+   "entry": "main.py",
+   "tests": "import math\ndef _lines():\n    out = printed().split()\n    expect(len(out) == 4, f\"Expected 4 printed numbers (one per line), found {len(out)}.\")\n    try:\n        return [float(x) for x in out]\n    except ValueError:\n        fail(\"Print only the numbers, one per line.\")\n\n@test(\"prints four numbers\", visible=True)\ndef _():\n    _lines()\n\n@test(\"the three approximations are correct\")\ndef _():\n    vals = _lines()\n    for got, n in zip(vals[:3], [10, 1000, 10**6]):\n        expect_close(got, (1 + 1 / n) ** n, rel=1e-9, msg=f\"(1 + 1/n)**n for n = {n}\")\n\n@test(\"the last line is math.e\")\ndef _():\n    expect_close(_lines()[3], math.e, msg=\"Line 4\")\n"
+  },
+  "s01-l02/ex4": {
+   "id": "s01-l02/ex4",
+   "localId": "ex4",
+   "type": "mcq",
+   "title": "0.1 + 0.2",
+   "concepts": [
+    "float.imprecision"
+   ],
+   "reviews": [],
+   "optional": false,
+   "timeout": 10,
+   "seeds": 1,
+   "solutionAfter": 3,
+   "noSolution": false,
+   "prompt": "<p>Which is the best way to check whether a calculated float <code>x</code> equals 0.3?</p>\n",
+   "hints": [
+    "<p>You want a test that tolerates a microscopic rounding error.</p>\n"
+   ],
+   "options": [
+    {
+     "html": "<p><code>x == 0.3</code></p>\n",
+     "correct": false,
+     "why": "<p>This fails for <code>x = 0.1 + 0.2</code>, because <code>x</code> is really 0.30000000000000004.</p>\n"
+    },
+    {
+     "html": "<p><code>math.isclose(x, 0.3)</code></p>\n",
+     "correct": true,
+     "why": "<p>Right: it allows a tiny relative error (about 1e-9 by default).</p>\n"
+    },
+    {
+     "html": "<p><code>round(x) == 0.3</code></p>\n",
+     "correct": false,
+     "why": "<p><code>round(x)</code> rounds to a whole number, giving 0, so this is always False here.</p>\n"
+    },
+    {
+     "html": "<p><code>str(x) == &quot;0.3&quot;</code></p>\n",
+     "correct": false,
+     "why": "<p>The text of <code>x</code> is &quot;0.30000000000000004&quot;, so this fails too.</p>\n"
+    }
+   ],
+   "multi": false
+  },
+  "s01-l02/ex5": {
+   "id": "s01-l02/ex5",
+   "localId": "ex5",
+   "type": "code",
+   "title": "Monthly vs continuous compounding",
+   "concepts": [
+    "math.module",
+    "arith.power"
+   ],
+   "reviews": [],
+   "optional": true,
+   "timeout": 10,
+   "seeds": 1,
+   "solutionAfter": 3,
+   "noSolution": false,
+   "prompt": "<blockquote>\n<p>📈 <strong>Market note: compounding.</strong> If interest is added <span class=\"math inline\">m</span> times a year at annual rate <span class=\"math inline\">r</span>,\n£1 grows to <span class=\"math inline\">\\left(1 + \\frac{r}{m}\\right)^m</span> in a year. As <span class=\"math inline\">m \\to \\infty</span> this tends to\n<span class=\"math inline\">e^{r}</span>: <em>continuous compounding</em>.</p>\n</blockquote>\n<p>£1000 earns 5% a year. Print two numbers on separate lines: the balance after one year with\n<strong>monthly</strong> compounding, then with <strong>continuous</strong> compounding (use <code>math.exp</code>).</p>\n",
+   "hints": [
+    "<p>Monthly: <span class=\"math inline\">m = 12</span>, so the rate per month is <code>0.05 / 12</code>, applied 12 times.</p>\n",
+    "<p>Continuous: <span class=\"math inline\">1000 \\cdot e^{0.05}</span> is <code>1000 * math.exp(0.05)</code>.</p>\n"
+   ],
+   "files": {
+    "main.py": "import math\n\n"
+   },
+   "solution": {
+    "main.py": "import math\n\nprint(1000 * (1 + 0.05 / 12) ** 12)\nprint(1000 * math.exp(0.05))\n"
+   },
+   "readonly": [],
+   "entry": "main.py",
+   "tests": "import math\n@test(\"monthly then continuous\")\ndef _():\n    out = printed().split()\n    expect(len(out) == 2, f\"Expected 2 printed numbers, found {len(out)}.\")\n    expect_close(float(out[0]), 1000 * (1 + 0.05 / 12) ** 12, rel=1e-9, msg=\"Monthly\")\n    expect_close(float(out[1]), 1000 * math.exp(0.05), rel=1e-9, msg=\"Continuous\")\n"
+  }
+ }
+}

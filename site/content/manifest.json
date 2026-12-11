@@ -52,6 +52,417 @@
        ]
       }
      ]
+    },
+    {
+     "id": "s01-l02",
+     "title": "Numbers and arithmetic",
+     "kind": "lesson",
+     "minutes": 25,
+     "concepts": [
+      "arith.ops",
+      "arith.intdiv_mod",
+      "arith.power",
+      "arith.precedence",
+      "float.imprecision",
+      "math.module"
+     ],
+     "exercises": [
+      {
+       "id": "s01-l02/ex1",
+       "optional": false,
+       "type": "code",
+       "concepts": [
+        "arith.intdiv_mod",
+        "print.basic"
+       ]
+      },
+      {
+       "id": "s01-l02/ex2",
+       "optional": false,
+       "type": "predict",
+       "concepts": [
+        "arith.precedence",
+        "arith.intdiv_mod",
+        "arith.power"
+       ]
+      },
+      {
+       "id": "s01-l02/ex3",
+       "optional": false,
+       "type": "code",
+       "concepts": [
+        "math.module",
+        "arith.power",
+        "print.basic"
+       ]
+      },
+      {
+       "id": "s01-l02/ex4",
+       "optional": false,
+       "type": "mcq",
+       "concepts": [
+        "float.imprecision"
+       ]
+      },
+      {
+       "id": "s01-l02/ex5",
+       "optional": true,
+       "type": "code",
+       "concepts": [
+        "math.module",
+        "arith.power"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "s01-l03",
+     "title": "Variables",
+     "kind": "lesson",
+     "minutes": 25,
+     "concepts": [
+      "vars.assign",
+      "vars.augmented",
+      "vars.swap",
+      "market.price_return"
+     ],
+     "exercises": [
+      {
+       "id": "s01-l03/ex1",
+       "optional": false,
+       "type": "code",
+       "concepts": [
+        "vars.augmented",
+        "vars.assign",
+        "arith.ops"
+       ]
+      },
+      {
+       "id": "s01-l03/ex2",
+       "optional": false,
+       "type": "code",
+       "concepts": [
+        "vars.swap"
+       ]
+      },
+      {
+       "id": "s01-l03/ex3",
+       "optional": false,
+       "type": "predict",
+       "concepts": [
+        "vars.assign",
+        "vars.augmented",
+        "arith.intdiv_mod"
+       ]
+      },
+      {
+       "id": "s01-l03/ex4",
+       "optional": false,
+       "type": "fix",
+       "concepts": [
+        "vars.assign",
+        "market.price_return",
+        "errors.syntax"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "s01-l04",
+     "title": "Functions I",
+     "kind": "lesson",
+     "minutes": 25,
+     "concepts": [
+      "func.def",
+      "func.return",
+      "func.params",
+      "func.return_vs_print"
+     ],
+     "exercises": [
+      {
+       "id": "s01-l04/ex1",
+       "optional": false,
+       "type": "code",
+       "concepts": [
+        "func.def",
+        "func.return",
+        "arith.power"
+       ]
+      },
+      {
+       "id": "s01-l04/ex2",
+       "optional": false,
+       "type": "code",
+       "concepts": [
+        "func.params",
+        "func.return",
+        "vars.augmented",
+        "arith.power"
+       ]
+      },
+      {
+       "id": "s01-l04/ex3",
+       "optional": false,
+       "type": "code",
+       "concepts": [
+        "func.def",
+        "func.params",
+        "market.price_return",
+        "math.module"
+       ]
+      },
+      {
+       "id": "s01-l04/ex4",
+       "optional": false,
+       "type": "fix",
+       "concepts": [
+        "func.return_vs_print"
+       ]
+      },
+      {
+       "id": "s01-l04/ex5",
+       "optional": true,
+       "type": "code",
+       "concepts": [
+        "func.def",
+        "func.return",
+        "arith.power"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "s01-l05",
+     "title": "Strings and types",
+     "kind": "lesson",
+     "minutes": 25,
+     "concepts": [
+      "str.basics",
+      "str.fstring",
+      "str.format_spec",
+      "types.convert",
+      "market.bid_ask"
+     ],
+     "exercises": [
+      {
+       "id": "s01-l05/ex1",
+       "optional": false,
+       "type": "code",
+       "concepts": [
+        "str.fstring",
+        "str.format_spec",
+        "market.bid_ask",
+        "func.return"
+       ]
+      },
+      {
+       "id": "s01-l05/ex2",
+       "optional": false,
+       "type": "code",
+       "concepts": [
+        "str.format_spec",
+        "str.fstring",
+        "func.def"
+       ]
+      },
+      {
+       "id": "s01-l05/ex3",
+       "optional": false,
+       "type": "predict",
+       "concepts": [
+        "str.basics",
+        "types.convert"
+       ]
+      },
+      {
+       "id": "s01-l05/ex4",
+       "optional": false,
+       "type": "fix",
+       "concepts": [
+        "types.convert",
+        "str.fstring"
+       ]
+      },
+      {
+       "id": "s01-l05/ex5",
+       "optional": true,
+       "type": "code",
+       "concepts": [
+        "str.basics",
+        "str.fstring"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "s01-l06",
+     "title": "Booleans and comparisons",
+     "kind": "lesson",
+     "minutes": 25,
+     "concepts": [
+      "bool.compare",
+      "bool.logic",
+      "bool.truthiness"
+     ],
+     "exercises": [
+      {
+       "id": "s01-l06/ex1",
+       "optional": false,
+       "type": "code",
+       "concepts": [
+        "bool.compare",
+        "func.return"
+       ]
+      },
+      {
+       "id": "s01-l06/ex2",
+       "optional": false,
+       "type": "code",
+       "concepts": [
+        "bool.logic",
+        "bool.compare",
+        "arith.intdiv_mod",
+        "market.bid_ask"
+       ]
+      },
+      {
+       "id": "s01-l06/ex3",
+       "optional": false,
+       "type": "code",
+       "concepts": [
+        "bool.logic",
+        "func.params"
+       ]
+      },
+      {
+       "id": "s01-l06/ex4",
+       "optional": false,
+       "type": "predict",
+       "concepts": [
+        "bool.truthiness",
+        "bool.logic"
+       ]
+      },
+      {
+       "id": "s01-l06/ex5",
+       "optional": true,
+       "type": "code",
+       "concepts": [
+        "bool.logic",
+        "bool.compare",
+        "arith.intdiv_mod"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "s01-l07",
+     "title": "if, elif and else",
+     "kind": "lesson",
+     "minutes": 25,
+     "concepts": [
+      "if.basic",
+      "if.elif"
+     ],
+     "exercises": [
+      {
+       "id": "s01-l07/ex1",
+       "optional": false,
+       "type": "code",
+       "concepts": [
+        "if.elif",
+        "bool.compare"
+       ]
+      },
+      {
+       "id": "s01-l07/ex2",
+       "optional": false,
+       "type": "code",
+       "concepts": [
+        "if.elif",
+        "if.basic",
+        "bool.compare"
+       ]
+      },
+      {
+       "id": "s01-l07/ex3",
+       "optional": false,
+       "type": "code",
+       "concepts": [
+        "if.elif",
+        "arith.power",
+        "func.params"
+       ]
+      },
+      {
+       "id": "s01-l07/ex4",
+       "optional": false,
+       "type": "fix",
+       "concepts": [
+        "if.elif"
+       ]
+      },
+      {
+       "id": "s01-l07/ex5",
+       "optional": true,
+       "type": "code",
+       "concepts": [
+        "if.elif"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "s01-l08",
+     "title": "Functions II",
+     "kind": "lesson",
+     "minutes": 25,
+     "concepts": [
+      "func.defaults",
+      "func.multi_return",
+      "func.scope",
+      "func.compose"
+     ],
+     "exercises": [
+      {
+       "id": "s01-l08/ex1",
+       "optional": false,
+       "type": "code",
+       "concepts": [
+        "func.defaults",
+        "arith.power",
+        "func.params"
+       ]
+      },
+      {
+       "id": "s01-l08/ex2",
+       "optional": false,
+       "type": "code",
+       "concepts": [
+        "func.multi_return",
+        "if.elif",
+        "bool.compare"
+       ]
+      },
+      {
+       "id": "s01-l08/ex3",
+       "optional": false,
+       "type": "predict",
+       "concepts": [
+        "func.scope"
+       ]
+      },
+      {
+       "id": "s01-l08/ex4",
+       "optional": false,
+       "type": "code",
+       "concepts": [
+        "func.compose",
+        "market.bid_ask",
+        "func.def"
+       ]
+      }
+     ]
     }
    ]
   }

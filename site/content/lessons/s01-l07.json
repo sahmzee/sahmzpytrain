@@ -1,0 +1,196 @@
+{
+ "id": "s01-l07",
+ "title": "if, elif and else",
+ "stage": 1,
+ "kind": "lesson",
+ "minutes": 25,
+ "concepts": [
+  "if.basic",
+  "if.elif"
+ ],
+ "blocks": [
+  {
+   "kind": "html",
+   "html": "<h2>Making decisions</h2>\n<p><code>if</code> runs a block of code only when a condition is true:</p>\n<pre class=\"code-block runnable\" data-code=\"price = 103&#10;if price &gt; 100:&#10;    print(&quot;Above 100&quot;)&#10;    print(&quot;(this line is in the block too)&quot;)&#10;print(&quot;This always runs&quot;)&#10;\"><code class=\"hl\"><span class=\"n\">price</span> <span class=\"o\">=</span> <span class=\"mi\">103</span>\n<span class=\"k\">if</span> <span class=\"n\">price</span> <span class=\"o\">&gt;</span> <span class=\"mi\">100</span><span class=\"p\">:</span>\n    <span class=\"nb\">print</span><span class=\"p\">(</span><span class=\"s2\">\"Above 100\"</span><span class=\"p\">)</span>\n    <span class=\"nb\">print</span><span class=\"p\">(</span><span class=\"s2\">\"(this line is in the block too)\"</span><span class=\"p\">)</span>\n<span class=\"nb\">print</span><span class=\"p\">(</span><span class=\"s2\">\"This always runs\"</span><span class=\"p\">)</span>\n</code></pre>\n<p>Add <code>else</code> for what to do otherwise, and <code>elif</code> (&quot;else if&quot;) for more cases. Python checks the\nconditions <strong>top to bottom</strong> and runs <strong>only the first</strong> block whose condition is true:</p>\n<pre class=\"code-block runnable\" data-code=\"def describe_move(r):&#10;    if r &gt; 0.02:&#10;        return &quot;big rise&quot;&#10;    elif r &gt; 0:&#10;        return &quot;small rise&quot;&#10;    elif r == 0:&#10;        return &quot;flat&quot;&#10;    else:&#10;        return &quot;fall&quot;&#10;&#10;print(describe_move(0.05), describe_move(0.01), describe_move(0), describe_move(-0.03))&#10;\"><code class=\"hl\"><span class=\"k\">def</span><span class=\"w\"> </span><span class=\"nf\">describe_move</span><span class=\"p\">(</span><span class=\"n\">r</span><span class=\"p\">):</span>\n    <span class=\"k\">if</span> <span class=\"n\">r</span> <span class=\"o\">&gt;</span> <span class=\"mf\">0.02</span><span class=\"p\">:</span>\n        <span class=\"k\">return</span> <span class=\"s2\">\"big rise\"</span>\n    <span class=\"k\">elif</span> <span class=\"n\">r</span> <span class=\"o\">&gt;</span> <span class=\"mi\">0</span><span class=\"p\">:</span>\n        <span class=\"k\">return</span> <span class=\"s2\">\"small rise\"</span>\n    <span class=\"k\">elif</span> <span class=\"n\">r</span> <span class=\"o\">==</span> <span class=\"mi\">0</span><span class=\"p\">:</span>\n        <span class=\"k\">return</span> <span class=\"s2\">\"flat\"</span>\n    <span class=\"k\">else</span><span class=\"p\">:</span>\n        <span class=\"k\">return</span> <span class=\"s2\">\"fall\"</span>\n\n<span class=\"nb\">print</span><span class=\"p\">(</span><span class=\"n\">describe_move</span><span class=\"p\">(</span><span class=\"mf\">0.05</span><span class=\"p\">),</span> <span class=\"n\">describe_move</span><span class=\"p\">(</span><span class=\"mf\">0.01</span><span class=\"p\">),</span> <span class=\"n\">describe_move</span><span class=\"p\">(</span><span class=\"mi\">0</span><span class=\"p\">),</span> <span class=\"n\">describe_move</span><span class=\"p\">(</span><span class=\"o\">-</span><span class=\"mf\">0.03</span><span class=\"p\">))</span>\n</code></pre>\n<p>Notice that <code>0.05</code> also satisfies <code>r &gt; 0</code>, but it never gets there: the first matching branch\nwins. So <strong>order your conditions from most specific to least specific.</strong></p>\n"
+  },
+  {
+   "kind": "exercise",
+   "id": "s01-l07/ex1"
+  },
+  {
+   "kind": "exercise",
+   "id": "s01-l07/ex2"
+  },
+  {
+   "kind": "exercise",
+   "id": "s01-l07/ex3"
+  },
+  {
+   "kind": "exercise",
+   "id": "s01-l07/ex4"
+  },
+  {
+   "kind": "exercise",
+   "id": "s01-l07/ex5"
+  },
+  {
+   "kind": "html",
+   "html": "<h2>Recap</h2>\n<ul>\n<li><code>if</code> / <code>elif</code> / <code>else</code>: Python runs the <strong>first</strong> branch whose condition is true.</li>\n<li>Order conditions from most specific to least specific.</li>\n<li>Indentation (4 spaces) shows which lines belong to which branch.</li>\n<li>A <code>return</code> inside a branch ends the function immediately.</li>\n</ul>\n"
+  }
+ ],
+ "exercises": {
+  "s01-l07/ex1": {
+   "id": "s01-l07/ex1",
+   "localId": "ex1",
+   "type": "code",
+   "title": "Degree classification",
+   "concepts": [
+    "if.elif"
+   ],
+   "reviews": [
+    "bool.compare"
+   ],
+   "optional": false,
+   "timeout": 10,
+   "seeds": 1,
+   "solutionAfter": 3,
+   "noSolution": false,
+   "prompt": "<p>UK degree classes from a final mark out of 100:</p>\n<table>\n<thead>\n<tr>\n<th>Mark</th>\n<th>Class</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>70 or more</td>\n<td><code>&quot;First&quot;</code></td>\n</tr>\n<tr>\n<td>60–69</td>\n<td><code>&quot;2:1&quot;</code></td>\n</tr>\n<tr>\n<td>50–59</td>\n<td><code>&quot;2:2&quot;</code></td>\n</tr>\n<tr>\n<td>40–49</td>\n<td><code>&quot;Third&quot;</code></td>\n</tr>\n<tr>\n<td>below 40</td>\n<td><code>&quot;Fail&quot;</code></td>\n</tr>\n</tbody>\n</table>\n<p>Write <code>classify(mark)</code> that returns the class as a string. Marks can be decimals (e.g. 69.5\nis a 2:1).</p>\n",
+   "hints": [
+    "<p>Because the first true branch wins, after <code>mark &gt;= 70</code> has been ruled out, <code>elif mark &gt;= 60</code>\nalready means &quot;60 to just under 70&quot;.</p>\n",
+    "<p>Three more <code>elif</code>s (60, 50, 40), then <code>else: return &quot;Fail&quot;</code>.</p>\n"
+   ],
+   "files": {
+    "main.py": "def classify(mark):\n    if mark >= 70:\n        return \"First\"\n    # continue with elif ... and finish with else\n"
+   },
+   "solution": {
+    "main.py": "def classify(mark):\n    if mark >= 70:\n        return \"First\"\n    elif mark >= 60:\n        return \"2:1\"\n    elif mark >= 50:\n        return \"2:2\"\n    elif mark >= 40:\n        return \"Third\"\n    else:\n        return \"Fail\"\n"
+   },
+   "readonly": [],
+   "entry": "main.py",
+   "tests": "@test(\"75 is a First\", visible=True)\ndef _():\n    expect_equal(classify(75), \"First\", msg=\"classify(75)\")\n\n@test(\"each class in the middle of its band\")\ndef _():\n    for m, want in [(65, \"2:1\"), (55, \"2:2\"), (45, \"Third\"), (20, \"Fail\")]:\n        expect_equal(classify(m), want, msg=f\"classify({m})\")\n\n@test(\"boundaries: 70, 60, 50, 40 are in the higher class\")\ndef _():\n    for m, want in [(70, \"First\"), (60, \"2:1\"), (50, \"2:2\"), (40, \"Third\"), (39.9, \"Fail\")]:\n        expect_equal(classify(m), want, msg=f\"classify({m})\")\n\n@test(\"decimals: 69.5 is a 2:1\")\ndef _():\n    expect_equal(classify(69.5), \"2:1\", msg=\"classify(69.5)\")\n"
+  },
+  "s01-l07/ex2": {
+   "id": "s01-l07/ex2",
+   "localId": "ex2",
+   "type": "code",
+   "title": "Trading signal",
+   "concepts": [
+    "if.elif",
+    "if.basic"
+   ],
+   "reviews": [
+    "bool.compare"
+   ],
+   "optional": false,
+   "timeout": 10,
+   "seeds": 1,
+   "solutionAfter": 3,
+   "noSolution": false,
+   "prompt": "<p>A strategy computes a <code>signal</code> (positive = expect the price to rise). Write\n<code>order_side(signal, threshold)</code> that returns:</p>\n<ul>\n<li><code>&quot;BUY&quot;</code> if the signal is <strong>above</strong> <code>threshold</code>,</li>\n<li><code>&quot;SELL&quot;</code> if it's <strong>below</strong> <code>-threshold</code>,</li>\n<li><code>&quot;HOLD&quot;</code> otherwise (including exactly at ± threshold).</li>\n</ul>\n",
+   "hints": [
+    "<p>Three outcomes means <code>if</code> / <code>elif</code> / <code>else</code>. Strict inequalities (<code>&gt;</code>, <code>&lt;</code>) make the\nthreshold itself fall into HOLD.</p>\n",
+    "<p>The SELL condition is <code>signal &lt; -threshold</code>.</p>\n"
+   ],
+   "files": {
+    "main.py": "def order_side(signal, threshold):\n    ...\n"
+   },
+   "solution": {
+    "main.py": "def order_side(signal, threshold):\n    if signal > threshold:\n        return \"BUY\"\n    elif signal < -threshold:\n        return \"SELL\"\n    else:\n        return \"HOLD\"\n"
+   },
+   "readonly": [],
+   "entry": "main.py",
+   "tests": "@test(\"strong positive signal → BUY\", visible=True)\ndef _():\n    expect_equal(order_side(0.8, 0.5), \"BUY\", msg=\"order_side(0.8, 0.5)\")\n\n@test(\"strong negative signal → SELL\")\ndef _():\n    expect_equal(order_side(-0.8, 0.5), \"SELL\", msg=\"order_side(-0.8, 0.5)\")\n\n@test(\"weak signals → HOLD\")\ndef _():\n    for s in [0, 0.2, -0.49]:\n        expect_equal(order_side(s, 0.5), \"HOLD\", msg=f\"order_side({s}, 0.5)\")\n\n@test(\"exactly at the threshold → HOLD\")\ndef _():\n    expect_equal(order_side(0.5, 0.5), \"HOLD\", msg=\"order_side(0.5, 0.5)\")\n    expect_equal(order_side(-0.5, 0.5), \"HOLD\", msg=\"order_side(-0.5, 0.5)\")\n"
+  },
+  "s01-l07/ex3": {
+   "id": "s01-l07/ex3",
+   "localId": "ex3",
+   "type": "code",
+   "title": "How many real roots?",
+   "concepts": [
+    "if.elif"
+   ],
+   "reviews": [
+    "arith.power",
+    "func.params"
+   ],
+   "optional": false,
+   "timeout": 10,
+   "seeds": 1,
+   "solutionAfter": 3,
+   "noSolution": false,
+   "prompt": "<p>For <span class=\"math inline\">ax^2 + bx + c = 0</span> (with <span class=\"math inline\">a \\ne 0</span>) the discriminant <span class=\"math inline\">\\Delta = b^2 - 4ac</span> decides the\nnumber of real roots: two if <span class=\"math inline\">\\Delta &gt; 0</span>, one if <span class=\"math inline\">\\Delta = 0</span>, none if <span class=\"math inline\">\\Delta &lt; 0</span>.</p>\n<p>Write <code>count_real_roots(a, b, c)</code> that returns <code>2</code>, <code>1</code> or <code>0</code>.</p>\n",
+   "hints": [
+    "<p>Store <code>b**2 - 4*a*c</code> in a variable (e.g. <code>disc</code>), then test it with if/elif/else.</p>\n",
+    "<p>Here comparing with <code>== 0</code> is safe because the inputs are whole numbers, so the discriminant\nis computed exactly.</p>\n"
+   ],
+   "files": {
+    "main.py": "def count_real_roots(a, b, c):\n    # compute the discriminant first and store it in a variable\n    ...\n"
+   },
+   "solution": {
+    "main.py": "def count_real_roots(a, b, c):\n    disc = b**2 - 4 * a * c\n    if disc > 0:\n        return 2\n    elif disc == 0:\n        return 1\n    else:\n        return 0\n"
+   },
+   "readonly": [],
+   "entry": "main.py",
+   "tests": "@test(\"x² − 3x + 2 has two roots\", visible=True)\ndef _():\n    expect_equal(count_real_roots(1, -3, 2), 2, msg=\"count_real_roots(1, -3, 2)\")\n\n@test(\"x² − 2x + 1 has one root\")\ndef _():\n    expect_equal(count_real_roots(1, -2, 1), 1, msg=\"count_real_roots(1, -2, 1)\")\n\n@test(\"x² + 1 has none\")\ndef _():\n    expect_equal(count_real_roots(1, 0, 1), 0, msg=\"count_real_roots(1, 0, 1)\")\n\n@test(\"negative leading coefficient\")\ndef _():\n    expect_equal(count_real_roots(-2, 4, 6), 2, msg=\"count_real_roots(-2, 4, 6)\")\n"
+  },
+  "s01-l07/ex4": {
+   "id": "s01-l07/ex4",
+   "localId": "ex4",
+   "type": "fix",
+   "title": "The fee tiers never apply",
+   "concepts": [
+    "if.elif"
+   ],
+   "reviews": [],
+   "optional": false,
+   "timeout": 10,
+   "seeds": 1,
+   "solutionAfter": 3,
+   "noSolution": false,
+   "prompt": "<p>A broker charges a commission rate depending on the order size: <strong>0.2%</strong> for 1000 shares or\nmore, <strong>0.5%</strong> for 100 or more, otherwise <strong>1%</strong>. The function below always charges 0.5% for big\norders. Find out why and fix it.</p>\n",
+   "hints": [
+    "<p>Trace <code>commission_rate(5000)</code> by hand. Which condition is checked first, and is it true?</p>\n",
+    "<p>The most specific (largest threshold) case must come first.</p>\n"
+   ],
+   "files": {
+    "main.py": "def commission_rate(qty):\n    if qty >= 100:\n        return 0.005\n    elif qty >= 1000:\n        return 0.002\n    else:\n        return 0.01\n"
+   },
+   "solution": {
+    "main.py": "def commission_rate(qty):\n    if qty >= 1000:\n        return 0.002\n    elif qty >= 100:\n        return 0.005\n    else:\n        return 0.01\n"
+   },
+   "readonly": [],
+   "entry": "main.py",
+   "tests": "@test(\"5000 shares → 0.2%\", visible=True)\ndef _():\n    expect_equal(commission_rate(5000), 0.002, msg=\"commission_rate(5000)\")\n\n@test(\"all tiers\")\ndef _():\n    for q, want in [(1000, 0.002), (999, 0.005), (100, 0.005), (99, 0.01), (1, 0.01)]:\n        expect_equal(commission_rate(q), want, msg=f\"commission_rate({q})\")\n"
+  },
+  "s01-l07/ex5": {
+   "id": "s01-l07/ex5",
+   "localId": "ex5",
+   "type": "code",
+   "title": "Clamp",
+   "concepts": [
+    "if.elif"
+   ],
+   "reviews": [],
+   "optional": true,
+   "timeout": 10,
+   "seeds": 1,
+   "solutionAfter": 3,
+   "noSolution": false,
+   "prompt": "<p>Write <code>clamp(x, lo, hi)</code> that returns <code>lo</code> if <code>x &lt; lo</code>, <code>hi</code> if <code>x &gt; hi</code>, and <code>x</code> otherwise.\nDon't use the built-in <code>min</code> or <code>max</code>. (Clamping is how a risk system caps a position at its limit.)</p>\n",
+   "hints": [
+    "<p>Three cases: below the range, above it, inside it.</p>\n",
+    "<p>After an <code>if</code> branch that returns, code below it only runs when the condition was false, so a\nfinal <code>return x</code> works as the &quot;otherwise&quot;.</p>\n"
+   ],
+   "files": {
+    "main.py": "def clamp(x, lo, hi):\n    ...\n"
+   },
+   "solution": {
+    "main.py": "def clamp(x, lo, hi):\n    if x < lo:\n        return lo\n    elif x > hi:\n        return hi\n    return x\n"
+   },
+   "readonly": [],
+   "entry": "main.py",
+   "tests": "@test(\"all three cases\")\ndef _():\n    for x, want in [(5, 5), (-3, 0), (12, 10), (0, 0), (10, 10)]:\n        expect_equal(clamp(x, 0, 10), want, msg=f\"clamp({x}, 0, 10)\")\n\n@test(\"without min/max\")\ndef _():\n    expect(not calls(\"min\") and not calls(\"max\"), \"Solve it with if/elif rather than min/max.\")\n"
+  }
+ }
+}

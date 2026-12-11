@@ -1,0 +1,216 @@
+{
+ "id": "s01-l04",
+ "title": "Functions I",
+ "stage": 1,
+ "kind": "lesson",
+ "minutes": 25,
+ "concepts": [
+  "func.def",
+  "func.return",
+  "func.params",
+  "func.return_vs_print"
+ ],
+ "blocks": [
+  {
+   "kind": "html",
+   "html": "<h2>A function is a machine</h2>\n<p>You already know functions from maths: <span class=\"math inline\">f(x) = x^2 + 1</span> takes an input and gives back an\noutput. Python functions work the same way:</p>\n<pre class=\"code-block runnable\" data-code=\"def f(x):&#10;    return x ** 2 + 1&#10;&#10;print(f(3))&#10;print(f(0) + f(1))&#10;\"><code class=\"hl\"><span class=\"k\">def</span><span class=\"w\"> </span><span class=\"nf\">f</span><span class=\"p\">(</span><span class=\"n\">x</span><span class=\"p\">):</span>\n    <span class=\"k\">return</span> <span class=\"n\">x</span> <span class=\"o\">**</span> <span class=\"mi\">2</span> <span class=\"o\">+</span> <span class=\"mi\">1</span>\n\n<span class=\"nb\">print</span><span class=\"p\">(</span><span class=\"n\">f</span><span class=\"p\">(</span><span class=\"mi\">3</span><span class=\"p\">))</span>\n<span class=\"nb\">print</span><span class=\"p\">(</span><span class=\"n\">f</span><span class=\"p\">(</span><span class=\"mi\">0</span><span class=\"p\">)</span> <span class=\"o\">+</span> <span class=\"n\">f</span><span class=\"p\">(</span><span class=\"mi\">1</span><span class=\"p\">))</span>\n</code></pre>\n<ul>\n<li><code>def</code> starts a <strong>function definition</strong>: its name, then its <strong>parameters</strong> in brackets, then <code>:</code>.</li>\n<li>The <strong>body</strong> is the indented block underneath (4 spaces). Indentation is how Python knows\nwhich lines belong to the function.</li>\n<li><code>return</code> hands a value back to whoever called the function, and the function stops there.</li>\n<li>Defining a function doesn't run it. It runs when you <strong>call</strong> it: <code>f(3)</code>. The value <code>3</code> is\nan <strong>argument</strong>; inside the function it's available as <code>x</code>.</li>\n</ul>\n<p>From now on most exercises ask you to write functions. The tests call them with lots of\ndifferent inputs, which is a much stronger check than looking at one printed result.</p>\n"
+  },
+  {
+   "kind": "exercise",
+   "id": "s01-l04/ex1"
+  },
+  {
+   "kind": "html",
+   "html": "<h2>Several parameters</h2>\n<p>A function can take several inputs, separated by commas. Arguments are matched to parameters\nby position:</p>\n<pre class=\"code-block runnable\" data-code=\"def notional(price, quantity):&#10;    return price * quantity&#10;&#10;print(notional(101.5, 200))&#10;\"><code class=\"hl\"><span class=\"k\">def</span><span class=\"w\"> </span><span class=\"nf\">notional</span><span class=\"p\">(</span><span class=\"n\">price</span><span class=\"p\">,</span> <span class=\"n\">quantity</span><span class=\"p\">):</span>\n    <span class=\"k\">return</span> <span class=\"n\">price</span> <span class=\"o\">*</span> <span class=\"n\">quantity</span>\n\n<span class=\"nb\">print</span><span class=\"p\">(</span><span class=\"n\">notional</span><span class=\"p\">(</span><span class=\"mf\">101.5</span><span class=\"p\">,</span> <span class=\"mi\">200</span><span class=\"p\">))</span>\n</code></pre>\n"
+  },
+  {
+   "kind": "exercise",
+   "id": "s01-l04/ex2"
+  },
+  {
+   "kind": "html",
+   "html": "<blockquote>\n<p>📈 <strong>Market note: log returns.</strong> Besides the simple return <span class=\"math inline\">\\frac{p_1 - p_0}{p_0}</span>,\nquants often use the <strong>log return</strong> <span class=\"math inline\">\\ln\\frac{p_1}{p_0}</span>. For small moves the two are almost\nequal, but log returns have a lovely property: they <strong>add up</strong> over time. You'll use that a\nlot later.</p>\n</blockquote>\n"
+  },
+  {
+   "kind": "exercise",
+   "id": "s01-l04/ex3"
+  },
+  {
+   "kind": "html",
+   "html": "<h2>return vs print</h2>\n<p>This is the single most common beginner confusion, so let's settle it:</p>\n<ul>\n<li><code>print</code> <strong>shows</strong> a value on the screen. The program can't use it afterwards.</li>\n<li><code>return</code> <strong>gives back</strong> a value to the code that called the function, so it can be stored,\nadded, compared or passed on.</li>\n</ul>\n<p>A function without a <code>return</code> gives back the special value <code>None</code> (&quot;nothing&quot;).</p>\n<pre class=\"code-block runnable\" data-code=\"def shout(x):&#10;    print(x * 2)&#10;&#10;result = shout(5)     # prints 10...&#10;print(result)         # ...but result is None&#10;\"><code class=\"hl\"><span class=\"k\">def</span><span class=\"w\"> </span><span class=\"nf\">shout</span><span class=\"p\">(</span><span class=\"n\">x</span><span class=\"p\">):</span>\n    <span class=\"nb\">print</span><span class=\"p\">(</span><span class=\"n\">x</span> <span class=\"o\">*</span> <span class=\"mi\">2</span><span class=\"p\">)</span>\n\n<span class=\"n\">result</span> <span class=\"o\">=</span> <span class=\"n\">shout</span><span class=\"p\">(</span><span class=\"mi\">5</span><span class=\"p\">)</span>     <span class=\"c1\"># prints 10...</span>\n<span class=\"nb\">print</span><span class=\"p\">(</span><span class=\"n\">result</span><span class=\"p\">)</span>         <span class=\"c1\"># ...but result is None</span>\n</code></pre>\n"
+  },
+  {
+   "kind": "exercise",
+   "id": "s01-l04/ex4"
+  },
+  {
+   "kind": "exercise",
+   "id": "s01-l04/ex5"
+  },
+  {
+   "kind": "html",
+   "html": "<h2>Recap</h2>\n<ul>\n<li><code>def name(params):</code> plus an indented body defines a function; calling it runs it.</li>\n<li><code>return value</code> gives a value back and ends the function.</li>\n<li><code>print</code> only displays; a function without <code>return</code> returns <code>None</code>.</li>\n<li>Arguments match parameters by position.</li>\n<li>Log return <span class=\"math inline\">\\ln(p_1/p_0)</span>; log returns add up over time.</li>\n</ul>\n"
+  }
+ ],
+ "exercises": {
+  "s01-l04/ex1": {
+   "id": "s01-l04/ex1",
+   "localId": "ex1",
+   "type": "code",
+   "title": "A polynomial",
+   "concepts": [
+    "func.def",
+    "func.return"
+   ],
+   "reviews": [
+    "arith.power"
+   ],
+   "optional": false,
+   "timeout": 10,
+   "seeds": 1,
+   "solutionAfter": 3,
+   "noSolution": false,
+   "prompt": "<p>Write a function <code>f(x)</code> that <strong>returns</strong> <span class=\"math inline\">3x^2 - 2x + 1</span>.</p>\n",
+   "hints": [
+    "<p>Multiplication must always be written with <code>*</code>: <span class=\"math inline\">3x^2</span> is <code>3 * x**2</code>.</p>\n",
+    "<p>The body needs exactly one line: <code>return</code> followed by the expression. Replace the <code>...</code>.</p>\n"
+   ],
+   "files": {
+    "main.py": "def f(x):\n    # return the value of 3x² − 2x + 1\n    ...\n"
+   },
+   "solution": {
+    "main.py": "def f(x):\n    return 3 * x**2 - 2 * x + 1\n"
+   },
+   "readonly": [],
+   "entry": "main.py",
+   "tests": "@test(\"f(0) is 1\", visible=True)\ndef _():\n    expect_equal(f(0), 1, msg=\"f(0)\")\n\n@test(\"f(2) is 9\", visible=True)\ndef _():\n    expect_equal(f(2), 9, msg=\"f(2)\")\n\n@test(\"works for negative and fractional x\")\ndef _():\n    for x in [-3, -1, 0.5, 10]:\n        expect_close(f(x), 3 * x**2 - 2 * x + 1, msg=f\"f({x})\")\n"
+  },
+  "s01-l04/ex2": {
+   "id": "s01-l04/ex2",
+   "localId": "ex2",
+   "type": "code",
+   "title": "Compound growth",
+   "concepts": [
+    "func.params",
+    "func.return"
+   ],
+   "reviews": [
+    "vars.augmented",
+    "arith.power"
+   ],
+   "optional": false,
+   "timeout": 10,
+   "seeds": 1,
+   "solutionAfter": 3,
+   "noSolution": false,
+   "prompt": "<p>Write <code>compound(principal, rate, years)</code> that returns the value of <code>principal</code> after growing\nat <code>rate</code> per year for <code>years</code> years, compounded yearly.</p>\n<p>For example <code>compound(1000, 0.05, 3)</code> is <span class=\"math inline\">1000 \\times 1.05^3 = 1157.625</span>.</p>\n",
+   "hints": [
+    "<p>In the last lesson you multiplied by 1.05 three times. How do you write &quot;multiply by\n<span class=\"math inline\">(1 + r)</span>, <span class=\"math inline\">n</span> times&quot; in one expression?</p>\n",
+    "<p><span class=\"math inline\">P(1 + r)^n</span>. Watch the brackets around <code>1 + rate</code>.</p>\n"
+   ],
+   "files": {
+    "main.py": "def compound(principal, rate, years):\n    ...\n"
+   },
+   "solution": {
+    "main.py": "def compound(principal, rate, years):\n    return principal * (1 + rate) ** years\n"
+   },
+   "readonly": [],
+   "entry": "main.py",
+   "tests": "@test(\"compound(1000, 0.05, 3) ≈ 1157.625\", visible=True)\ndef _():\n    expect_close(compound(1000, 0.05, 3), 1157.625, msg=\"compound(1000, 0.05, 3)\")\n\n@test(\"zero years leaves the principal unchanged\")\ndef _():\n    expect_close(compound(500, 0.1, 0), 500, msg=\"compound(500, 0.1, 0)\")\n\n@test(\"other values\")\ndef _():\n    for p, r, n in [(100, 0.1, 2), (2500, -0.2, 4), (1, 1.0, 10)]:\n        expect_close(compound(p, r, n), p * (1 + r) ** n, msg=f\"compound({p}, {r}, {n})\")\n"
+  },
+  "s01-l04/ex3": {
+   "id": "s01-l04/ex3",
+   "localId": "ex3",
+   "type": "code",
+   "title": "Simple and log returns",
+   "concepts": [
+    "func.def",
+    "func.params",
+    "market.price_return"
+   ],
+   "reviews": [
+    "math.module"
+   ],
+   "optional": false,
+   "timeout": 10,
+   "seeds": 1,
+   "solutionAfter": 3,
+   "noSolution": false,
+   "prompt": "<p>Write two functions:</p>\n<ul>\n<li><code>simple_return(p0, p1)</code> returns <span class=\"math inline\">\\dfrac{p_1 - p_0}{p_0}</span>.</li>\n<li><code>log_return(p0, p1)</code> returns <span class=\"math inline\">\\ln\\dfrac{p_1}{p_0}</span> (use <code>math.log</code>).</li>\n</ul>\n",
+   "hints": [
+    "<p>Each function's body is one <code>return</code> line. Bracket the top of the fraction.</p>\n",
+    "<p><code>math.log(x)</code> is the natural logarithm. Compute the ratio <code>p1 / p0</code> first.</p>\n"
+   ],
+   "files": {
+    "main.py": "import math\n\ndef simple_return(p0, p1):\n    ...\n\ndef log_return(p0, p1):\n    ...\n"
+   },
+   "solution": {
+    "main.py": "import math\n\ndef simple_return(p0, p1):\n    return (p1 - p0) / p0\n\ndef log_return(p0, p1):\n    return math.log(p1 / p0)\n"
+   },
+   "readonly": [],
+   "entry": "main.py",
+   "tests": "import math\n@test(\"simple_return(100, 105) is 0.05\", visible=True)\ndef _():\n    expect_close(simple_return(100, 105), 0.05, msg=\"simple_return(100, 105)\")\n\n@test(\"simple_return on a fall\")\ndef _():\n    expect_close(simple_return(80, 60), -0.25, msg=\"simple_return(80, 60)\")\n\n@test(\"log_return(100, 105) is ln(1.05)\")\ndef _():\n    expect_close(log_return(100, 105), math.log(1.05), msg=\"log_return(100, 105)\")\n\n@test(\"log returns add up: 100 → 110 → 121\")\ndef _():\n    total = log_return(100, 110) + log_return(110, 121)\n    expect_close(total, log_return(100, 121), msg=\"log_return(100,110) + log_return(110,121)\")\n"
+  },
+  "s01-l04/ex4": {
+   "id": "s01-l04/ex4",
+   "localId": "ex4",
+   "type": "fix",
+   "title": "Prints instead of returning",
+   "concepts": [
+    "func.return_vs_print"
+   ],
+   "reviews": [],
+   "optional": false,
+   "timeout": 10,
+   "seeds": 1,
+   "solutionAfter": 3,
+   "noSolution": false,
+   "prompt": "<p><code>area</code> should return the area of a rectangle, so the program can add two areas together.\nRight now it crashes. Fix <code>area</code> so the program prints <code>26</code>, and nothing else.</p>\n",
+   "hints": [
+    "<p>Read the error: it says something about <code>NoneType</code>. What does a function without <code>return</code>\ngive back?</p>\n",
+    "<p>Change one word inside <code>area</code>.</p>\n"
+   ],
+   "files": {
+    "main.py": "def area(width, height):\n    print(width * height)\n\ntotal = area(2, 3) + area(4, 5)\nprint(total)\n"
+   },
+   "solution": {
+    "main.py": "def area(width, height):\n    return width * height\n\ntotal = area(2, 3) + area(4, 5)\nprint(total)\n"
+   },
+   "readonly": [],
+   "entry": "main.py",
+   "tests": "@test(\"prints only 26\", visible=True)\ndef _():\n    expect_output(printed(), \"26\")\n\n@test(\"area returns the value\")\ndef _():\n    expect_equal(area(7, 3), 21, msg=\"area(7, 3)\")\n"
+  },
+  "s01-l04/ex5": {
+   "id": "s01-l04/ex5",
+   "localId": "ex5",
+   "type": "code",
+   "title": "Annualise a monthly return",
+   "concepts": [
+    "func.def",
+    "func.return"
+   ],
+   "reviews": [
+    "arith.power"
+   ],
+   "optional": true,
+   "timeout": 10,
+   "seeds": 1,
+   "solutionAfter": 3,
+   "noSolution": false,
+   "prompt": "<p>A fund returns <span class=\"math inline\">r_m</span> every month. Over a year that compounds to <span class=\"math inline\">(1 + r_m)^{12} - 1</span>. Write\n<code>annualise(monthly_return)</code> that returns the annual return, and also its inverse\n<code>monthly_from_annual(annual_return)</code> that returns the monthly return <span class=\"math inline\">r_m</span> which would give that\nannual return.</p>\n",
+   "hints": [
+    "<p>Solve <span class=\"math inline\">(1 + r_m)^{12} = 1 + r_a</span> for <span class=\"math inline\">r_m</span>.</p>\n",
+    "<p>Taking the 12th root is raising to the power <code>1 / 12</code>.</p>\n"
+   ],
+   "files": {
+    "main.py": "def annualise(monthly_return):\n    ...\n\ndef monthly_from_annual(annual_return):\n    ...\n"
+   },
+   "solution": {
+    "main.py": "def annualise(monthly_return):\n    return (1 + monthly_return) ** 12 - 1\n\ndef monthly_from_annual(annual_return):\n    return (1 + annual_return) ** (1 / 12) - 1\n"
+   },
+   "readonly": [],
+   "entry": "main.py",
+   "tests": "@test(\"annualise(0.01) ≈ 0.1268\")\ndef _():\n    expect_close(annualise(0.01), 1.01**12 - 1, msg=\"annualise(0.01)\")\n\n@test(\"monthly_from_annual undoes annualise\")\ndef _():\n    for r in [0.0, 0.05, -0.3, 0.12]:\n        expect_close(annualise(monthly_from_annual(r)), r, abs=1e-12, msg=f\"annualise(monthly_from_annual({r}))\")\n"
+  }
+ }
+}

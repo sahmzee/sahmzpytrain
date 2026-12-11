@@ -1,0 +1,201 @@
+{
+ "id": "s01-l06",
+ "title": "Booleans and comparisons",
+ "stage": 1,
+ "kind": "lesson",
+ "minutes": 25,
+ "concepts": [
+  "bool.compare",
+  "bool.logic",
+  "bool.truthiness"
+ ],
+ "blocks": [
+  {
+   "kind": "html",
+   "html": "<h2>True and False</h2>\n<p>A <strong>boolean</strong> (<code>bool</code>) is one of two values: <code>True</code> or <code>False</code>. Comparisons produce them:</p>\n<table>\n<thead>\n<tr>\n<th>Operator</th>\n<th>Meaning</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td><code>==</code></td>\n<td>equal (two <code>=</code> signs: one <code>=</code> means assignment!)</td>\n</tr>\n<tr>\n<td><code>!=</code></td>\n<td>not equal</td>\n</tr>\n<tr>\n<td><code>&lt;</code> <code>&lt;=</code> <code>&gt;</code> <code>&gt;=</code></td>\n<td>less than, at most, greater than, at least</td>\n</tr>\n</tbody>\n</table>\n<pre class=\"code-block runnable\" data-code=\"price = 101&#10;print(price &gt; 100, price == 100, price != 100)&#10;print(&quot;abc&quot; == &quot;ABC&quot;)   # strings compare exactly: case matters&#10;\"><code class=\"hl\"><span class=\"n\">price</span> <span class=\"o\">=</span> <span class=\"mi\">101</span>\n<span class=\"nb\">print</span><span class=\"p\">(</span><span class=\"n\">price</span> <span class=\"o\">&gt;</span> <span class=\"mi\">100</span><span class=\"p\">,</span> <span class=\"n\">price</span> <span class=\"o\">==</span> <span class=\"mi\">100</span><span class=\"p\">,</span> <span class=\"n\">price</span> <span class=\"o\">!=</span> <span class=\"mi\">100</span><span class=\"p\">)</span>\n<span class=\"nb\">print</span><span class=\"p\">(</span><span class=\"s2\">\"abc\"</span> <span class=\"o\">==</span> <span class=\"s2\">\"ABC\"</span><span class=\"p\">)</span>   <span class=\"c1\"># strings compare exactly: case matters</span>\n</code></pre>\n<p>Python lets you <strong>chain</strong> comparisons just like in maths: <code>0 &lt;= p &lt;= 1</code> means\n&quot;<code>0 &lt;= p</code> and <code>p &lt;= 1</code>&quot;.</p>\n<p>A function can return a boolean. Name such functions like a yes/no question: <code>is_valid</code>,\n<code>has_cash</code>.</p>\n<pre class=\"code-block runnable\" data-code=\"def is_probability(p):&#10;    return 0 &lt;= p &lt;= 1&#10;&#10;print(is_probability(0.3), is_probability(1.2))&#10;\"><code class=\"hl\"><span class=\"k\">def</span><span class=\"w\"> </span><span class=\"nf\">is_probability</span><span class=\"p\">(</span><span class=\"n\">p</span><span class=\"p\">):</span>\n    <span class=\"k\">return</span> <span class=\"mi\">0</span> <span class=\"o\">&lt;=</span> <span class=\"n\">p</span> <span class=\"o\">&lt;=</span> <span class=\"mi\">1</span>\n\n<span class=\"nb\">print</span><span class=\"p\">(</span><span class=\"n\">is_probability</span><span class=\"p\">(</span><span class=\"mf\">0.3</span><span class=\"p\">),</span> <span class=\"n\">is_probability</span><span class=\"p\">(</span><span class=\"mf\">1.2</span><span class=\"p\">))</span>\n</code></pre>\n"
+  },
+  {
+   "kind": "exercise",
+   "id": "s01-l06/ex1"
+  },
+  {
+   "kind": "html",
+   "html": "<h2>and, or, not</h2>\n<p>Combine booleans with <code>and</code> (both must be true), <code>or</code> (at least one) and <code>not</code> (flip).</p>\n<pre class=\"code-block runnable\" data-code=\"cash = 500&#10;cost = 420&#10;open_market = True&#10;print(open_market and cash &gt;= cost)&#10;print(not open_market or cash &lt; cost)&#10;\"><code class=\"hl\"><span class=\"n\">cash</span> <span class=\"o\">=</span> <span class=\"mi\">500</span>\n<span class=\"n\">cost</span> <span class=\"o\">=</span> <span class=\"mi\">420</span>\n<span class=\"n\">open_market</span> <span class=\"o\">=</span> <span class=\"kc\">True</span>\n<span class=\"nb\">print</span><span class=\"p\">(</span><span class=\"n\">open_market</span> <span class=\"ow\">and</span> <span class=\"n\">cash</span> <span class=\"o\">&gt;=</span> <span class=\"n\">cost</span><span class=\"p\">)</span>\n<span class=\"nb\">print</span><span class=\"p\">(</span><span class=\"ow\">not</span> <span class=\"n\">open_market</span> <span class=\"ow\">or</span> <span class=\"n\">cash</span> <span class=\"o\">&lt;</span> <span class=\"n\">cost</span><span class=\"p\">)</span>\n</code></pre>\n<p>Python stops evaluating as soon as it knows the answer (<strong>short-circuiting</strong>): in <code>a and b</code>, if\n<code>a</code> is False, <code>b</code> is never looked at.</p>\n"
+  },
+  {
+   "kind": "exercise",
+   "id": "s01-l06/ex2"
+  },
+  {
+   "kind": "exercise",
+   "id": "s01-l06/ex3"
+  },
+  {
+   "kind": "html",
+   "html": "<h2>Truthiness</h2>\n<p>Python treats <em>every</em> value as true or false when a boolean is needed. These are <strong>falsy</strong>:\n<code>False</code>, <code>0</code>, <code>0.0</code>, <code>&quot;&quot;</code> (empty string), <code>None</code>, and empty collections (<code>[]</code>, <code>{}</code>). Almost\neverything else is <strong>truthy</strong>. <code>bool(x)</code> shows which.</p>\n<p><code>and</code>/<code>or</code> actually return one of their operands, not necessarily <code>True</code>/<code>False</code>:\n<code>x or y</code> gives <code>x</code> if <code>x</code> is truthy, otherwise <code>y</code>. That's a common way to supply a default.</p>\n"
+  },
+  {
+   "kind": "exercise",
+   "id": "s01-l06/ex4"
+  },
+  {
+   "kind": "exercise",
+   "id": "s01-l06/ex5"
+  },
+  {
+   "kind": "html",
+   "html": "<h2>Recap</h2>\n<ul>\n<li>Comparisons (<code>== != &lt; &lt;= &gt; &gt;=</code>) give <code>True</code>/<code>False</code>; chains like <code>a &lt;= x &lt;= b</code> work.</li>\n<li><code>and</code>, <code>or</code>, <code>not</code> combine booleans and short-circuit.</li>\n<li>Return a comparison directly rather than writing <code>if ...: return True</code>.</li>\n<li>Falsy: <code>False</code>, <code>0</code>, <code>&quot;&quot;</code>, <code>None</code>, empty collections. Everything else is truthy.</li>\n</ul>\n"
+  }
+ ],
+ "exercises": {
+  "s01-l06/ex1": {
+   "id": "s01-l06/ex1",
+   "localId": "ex1",
+   "type": "code",
+   "title": "Is it in range?",
+   "concepts": [
+    "bool.compare"
+   ],
+   "reviews": [
+    "func.return"
+   ],
+   "optional": false,
+   "timeout": 10,
+   "seeds": 1,
+   "solutionAfter": 3,
+   "noSolution": false,
+   "prompt": "<p>Write <code>in_range(x, lo, hi)</code> that returns <code>True</code> if <code>lo ≤ x ≤ hi</code> (both ends included) and\n<code>False</code> otherwise. Use a single chained comparison.</p>\n",
+   "hints": [
+    "<p>You don't need <code>if</code>: a comparison already <em>is</em> True or False, so you can return it directly.</p>\n",
+    "<p><code>return lo &lt;= x &lt;= hi</code></p>\n"
+   ],
+   "files": {
+    "main.py": "def in_range(x, lo, hi):\n    ...\n"
+   },
+   "solution": {
+    "main.py": "def in_range(x, lo, hi):\n    return lo <= x <= hi\n"
+   },
+   "readonly": [],
+   "entry": "main.py",
+   "tests": "@test(\"in_range(5, 1, 10) is True\", visible=True)\ndef _():\n    expect_equal(in_range(5, 1, 10), True, msg=\"in_range(5, 1, 10)\")\n\n@test(\"ends are included\")\ndef _():\n    expect_equal(in_range(1, 1, 10), True, msg=\"in_range(1, 1, 10)\")\n    expect_equal(in_range(10, 1, 10), True, msg=\"in_range(10, 1, 10)\")\n\n@test(\"outside the range\")\ndef _():\n    expect_equal(in_range(0, 1, 10), False, msg=\"in_range(0, 1, 10)\")\n    expect_equal(in_range(10.5, 1, 10), False, msg=\"in_range(10.5, 1, 10)\")\n\n@test(\"returns a bool, not text\")\ndef _():\n    expect(in_range(3, 1, 5) is True, \"Return the comparison itself (True/False), not a string.\")\n"
+  },
+  "s01-l06/ex2": {
+   "id": "s01-l06/ex2",
+   "localId": "ex2",
+   "type": "code",
+   "title": "Valid price on the tick grid",
+   "concepts": [
+    "bool.logic",
+    "bool.compare"
+   ],
+   "reviews": [
+    "arith.intdiv_mod",
+    "market.bid_ask"
+   ],
+   "optional": false,
+   "timeout": 10,
+   "seeds": 1,
+   "solutionAfter": 3,
+   "noSolution": false,
+   "prompt": "<p>Exchanges only accept prices that are a whole number of ticks. To avoid float problems, we'll\nwork in <strong>integer pence</strong>.</p>\n<p>Write <code>is_valid_price(price, tick)</code> (both whole numbers of pence) that returns <code>True</code> when the\nprice is <strong>positive</strong> <em>and</em> a <strong>multiple of the tick</strong>.</p>\n<p>Examples with <code>tick = 5</code>: 105 ✓, 0 ✗, −10 ✗, 103 ✗.</p>\n",
+   "hints": [
+    "<p>&quot;A multiple of the tick&quot; means dividing by the tick leaves no remainder. Which operator gives\nthe remainder?</p>\n",
+    "<p>Two conditions joined with <code>and</code>: <code>price &gt; 0</code> and <code>price % tick == 0</code>.</p>\n"
+   ],
+   "files": {
+    "main.py": "def is_valid_price(price, tick):\n    ...\n"
+   },
+   "solution": {
+    "main.py": "def is_valid_price(price, tick):\n    return price > 0 and price % tick == 0\n"
+   },
+   "readonly": [],
+   "entry": "main.py",
+   "tests": "@test(\"105 with tick 5 is valid\", visible=True)\ndef _():\n    expect_equal(is_valid_price(105, 5), True, msg=\"is_valid_price(105, 5)\")\n\n@test(\"off-grid prices are invalid\")\ndef _():\n    expect_equal(is_valid_price(103, 5), False, msg=\"is_valid_price(103, 5)\")\n    expect_equal(is_valid_price(7, 2), False, msg=\"is_valid_price(7, 2)\")\n\n@test(\"zero and negative prices are invalid\")\ndef _():\n    expect_equal(is_valid_price(0, 5), False, msg=\"is_valid_price(0, 5)\")\n    expect_equal(is_valid_price(-10, 5), False, msg=\"is_valid_price(-10, 5)\")\n\n@test(\"tick of 1 accepts every positive price\")\ndef _():\n    expect_equal(is_valid_price(9999, 1), True, msg=\"is_valid_price(9999, 1)\")\n"
+  },
+  "s01-l06/ex3": {
+   "id": "s01-l06/ex3",
+   "localId": "ex3",
+   "type": "code",
+   "title": "Can I afford it?",
+   "concepts": [
+    "bool.logic"
+   ],
+   "reviews": [
+    "func.params"
+   ],
+   "optional": false,
+   "timeout": 10,
+   "seeds": 1,
+   "solutionAfter": 3,
+   "noSolution": false,
+   "prompt": "<p>Write <code>can_buy(cash, price, qty, market_open)</code> that returns <code>True</code> only if the market is open,\n<code>qty</code> is positive, and <code>cash</code> covers <code>price × qty</code>.</p>\n",
+   "hints": [
+    "<p>Three conditions must all hold. Which operator means &quot;all of these&quot;?</p>\n",
+    "<p>&quot;Covers&quot; means <code>cash &gt;= price * qty</code>, so equality counts.</p>\n"
+   ],
+   "files": {
+    "main.py": "def can_buy(cash, price, qty, market_open):\n    ...\n"
+   },
+   "solution": {
+    "main.py": "def can_buy(cash, price, qty, market_open):\n    return market_open and qty > 0 and cash >= price * qty\n"
+   },
+   "readonly": [],
+   "entry": "main.py",
+   "tests": "@test(\"enough cash, market open\", visible=True)\ndef _():\n    expect_equal(can_buy(1000, 10, 50, True), True, msg=\"can_buy(1000, 10, 50, True)\")\n\n@test(\"exactly enough cash is fine\")\ndef _():\n    expect_equal(can_buy(500, 10, 50, True), True, msg=\"can_buy(500, 10, 50, True)\")\n\n@test(\"not enough cash\")\ndef _():\n    expect_equal(can_buy(499, 10, 50, True), False, msg=\"can_buy(499, 10, 50, True)\")\n\n@test(\"market closed\")\ndef _():\n    expect_equal(can_buy(10**6, 10, 50, False), False, msg=\"can_buy(10**6, 10, 50, False)\")\n\n@test(\"zero or negative quantity\")\ndef _():\n    expect_equal(can_buy(1000, 10, 0, True), False, msg=\"can_buy(1000, 10, 0, True)\")\n    expect_equal(can_buy(1000, 10, -5, True), False, msg=\"can_buy(1000, 10, -5, True)\")\n"
+  },
+  "s01-l06/ex4": {
+   "id": "s01-l06/ex4",
+   "localId": "ex4",
+   "type": "predict",
+   "title": "Truthiness puzzles",
+   "concepts": [
+    "bool.truthiness",
+    "bool.logic"
+   ],
+   "reviews": [],
+   "optional": false,
+   "timeout": 10,
+   "seeds": 1,
+   "solutionAfter": 3,
+   "noSolution": false,
+   "prompt": "<p>What does this print?</p>\n",
+   "hints": [
+    "<p><code>&quot;0&quot;</code> is a non-empty string, so it's truthy. <code>1 &lt; 3 &gt; 2</code> means <code>1 &lt; 3 and 3 &gt; 2</code>. <code>not</code>\napplies after <code>==</code>. Booleans behave like the numbers 1 and 0 in arithmetic.</p>\n"
+   ],
+   "snippet": "print(bool(0), bool(\"\"), bool(\"0\"), bool(-1))\nprint(3 > 2 > 1, 1 < 3 > 2, 1 == 1.0)\nprint(0 or \"default\", 5 or \"default\")\nprint(not 5 == 5, True + True)\n",
+   "expected": "False False True True\nTrue True True\ndefault 5\nFalse 2\n"
+  },
+  "s01-l06/ex5": {
+   "id": "s01-l06/ex5",
+   "localId": "ex5",
+   "type": "code",
+   "title": "Leap years in one expression",
+   "concepts": [
+    "bool.logic",
+    "bool.compare"
+   ],
+   "reviews": [
+    "arith.intdiv_mod"
+   ],
+   "optional": true,
+   "timeout": 10,
+   "seeds": 1,
+   "solutionAfter": 3,
+   "noSolution": false,
+   "prompt": "<p>A year is a leap year if it's divisible by 4, <strong>except</strong> years divisible by 100, <strong>unless</strong>\nthey're also divisible by 400. (2000 was a leap year; 1900 wasn't.)</p>\n<p>Write <code>is_leap_year(y)</code> that returns the answer using a <strong>single</strong> boolean expression (no <code>if</code>).</p>\n",
+   "hints": [
+    "<p>There are two ways to be a leap year: (divisible by 4 and not by 100), or (divisible by 400).</p>\n",
+    "<p>Use brackets to group the first case, then <code>or</code> the second.</p>\n"
+   ],
+   "files": {
+    "main.py": "def is_leap_year(y):\n    ...\n"
+   },
+   "solution": {
+    "main.py": "def is_leap_year(y):\n    return (y % 4 == 0 and y % 100 != 0) or y % 400 == 0\n"
+   },
+   "readonly": [],
+   "entry": "main.py",
+   "tests": "@test(\"known years\")\ndef _():\n    for y, want in [(2024, True), (2023, False), (1900, False), (2000, True), (2100, False), (2400, True)]:\n        expect_equal(is_leap_year(y), want, msg=f\"is_leap_year({y})\")\n\n@test(\"single expression, no if\")\ndef _():\n    expect_not_uses(\"if\", msg=\"Try writing it as one boolean expression, without `if`.\")\n"
+  }
+ }
+}

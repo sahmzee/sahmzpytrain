@@ -1,0 +1,162 @@
+{
+ "id": "s01-l03",
+ "title": "Variables",
+ "stage": 1,
+ "kind": "lesson",
+ "minutes": 25,
+ "concepts": [
+  "vars.assign",
+  "vars.augmented",
+  "vars.swap",
+  "market.price_return"
+ ],
+ "blocks": [
+  {
+   "kind": "html",
+   "html": "<h2>Giving values names</h2>\n<p>A <strong>variable</strong> is a name attached to a value. You create one with <code>=</code>:</p>\n<pre class=\"code-block runnable\" data-code=\"price = 101.5&#10;quantity = 200&#10;value = price * quantity&#10;print(value)&#10;\"><code class=\"hl\"><span class=\"n\">price</span> <span class=\"o\">=</span> <span class=\"mf\">101.5</span>\n<span class=\"n\">quantity</span> <span class=\"o\">=</span> <span class=\"mi\">200</span>\n<span class=\"n\">value</span> <span class=\"o\">=</span> <span class=\"n\">price</span> <span class=\"o\">*</span> <span class=\"n\">quantity</span>\n<span class=\"nb\">print</span><span class=\"p\">(</span><span class=\"n\">value</span><span class=\"p\">)</span>\n</code></pre>\n<p>Read <code>=</code> as <strong>&quot;becomes&quot;</strong>, not &quot;equals&quot;: <code>price = 101.5</code> means <em>the name <code>price</code> now refers to\n101.5</em>. The right-hand side is worked out first, then the name is attached to the result.</p>\n<p>Names may contain letters, digits and underscores, can't start with a digit, and are\ncase-sensitive (<code>Price</code> and <code>price</code> are different). By convention Python uses\n<code>lower_case_with_underscores</code>. Choose names that say what the value <em>means</em>: <code>spread</code> beats\n<code>x2</code>.</p>\n<h2>Changing a variable</h2>\n<p>Because the right-hand side is evaluated first, a name can appear on both sides:</p>\n<pre class=\"code-block runnable\" data-code=\"count = 10&#10;count = count + 1    # take the current value, add 1, attach the name to the result&#10;print(count)&#10;\"><code class=\"hl\"><span class=\"n\">count</span> <span class=\"o\">=</span> <span class=\"mi\">10</span>\n<span class=\"n\">count</span> <span class=\"o\">=</span> <span class=\"n\">count</span> <span class=\"o\">+</span> <span class=\"mi\">1</span>    <span class=\"c1\"># take the current value, add 1, attach the name to the result</span>\n<span class=\"nb\">print</span><span class=\"p\">(</span><span class=\"n\">count</span><span class=\"p\">)</span>\n</code></pre>\n<p>This is so common that Python has shortcuts: <code>count += 1</code> means <code>count = count + 1</code>. The same\nworks for <code>-=</code>, <code>*=</code>, <code>/=</code>, <code>//=</code> and <code>**=</code>.</p>\n<blockquote>\n<p>📈 <strong>Market note: prices and returns.</strong> If a price moves from <span class=\"math inline\">p_0</span> to <span class=\"math inline\">p_1</span>, the\n<strong>return</strong> is <span class=\"math inline\">r = \\dfrac{p_1 - p_0}{p_0}</span>: the gain as a fraction of what you started with.\nA move from 100 to 105 is a return of 0.05, i.e. 5%. Growing at rate <span class=\"math inline\">r</span> for one period\nmeans multiplying by <span class=\"math inline\">(1 + r)</span>.</p>\n</blockquote>\n"
+  },
+  {
+   "kind": "exercise",
+   "id": "s01-l03/ex1"
+  },
+  {
+   "kind": "html",
+   "html": "<h2>Assigning several names at once</h2>\n<p>Python can assign several variables in one line, with values matched up by position:</p>\n<pre class=\"code-block runnable\" data-code=\"bid, ask = 99.5, 100.5&#10;print(bid, ask)&#10;\"><code class=\"hl\"><span class=\"n\">bid</span><span class=\"p\">,</span> <span class=\"n\">ask</span> <span class=\"o\">=</span> <span class=\"mf\">99.5</span><span class=\"p\">,</span> <span class=\"mf\">100.5</span>\n<span class=\"nb\">print</span><span class=\"p\">(</span><span class=\"n\">bid</span><span class=\"p\">,</span> <span class=\"n\">ask</span><span class=\"p\">)</span>\n</code></pre>\n<p>The whole right-hand side is worked out <strong>before</strong> any name changes. That makes the classic\n&quot;swap two variables&quot; problem a one-liner.</p>\n"
+  },
+  {
+   "kind": "exercise",
+   "id": "s01-l03/ex2"
+  },
+  {
+   "kind": "exercise",
+   "id": "s01-l03/ex3"
+  },
+  {
+   "kind": "exercise",
+   "id": "s01-l03/ex4"
+  },
+  {
+   "kind": "html",
+   "html": "<h2>Recap</h2>\n<ul>\n<li><code>name = value</code> attaches a name to a value; the right side is evaluated first.</li>\n<li><code>x += 1</code> is short for <code>x = x + 1</code> (also <code>-=</code>, <code>*=</code>, <code>/=</code>, …).</li>\n<li><code>a, b = b, a</code> swaps two variables.</li>\n<li>Names are case-sensitive; a <code>NameError</code> usually means a typo.</li>\n<li>Return <span class=\"math inline\">= (p_1 - p_0) / p_0</span>.</li>\n</ul>\n"
+  }
+ ],
+ "exercises": {
+  "s01-l03/ex1": {
+   "id": "s01-l03/ex1",
+   "localId": "ex1",
+   "type": "code",
+   "title": "Three years of interest",
+   "concepts": [
+    "vars.augmented",
+    "vars.assign"
+   ],
+   "reviews": [
+    "arith.ops"
+   ],
+   "optional": false,
+   "timeout": 10,
+   "seeds": 1,
+   "solutionAfter": 3,
+   "noSolution": false,
+   "prompt": "<p>A savings account starts at <code>balance = 1000</code> and earns 5% interest per year. Using <code>*=</code>,\nupdate <code>balance</code> <strong>three times</strong>, once per year, then print it.</p>\n<p>Your program must leave the final amount in the variable <code>balance</code>.</p>\n",
+   "hints": [
+    "<p>Growing by 5% means multiplying by 1.05, not adding 0.05.</p>\n",
+    "<p>Each year is one line: <code>balance *= 1.05</code>.</p>\n"
+   ],
+   "files": {
+    "main.py": "balance = 1000\n\n# year 1\n\n# year 2\n\n# year 3\n\nprint(balance)\n"
+   },
+   "solution": {
+    "main.py": "balance = 1000\n\n# year 1\nbalance *= 1.05\n# year 2\nbalance *= 1.05\n# year 3\nbalance *= 1.05\n\nprint(balance)\n"
+   },
+   "readonly": [],
+   "entry": "main.py",
+   "tests": "@test(\"balance ends at 1000 × 1.05³\", visible=True)\ndef _():\n    expect(\"balance\" in user, \"Keep the final amount in a variable called `balance`.\")\n    expect_close(user[\"balance\"], 1000 * 1.05**3, rel=1e-9, msg=\"balance\")\n\n@test(\"uses *= to update the balance\")\ndef _():\n    expect(source().count(\"*=\") >= 3, \"Update the balance with `balance *= ...` once per year.\")\n\n@test(\"prints the final balance\")\ndef _():\n    out = printed().split()\n    expect(out and abs(float(out[-1]) - 1000 * 1.05**3) < 1e-6, \"Print the final balance at the end.\")\n"
+  },
+  "s01-l03/ex2": {
+   "id": "s01-l03/ex2",
+   "localId": "ex2",
+   "type": "code",
+   "title": "Swap",
+   "concepts": [
+    "vars.swap"
+   ],
+   "reviews": [],
+   "optional": false,
+   "timeout": 10,
+   "seeds": 1,
+   "solutionAfter": 3,
+   "noSolution": false,
+   "prompt": "<p>Somebody mixed up the quotes: <code>bid</code> holds the ask price and <code>ask</code> holds the bid price. Swap\nthem, <strong>without</strong> typing the numbers again, using a single multiple assignment.</p>\n",
+   "hints": [
+    "<p>Why doesn't <code>bid = ask</code> followed by <code>ask = bid</code> work? What does <code>bid</code> hold after the first line?</p>\n",
+    "<p>The right-hand side <code>ask, bid</code> is evaluated first, then both names are assigned together.</p>\n"
+   ],
+   "files": {
+    "main.py": "bid = 100.5\nask = 99.5\n\n# swap them here (one line)\n\nprint(bid, ask)\n"
+   },
+   "solution": {
+    "main.py": "bid = 100.5\nask = 99.5\n\nbid, ask = ask, bid\n\nprint(bid, ask)\n"
+   },
+   "readonly": [],
+   "entry": "main.py",
+   "tests": "import re\n@test(\"bid is 99.5 and ask is 100.5\", visible=True)\ndef _():\n    expect_equal(user.get(\"bid\"), 99.5, msg=\"bid\")\n    expect_equal(user.get(\"ask\"), 100.5, msg=\"ask\")\n\n@test(\"swapped with one multiple assignment\")\ndef _():\n    expect(re.search(r\"\\b(bid\\s*,\\s*ask\\s*=\\s*ask\\s*,\\s*bid|ask\\s*,\\s*bid\\s*=\\s*bid\\s*,\\s*ask)\\b\", source()),\n           \"Use the one-line form `a, b = b, a` with your variable names.\")\n    expect(source().count(\"99.5\") == 1 and source().count(\"100.5\") == 1,\n           \"Don't retype the numbers: swap the variables.\")\n"
+  },
+  "s01-l03/ex3": {
+   "id": "s01-l03/ex3",
+   "localId": "ex3",
+   "type": "predict",
+   "title": "Trace the variables",
+   "concepts": [
+    "vars.assign",
+    "vars.augmented"
+   ],
+   "reviews": [
+    "arith.intdiv_mod"
+   ],
+   "optional": false,
+   "timeout": 10,
+   "seeds": 1,
+   "solutionAfter": 3,
+   "noSolution": false,
+   "prompt": "<p>Work through this line by line, keeping track of what <code>x</code> and <code>y</code> hold. What does it print?</p>\n",
+   "hints": [
+    "<p><code>y = x</code> copies the <em>value</em> 5; changing <code>x</code> afterwards doesn't change <code>y</code>. On the last\nassignment line, work out both right-hand values first, using the <em>old</em> <code>x</code> and <code>y</code>.</p>\n"
+   ],
+   "snippet": "x = 5\ny = x\nx = x + 3\ny *= 2\nx, y = y, x % 4\nprint(x, y)\n",
+   "expected": "10 0\n"
+  },
+  "s01-l03/ex4": {
+   "id": "s01-l03/ex4",
+   "localId": "ex4",
+   "type": "fix",
+   "title": "Fix the return calculation",
+   "concepts": [
+    "vars.assign",
+    "market.price_return"
+   ],
+   "reviews": [
+    "errors.syntax"
+   ],
+   "optional": false,
+   "timeout": 10,
+   "seeds": 1,
+   "solutionAfter": 3,
+   "noSolution": false,
+   "prompt": "<p>This program should compute the return of a stock that went from 80 to 92, and print it.\nIt has <strong>two</strong> bugs. Run it, read the error, fix it, and repeat.</p>\n<p>Expected output:</p>\n<pre class=\"code-block\"><code class=\"hl\">Return: 0.15\n</code></pre>\n",
+   "hints": [
+    "<p><code>NameError</code> means Python doesn't know a name. Compare the name in the error with the names you\nactually created, letter by letter, including capitals.</p>\n",
+    "<p>One name has a capital letter it shouldn't have; another has two letters swapped.</p>\n"
+   ],
+   "files": {
+    "main.py": "old_price = 80\nnew_price = 92\nret = (new_price - old_price) / Old_price\nprint(\"Return:\", retrun)\n"
+   },
+   "solution": {
+    "main.py": "old_price = 80\nnew_price = 92\nret = (new_price - old_price) / old_price\nprint(\"Return:\", ret)\n"
+   },
+   "readonly": [],
+   "entry": "main.py",
+   "tests": "@test(\"prints Return: 0.15\", visible=True)\ndef _():\n    expect_output(printed(), \"Return: 0.15\")\n\n@test(\"ret holds the return\")\ndef _():\n    expect_close(user.get(\"ret\"), 0.15, msg=\"ret\")\n"
+  }
+ }
+}

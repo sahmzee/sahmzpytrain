@@ -1,0 +1,193 @@
+{
+ "id": "s01-l05",
+ "title": "Strings and types",
+ "stage": 1,
+ "kind": "lesson",
+ "minutes": 25,
+ "concepts": [
+  "str.basics",
+  "str.fstring",
+  "str.format_spec",
+  "types.convert",
+  "market.bid_ask"
+ ],
+ "blocks": [
+  {
+   "kind": "html",
+   "html": "<h2>Text in Python</h2>\n<p>A <strong>string</strong> (<code>str</code>) is a piece of text in quotes. A few things you can do with strings:</p>\n<pre class=\"code-block runnable\" data-code=\"symbol = &quot;ABC&quot;&#10;print(symbol + &quot;/USD&quot;)      # + joins strings (concatenation)&#10;print(&quot;-&quot; * 10)             # * repeats a string&#10;print(len(symbol))          # length: 3&#10;print(symbol[0], symbol[-1])  # first and last characters&#10;\"><code class=\"hl\"><span class=\"n\">symbol</span> <span class=\"o\">=</span> <span class=\"s2\">\"ABC\"</span>\n<span class=\"nb\">print</span><span class=\"p\">(</span><span class=\"n\">symbol</span> <span class=\"o\">+</span> <span class=\"s2\">\"/USD\"</span><span class=\"p\">)</span>      <span class=\"c1\"># + joins strings (concatenation)</span>\n<span class=\"nb\">print</span><span class=\"p\">(</span><span class=\"s2\">\"-\"</span> <span class=\"o\">*</span> <span class=\"mi\">10</span><span class=\"p\">)</span>             <span class=\"c1\"># * repeats a string</span>\n<span class=\"nb\">print</span><span class=\"p\">(</span><span class=\"nb\">len</span><span class=\"p\">(</span><span class=\"n\">symbol</span><span class=\"p\">))</span>          <span class=\"c1\"># length: 3</span>\n<span class=\"nb\">print</span><span class=\"p\">(</span><span class=\"n\">symbol</span><span class=\"p\">[</span><span class=\"mi\">0</span><span class=\"p\">],</span> <span class=\"n\">symbol</span><span class=\"p\">[</span><span class=\"o\">-</span><span class=\"mi\">1</span><span class=\"p\">])</span>  <span class=\"c1\"># first and last characters</span>\n</code></pre>\n<p>Positions (<strong>indices</strong>) start at <strong>0</strong>: in <code>&quot;ABC&quot;</code>, <code>&quot;A&quot;</code> is at index 0, <code>&quot;B&quot;</code> at 1 and <code>&quot;C&quot;</code>\nat 2. Negative indices count from the end, so <code>-1</code> is the last character.</p>\n<h2>Types and conversion</h2>\n<p>Every value has a <strong>type</strong>. <code>type(x)</code> tells you what it is:</p>\n<pre class=\"code-block runnable\" data-code=\"print(type(3), type(3.0), type(&quot;3&quot;), type(True))&#10;\"><code class=\"hl\"><span class=\"nb\">print</span><span class=\"p\">(</span><span class=\"nb\">type</span><span class=\"p\">(</span><span class=\"mi\">3</span><span class=\"p\">),</span> <span class=\"nb\">type</span><span class=\"p\">(</span><span class=\"mf\">3.0</span><span class=\"p\">),</span> <span class=\"nb\">type</span><span class=\"p\">(</span><span class=\"s2\">\"3\"</span><span class=\"p\">),</span> <span class=\"nb\">type</span><span class=\"p\">(</span><span class=\"kc\">True</span><span class=\"p\">))</span>\n</code></pre>\n<p><code>3</code> and <code>&quot;3&quot;</code> are completely different things: one is a number, the other is text that happens\nto look like a number. Convert between types with <code>int()</code>, <code>float()</code> and <code>str()</code>:</p>\n<pre class=\"code-block runnable\" data-code=\"print(int(&quot;7&quot;) + 1)     # 8: text → number, then add&#10;print(&quot;7&quot; + &quot;1&quot;)        # &quot;71&quot;: joining two strings&#10;print(str(42) + &quot;!&quot;)    # number → text, then join&#10;print(int(3.9))         # 3: int() chops off the decimals (it doesn't round)&#10;\"><code class=\"hl\"><span class=\"nb\">print</span><span class=\"p\">(</span><span class=\"nb\">int</span><span class=\"p\">(</span><span class=\"s2\">\"7\"</span><span class=\"p\">)</span> <span class=\"o\">+</span> <span class=\"mi\">1</span><span class=\"p\">)</span>     <span class=\"c1\"># 8: text → number, then add</span>\n<span class=\"nb\">print</span><span class=\"p\">(</span><span class=\"s2\">\"7\"</span> <span class=\"o\">+</span> <span class=\"s2\">\"1\"</span><span class=\"p\">)</span>        <span class=\"c1\"># \"71\": joining two strings</span>\n<span class=\"nb\">print</span><span class=\"p\">(</span><span class=\"nb\">str</span><span class=\"p\">(</span><span class=\"mi\">42</span><span class=\"p\">)</span> <span class=\"o\">+</span> <span class=\"s2\">\"!\"</span><span class=\"p\">)</span>    <span class=\"c1\"># number → text, then join</span>\n<span class=\"nb\">print</span><span class=\"p\">(</span><span class=\"nb\">int</span><span class=\"p\">(</span><span class=\"mf\">3.9</span><span class=\"p\">))</span>         <span class=\"c1\"># 3: int() chops off the decimals (it doesn't round)</span>\n</code></pre>\n<h2>f-strings: the best way to build text</h2>\n<p>Put an <code>f</code> before the opening quote, and anything inside <code>{ }</code> is worked out and inserted:</p>\n<pre class=\"code-block runnable\" data-code=\"price = 99.5&#10;qty = 200&#10;print(f&quot;Bought {qty} at {price}, total {price * qty}&quot;)&#10;\"><code class=\"hl\"><span class=\"n\">price</span> <span class=\"o\">=</span> <span class=\"mf\">99.5</span>\n<span class=\"n\">qty</span> <span class=\"o\">=</span> <span class=\"mi\">200</span>\n<span class=\"nb\">print</span><span class=\"p\">(</span><span class=\"sa\">f</span><span class=\"s2\">\"Bought </span><span class=\"si\">{</span><span class=\"n\">qty</span><span class=\"si\">}</span><span class=\"s2\"> at </span><span class=\"si\">{</span><span class=\"n\">price</span><span class=\"si\">}</span><span class=\"s2\">, total </span><span class=\"si\">{</span><span class=\"n\">price</span><span class=\"w\"> </span><span class=\"o\">*</span><span class=\"w\"> </span><span class=\"n\">qty</span><span class=\"si\">}</span><span class=\"s2\">\"</span><span class=\"p\">)</span>\n</code></pre>\n<p>After a <code>:</code> inside the braces you can add a <strong>format spec</strong> to control how a number looks:</p>\n<table>\n<thead>\n<tr>\n<th>Spec</th>\n<th>Meaning</th>\n<th><code>f&quot;{x:…}&quot;</code> with x = 1234.5678</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td><code>.2f</code></td>\n<td>2 decimal places</td>\n<td><code>1234.57</code></td>\n</tr>\n<tr>\n<td><code>,.2f</code></td>\n<td>thousands separators</td>\n<td><code>1,234.57</code></td>\n</tr>\n<tr>\n<td><code>&gt;10.2f</code></td>\n<td>right-align in 10 characters</td>\n<td><code>   1234.57</code></td>\n</tr>\n<tr>\n<td><code>.1%</code></td>\n<td>as a percentage (×100)</td>\n<td><code>123456.8%</code></td>\n</tr>\n<tr>\n<td><code>+.2f</code></td>\n<td>always show the sign</td>\n<td><code>+1234.57</code></td>\n</tr>\n</tbody>\n</table>\n<blockquote>\n<p>📈 <strong>Market note: bid and ask.</strong> In a market, the <strong>bid</strong> is the highest price someone is\ncurrently willing to <em>buy</em> at, and the <strong>ask</strong> (or offer) is the lowest price someone is\nwilling to <em>sell</em> at. The ask is above the bid; the gap is the <strong>spread</strong>. Prices move in\nsteps called the <strong>tick size</strong>, e.g. 0.01, so prices are shown with a fixed number of\ndecimals: 99.50, not 99.5.</p>\n</blockquote>\n"
+  },
+  {
+   "kind": "exercise",
+   "id": "s01-l05/ex1"
+  },
+  {
+   "kind": "exercise",
+   "id": "s01-l05/ex2"
+  },
+  {
+   "kind": "exercise",
+   "id": "s01-l05/ex3"
+  },
+  {
+   "kind": "exercise",
+   "id": "s01-l05/ex4"
+  },
+  {
+   "kind": "exercise",
+   "id": "s01-l05/ex5"
+  },
+  {
+   "kind": "html",
+   "html": "<h2>Recap</h2>\n<ul>\n<li>Strings: <code>+</code> joins, <code>*</code> repeats, <code>len()</code> counts, <code>s[0]</code> is the first character, <code>s[-1]</code> the last.</li>\n<li><code>type(x)</code> shows a value's type; <code>int()</code>, <code>float()</code>, <code>str()</code> convert.</li>\n<li>f-strings: <code>f&quot;{x:.2f}&quot;</code>, <code>f&quot;{x:,.2f}&quot;</code>, <code>f&quot;{x:+.2%}&quot;</code>, <code>f&quot;{x:&gt;8}&quot;</code>.</li>\n<li>A <code>TypeError</code> from <code>&quot;text&quot; + number</code> means you need to convert one side.</li>\n<li>Bid = best buy price, ask = best sell price, spread = ask − bid.</li>\n</ul>\n"
+  }
+ ],
+ "exercises": {
+  "s01-l05/ex1": {
+   "id": "s01-l05/ex1",
+   "localId": "ex1",
+   "type": "code",
+   "title": "Format a quote",
+   "concepts": [
+    "str.fstring",
+    "str.format_spec",
+    "market.bid_ask"
+   ],
+   "reviews": [
+    "func.return"
+   ],
+   "optional": false,
+   "timeout": 10,
+   "seeds": 1,
+   "solutionAfter": 3,
+   "noSolution": false,
+   "prompt": "<p>Write <code>format_quote(symbol, bid, ask)</code> that <strong>returns</strong> a string like</p>\n<pre class=\"code-block\"><code class=\"hl\">ABC 99.50 / 99.55\n</code></pre>\n<p>The symbol, one space, the bid with exactly 2 decimals, <code>&quot; / &quot;</code>, then the ask with 2 decimals.</p>\n",
+   "hints": [
+    "<p>Inside an f-string, <code>{bid:.2f}</code> inserts <code>bid</code> with two decimal places.</p>\n",
+    "<p>The whole answer is <code>return f&quot;...&quot;</code> with three <code>{ }</code> slots. Check the spaces carefully.</p>\n"
+   ],
+   "files": {
+    "main.py": "def format_quote(symbol, bid, ask):\n    # build the text with an f-string and return it\n    ...\n"
+   },
+   "solution": {
+    "main.py": "def format_quote(symbol, bid, ask):\n    return f\"{symbol} {bid:.2f} / {ask:.2f}\"\n"
+   },
+   "readonly": [],
+   "entry": "main.py",
+   "tests": "@test('format_quote(\"ABC\", 99.5, 99.55) gives \"ABC 99.50 / 99.55\"', visible=True)\ndef _():\n    expect_equal(format_quote(\"ABC\", 99.5, 99.55), \"ABC 99.50 / 99.55\", msg='format_quote(\"ABC\", 99.5, 99.55)')\n\n@test(\"other quotes\")\ndef _():\n    expect_equal(format_quote(\"XYZ\", 7, 7.123), \"XYZ 7.00 / 7.12\", msg='format_quote(\"XYZ\", 7, 7.123)')\n    expect_equal(format_quote(\"Q\", 1234.5, 1234.75), \"Q 1234.50 / 1234.75\", msg='format_quote(\"Q\", 1234.5, 1234.75)')\n\n@test(\"returns (not prints) the text\")\ndef _():\n    expect(isinstance(format_quote(\"A\", 1, 2), str), \"format_quote should return a string.\")\n"
+  },
+  "s01-l05/ex2": {
+   "id": "s01-l05/ex2",
+   "localId": "ex2",
+   "type": "code",
+   "title": "Percent changes",
+   "concepts": [
+    "str.format_spec",
+    "str.fstring"
+   ],
+   "reviews": [
+    "func.def"
+   ],
+   "optional": false,
+   "timeout": 10,
+   "seeds": 1,
+   "solutionAfter": 3,
+   "noSolution": false,
+   "prompt": "<p>Write <code>format_pct(x)</code> where <code>x</code> is a return as a decimal, e.g. <code>0.0325</code>. Return it as a\npercentage with <strong>2 decimals and always a sign</strong>:</p>\n<table>\n<thead>\n<tr>\n<th><code>x</code></th>\n<th>result</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td><code>0.0325</code></td>\n<td><code>&quot;+3.25%&quot;</code></td>\n</tr>\n<tr>\n<td><code>-0.015</code></td>\n<td><code>&quot;-1.50%&quot;</code></td>\n</tr>\n<tr>\n<td><code>0</code></td>\n<td><code>&quot;+0.00%&quot;</code></td>\n</tr>\n</tbody>\n</table>\n",
+   "hints": [
+    "<p>Look at the table of format specs above: one spec handles &quot;percentage&quot;, another handles &quot;show\nthe sign&quot;. They can be combined.</p>\n",
+    "<p>The spec is <code>+.2%</code>: sign, then 2 decimals, then percentage.</p>\n"
+   ],
+   "files": {
+    "main.py": "def format_pct(x):\n    ...\n"
+   },
+   "solution": {
+    "main.py": "def format_pct(x):\n    return f\"{x:+.2%}\"\n"
+   },
+   "readonly": [],
+   "entry": "main.py",
+   "tests": "@test(\"0.0325 → +3.25%\", visible=True)\ndef _():\n    expect_equal(format_pct(0.0325), \"+3.25%\", msg=\"format_pct(0.0325)\")\n\n@test(\"negative and zero\")\ndef _():\n    expect_equal(format_pct(-0.015), \"-1.50%\", msg=\"format_pct(-0.015)\")\n    expect_equal(format_pct(0), \"+0.00%\", msg=\"format_pct(0)\")\n\n@test(\"large values\")\ndef _():\n    expect_equal(format_pct(1.5), \"+150.00%\", msg=\"format_pct(1.5)\")\n"
+  },
+  "s01-l05/ex3": {
+   "id": "s01-l05/ex3",
+   "localId": "ex3",
+   "type": "predict",
+   "title": "Strings and types",
+   "concepts": [
+    "str.basics",
+    "types.convert"
+   ],
+   "reviews": [],
+   "optional": false,
+   "timeout": 10,
+   "seeds": 1,
+   "solutionAfter": 3,
+   "noSolution": false,
+   "prompt": "<p>What does this print?</p>\n",
+   "hints": [
+    "<p><code>len</code> counts every character, spaces included. <code>int()</code> chops off the decimals rather than\nrounding. <code>/</code> always gives a float, and <code>type</code> prints as <code>&lt;class '...'&gt;</code>.</p>\n"
+   ],
+   "snippet": "print(\"ab\" * 3)\nprint(len(\"hello world\"))\nprint(\"7\" + \"1\", int(\"7\") + 1)\nprint(\"Python\"[0], \"Python\"[-1])\nprint(int(9.99))\nprint(type(10 / 2))\n",
+   "expected": "ababab\n11\n71 8\nP n\n9\n<class 'float'>\n"
+  },
+  "s01-l05/ex4": {
+   "id": "s01-l05/ex4",
+   "localId": "ex4",
+   "type": "fix",
+   "title": "Text plus a number",
+   "concepts": [
+    "types.convert",
+    "str.fstring"
+   ],
+   "reviews": [],
+   "optional": false,
+   "timeout": 10,
+   "seeds": 1,
+   "solutionAfter": 3,
+   "noSolution": false,
+   "prompt": "<p><code>price_label(p)</code> should return text like <code>&quot;Price: 5&quot;</code>, but it crashes with a <code>TypeError</code>. Fix\nit. (Try an f-string; then think about how you'd fix it with <code>str()</code> instead.)</p>\n",
+   "hints": [
+    "<p><code>+</code> can join two strings, or add two numbers, but not a string and a number.</p>\n",
+    "<p>Either <code>&quot;Price: &quot; + str(p)</code> or <code>f&quot;Price: {p}&quot;</code>.</p>\n"
+   ],
+   "files": {
+    "main.py": "def price_label(p):\n    return \"Price: \" + p\n\nprint(price_label(5))\nprint(price_label(99.5))\n"
+   },
+   "solution": {
+    "main.py": "def price_label(p):\n    return f\"Price: {p}\"\n\nprint(price_label(5))\nprint(price_label(99.5))\n"
+   },
+   "readonly": [],
+   "entry": "main.py",
+   "tests": "@test(\"price_label(5) is 'Price: 5'\", visible=True)\ndef _():\n    expect_equal(price_label(5), \"Price: 5\", msg=\"price_label(5)\")\n\n@test(\"works for floats too\")\ndef _():\n    expect_equal(price_label(99.5), \"Price: 99.5\", msg=\"price_label(99.5)\")\n"
+  },
+  "s01-l05/ex5": {
+   "id": "s01-l05/ex5",
+   "localId": "ex5",
+   "type": "code",
+   "title": "Describe a ticker",
+   "concepts": [
+    "str.basics",
+    "str.fstring"
+   ],
+   "reviews": [],
+   "optional": true,
+   "timeout": 10,
+   "seeds": 1,
+   "solutionAfter": 3,
+   "noSolution": false,
+   "prompt": "<p>Write <code>describe(symbol)</code> that returns, for example for <code>&quot;MSFT&quot;</code>:</p>\n<pre class=\"code-block\"><code class=\"hl\">MSFT has 4 letters, starts with M and ends with T\n</code></pre>\n",
+   "hints": [
+    "<p>You need <code>len(symbol)</code>, <code>symbol[0]</code> and <code>symbol[-1]</code> inside an f-string.</p>\n",
+    "<p>Copy the example sentence exactly and replace the varying parts with <code>{...}</code>.</p>\n"
+   ],
+   "files": {
+    "main.py": "def describe(symbol):\n    ...\n"
+   },
+   "solution": {
+    "main.py": "def describe(symbol):\n    return f\"{symbol} has {len(symbol)} letters, starts with {symbol[0]} and ends with {symbol[-1]}\"\n"
+   },
+   "readonly": [],
+   "entry": "main.py",
+   "tests": "@test(\"MSFT\")\ndef _():\n    expect_equal(describe(\"MSFT\"), \"MSFT has 4 letters, starts with M and ends with T\", msg='describe(\"MSFT\")')\n\n@test(\"other symbols\")\ndef _():\n    expect_equal(describe(\"GOOGL\"), \"GOOGL has 5 letters, starts with G and ends with L\", msg='describe(\"GOOGL\")')\n"
+  }
+ }
+}

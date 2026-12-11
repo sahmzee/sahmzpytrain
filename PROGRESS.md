@@ -24,7 +24,7 @@ _Last updated: 2026-12-11_
     playground (multi-file). Exercise cards support code/fix/plot/tests/predict/mcq/check with gated hints.
     `tools/e2e/smoke.mjs` passes 12/12 (incl. Stop in ~50 ms, figures, persistence).
     Docs: README.md (for the learner), docs/AUTHORING.md (content guide), CLAUDE.md.
-  - [ ] Part 3 — Stage 1 content: S1-L02…L12, P1 Dice Lab, checkpoint, `content/reviews/stage01.md` (≥2 cards per concept). Only S1-L01 exists so far.
+  - [ ] Part 3 — Stage 1 content: L01–L08 done and validated (37 exercises). Still to do: L09–L12, P1 Dice Lab, checkpoint, `content/reviews/stage01.md`.
 - [ ] Step 3: Stages 2–13, one at a time
 
 ## Hosting
