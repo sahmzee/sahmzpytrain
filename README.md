@@ -6,6 +6,12 @@ nothing needs installing except Python itself to start the local server.
 
 ## Start studying
 
+**Online (easiest):** open **https://sahmzee.github.io/sahmzpytrain/** in Chrome, Edge or
+Firefox. That's it. The first visit downloads about 30 MB (Python and its libraries); after
+that your browser caches it.
+
+**Offline (optional):** run it from your own computer instead:
+
 1. Install Python 3.9 or newer if you don't have it (https://www.python.org/downloads/).
    On Windows, tick "Add Python to PATH" in the installer.
 2. Get this folder onto your computer: on GitHub click **Code → Download ZIP** and unzip it,
@@ -19,11 +25,13 @@ nothing needs installing except Python itself to start the local server.
    (On macOS/Linux it may be `python3 serve.py`.) Your browser opens
    http://localhost:8765. Keep the terminal open while you study; press Ctrl+C to stop.
 
-Works offline: everything (Python, NumPy, matplotlib, pytest, the editor) is in `site/vendor/`.
+Everything (Python, NumPy, matplotlib, pytest, the editor) is in `site/vendor/`, so the local
+copy works without internet.
 
 ## Your progress
 
-Progress is saved in your browser (for the address `localhost:8765`). Use **Dashboard →
+Progress is saved in your browser, separately for each address: the website and
+`localhost:8765` each have their own progress. Use **Dashboard →
 Download backup** now and then, and **Restore backup** on a new computer or browser.
 
 ## What's in here
@@ -44,4 +52,4 @@ Download backup** now and then, and **Restore backup** on a new computer or brow
 - **"Port 8765 is busy"**: the course is already running in another terminal window.
 - **Python never says "ready"**: use a recent Chrome, Edge or Firefox, and open the page through
   `serve.py`, not by double-clicking `index.html`.
-- **Stop button is slow**: it's only instant when the page is opened through `serve.py`.
+- **Website looks out of date after an update**: reload the page once or twice (Ctrl+Shift+R).

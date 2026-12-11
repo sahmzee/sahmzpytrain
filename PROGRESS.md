@@ -27,6 +27,13 @@ _Last updated: 2026-12-11_
   - [ ] Part 3 — Stage 1 content: S1-L02…L12, P1 Dice Lab, checkpoint, `content/reviews/stage01.md` (≥2 cards per concept). Only S1-L01 exists so far.
 - [ ] Step 3: Stages 2–13, one at a time
 
+## Hosting
+- Website: GitHub Pages at https://sahmzee.github.io/sahmzpytrain/, deployed by
+  `.github/workflows/pages.yml` (publishes `site/` on every push to main).
+- Pages can't send COOP/COEP headers, so `site/coi-sw.js` (a service worker registered from
+  index.html) adds them in the browser. Tested: smoke test passes 12/12 on a header-less server under a subpath.
+- `python serve.py` still works for offline use.
+
 ## How to rebuild content
 `tools/build.sh` (needs `pip install markdown-it-py mdit-py-plugins pygments pyyaml` and Node 18+).
 

@@ -16,6 +16,22 @@
     document.documentElement.dataset.theme = t;
   } catch (e) {}
 </script>
+<script>
+  // On hosts without COOP/COEP headers (GitHub Pages), install coi-sw.js once and reload so the
+  // page becomes cross-origin isolated. Skipped when already isolated (serve.py) or unsupported.
+  if (!window.crossOriginIsolated && "serviceWorker" in navigator && window.isSecureContext) {
+    navigator.serviceWorker.register("coi-sw.js").then((reg) => {
+      const reloaded = sessionStorage.getItem("coi-reloaded");
+      if (!navigator.serviceWorker.controller && !reloaded) {
+        sessionStorage.setItem("coi-reloaded", "1");
+        const go = () => location.reload();
+        if (reg.active) go(); else (reg.installing || reg.waiting).addEventListener("statechange", (e) => { if (e.target.state === "activated") go(); });
+      }
+    }).catch((e) => console.warn("COI service worker not registered:", e));
+  } else if (window.crossOriginIsolated) {
+    sessionStorage.removeItem("coi-reloaded");
+  }
+</script>
 <script defer src="vendor/katex/katex.min.js"></script>
 <script type="module" src="js/main.js"></script>
 </head>

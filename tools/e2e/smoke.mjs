@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 // End-to-end smoke test of the real UI in headless Chromium.
-//   node tools/e2e/smoke.mjs            (starts serve.py on port 8799 itself)
+//   node tools/e2e/smoke.mjs                 (starts serve.py on port 8799 itself)
+//   node tools/e2e/smoke.mjs --url <url>     (test an already-running site, e.g. GitHub Pages)
 // Needs Playwright with Chromium installed (preinstalled in the Claude Code cloud container).
 import { createRequire } from "node:module";
 import { spawn } from "node:child_process";
@@ -11,10 +12,12 @@ const require = createRequire(import.meta.url);
 const { chromium } = require("playwright");
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 const PORT = 8799;
-const URL = `http://localhost:${PORT}/`;
+const urlArg = process.argv.indexOf("--url");
+const URL = urlArg > 0 ? process.argv[urlArg + 1].replace(/\/?$/, "/") : `http://localhost:${PORT}/`;
 
-const server = spawn("python3", [path.join(ROOT, "serve.py"), "--no-browser", "--port", String(PORT)], { stdio: "ignore" });
-await new Promise((r) => setTimeout(r, 800));
+const server = urlArg > 0 ? null
+  : spawn("python3", [path.join(ROOT, "serve.py"), "--no-browser", "--port", String(PORT)], { stdio: "ignore" });
+if (server) await new Promise((r) => setTimeout(r, 800));
 
 let failures = 0;
 const ok = (cond, msg) => { console.log(`${cond ? "✔" : "✘"} ${msg}`); if (!cond) failures++; };
@@ -28,6 +31,7 @@ try {
 
   await page.goto(URL);
   await page.waitForSelector(".hero", { timeout: 15000 });
+  await page.waitForFunction(() => crossOriginIsolated, null, { timeout: 10000 }).catch(() => {});
   ok(await page.evaluate(() => crossOriginIsolated), "page is cross-origin isolated (Stop + input() supported)");
   await page.waitForFunction(() => document.querySelector("#py-status").textContent.includes("ready"), null, { timeout: 60000 });
   ok(true, "Python worker starts");
@@ -85,7 +89,7 @@ try {
   ok(errors.length === 0, "no console errors" + (errors.length ? ": " + errors.join(" | ") : ""));
 } finally {
   await browser.close();
-  server.kill();
+  server?.kill();
 }
 console.log(failures ? `\n${failures} check(s) FAILED` : "\nAll smoke checks passed.");
 process.exit(failures ? 1 : 0);
