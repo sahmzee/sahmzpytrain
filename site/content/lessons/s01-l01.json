@@ -1,0 +1,163 @@
+{
+ "id": "s01-l01",
+ "title": "Hello, Python",
+ "stage": 1,
+ "kind": "lesson",
+ "minutes": 20,
+ "concepts": [
+  "print.basic",
+  "print.sep_end",
+  "comments",
+  "errors.syntax"
+ ],
+ "blocks": [
+  {
+   "kind": "html",
+   "html": "<h2>Welcome</h2>\n<p>This course teaches you Python by having you <strong>write</strong> Python. Every lesson is a few short\nexplanations, each followed straight away by an exercise.</p>\n<p>Each exercise has an editor and these buttons:</p>\n<ul>\n<li><strong>▶ Run</strong> (<code>Ctrl</code>+<code>Enter</code>) runs your code and shows what it prints. Run as often as you like.</li>\n<li><strong>✓ Check</strong> (<code>Shift</code>+<code>Enter</code>) runs hidden tests against your code and tells you exactly\nwhat's wrong if something is. Failing a check is normal and costs nothing.</li>\n<li><strong>💡 Hints</strong> unlock as you try: hint 1 after your first failed check, hint 2 after the\nsecond. The full solution comes last, and only if you're truly stuck.</li>\n</ul>\n<h2>Your first program</h2>\n<p>A program is a list of instructions that Python carries out <strong>top to bottom</strong>. The\ninstruction <code>print(...)</code> displays whatever is inside the brackets:</p>\n<pre class=\"code-block runnable\" data-code=\"print(&quot;Hello, world!&quot;)&#10;print(2 + 3)&#10;\"><code class=\"hl\"><span class=\"nb\">print</span><span class=\"p\">(</span><span class=\"s2\">\"Hello, world!\"</span><span class=\"p\">)</span>\n<span class=\"nb\">print</span><span class=\"p\">(</span><span class=\"mi\">2</span> <span class=\"o\">+</span> <span class=\"mi\">3</span><span class=\"p\">)</span>\n</code></pre>\n<p>Text must be wrapped in quotes (<code>&quot;…&quot;</code> or <code>'…'</code>), which makes it a <strong>string</strong>. Numbers and\ncalculations don't need quotes: Python works out <code>2 + 3</code> and prints <code>5</code>. Click <strong>▶ Run</strong> on\nthe example above to try it.</p>\n"
+  },
+  {
+   "kind": "exercise",
+   "id": "s01-l01/ex1"
+  },
+  {
+   "kind": "html",
+   "html": "<h2>Printing several things at once</h2>\n<p><code>print</code> can take several items separated by commas. It prints them on one line with a\n<strong>space</strong> between each:</p>\n<pre class=\"code-block runnable\" data-code=\"print(&quot;The answer is&quot;, 6 * 7)&#10;print(&quot;Minutes in a day:&quot;, 24 * 60)&#10;\"><code class=\"hl\"><span class=\"nb\">print</span><span class=\"p\">(</span><span class=\"s2\">\"The answer is\"</span><span class=\"p\">,</span> <span class=\"mi\">6</span> <span class=\"o\">*</span> <span class=\"mi\">7</span><span class=\"p\">)</span>\n<span class=\"nb\">print</span><span class=\"p\">(</span><span class=\"s2\">\"Minutes in a day:\"</span><span class=\"p\">,</span> <span class=\"mi\">24</span> <span class=\"o\">*</span> <span class=\"mi\">60</span><span class=\"p\">)</span>\n</code></pre>\n<p>Lines starting with <code>#</code> are <strong>comments</strong>: Python ignores them. They're notes for humans.</p>\n"
+  },
+  {
+   "kind": "exercise",
+   "id": "s01-l01/ex2"
+  },
+  {
+   "kind": "html",
+   "html": "<h2>sep and end</h2>\n<p><code>print</code> has two optional settings:</p>\n<ul>\n<li><code>sep=&quot;…&quot;</code> changes what goes <strong>between</strong> the items (default: a space).</li>\n<li><code>end=&quot;…&quot;</code> changes what goes <strong>after</strong> the last item (default: a new line, written <code>&quot;\\n&quot;</code>).</li>\n</ul>\n<pre class=\"code-block runnable\" data-code=\"print(&quot;BID&quot;, &quot;ASK&quot;, sep=&quot; | &quot;)&#10;print(&quot;no newline here...&quot;, end=&quot;&quot;)&#10;print(&quot; so this continues the same line&quot;)&#10;\"><code class=\"hl\"><span class=\"nb\">print</span><span class=\"p\">(</span><span class=\"s2\">\"BID\"</span><span class=\"p\">,</span> <span class=\"s2\">\"ASK\"</span><span class=\"p\">,</span> <span class=\"n\">sep</span><span class=\"o\">=</span><span class=\"s2\">\" | \"</span><span class=\"p\">)</span>\n<span class=\"nb\">print</span><span class=\"p\">(</span><span class=\"s2\">\"no newline here...\"</span><span class=\"p\">,</span> <span class=\"n\">end</span><span class=\"o\">=</span><span class=\"s2\">\"\"</span><span class=\"p\">)</span>\n<span class=\"nb\">print</span><span class=\"p\">(</span><span class=\"s2\">\" so this continues the same line\"</span><span class=\"p\">)</span>\n</code></pre>\n"
+  },
+  {
+   "kind": "exercise",
+   "id": "s01-l01/ex3"
+  },
+  {
+   "kind": "html",
+   "html": "<h2>Your first error message</h2>\n<p>When Python can't understand your code it stops and shows an <strong>error message</strong>. Errors aren't\nfailures; they're Python telling you exactly where it got confused. The last line names the\nproblem, and the lines above show <em>where</em> it is.</p>\n<pre class=\"code-block\"><code class=\"hl\">  File \"main.py\", line 1\n    print(\"Hello)\n          ^\nSyntaxError: unterminated string literal (detected at line 1)\n</code></pre>\n<p><code>SyntaxError</code> means &quot;this isn't valid Python&quot;. Here a string was opened with <code>&quot;</code> and never closed.</p>\n"
+  },
+  {
+   "kind": "exercise",
+   "id": "s01-l01/ex4"
+  },
+  {
+   "kind": "html",
+   "html": "<h2>Recap</h2>\n<ul>\n<li>Python runs your instructions top to bottom.</li>\n<li><code>print(a, b, c)</code> prints items separated by spaces; <code>sep=</code> and <code>end=</code> change that.</li>\n<li>Text goes in quotes; calculations don't.</li>\n<li><code>#</code> starts a comment.</li>\n<li>An error message's <strong>last line</strong> says what went wrong; the lines above say where.</li>\n</ul>\n"
+  }
+ ],
+ "exercises": {
+  "s01-l01/ex1": {
+   "id": "s01-l01/ex1",
+   "localId": "ex1",
+   "type": "code",
+   "title": "Say hello",
+   "concepts": [
+    "print.basic"
+   ],
+   "reviews": [],
+   "optional": false,
+   "timeout": 10,
+   "seeds": 1,
+   "solutionAfter": 3,
+   "noSolution": false,
+   "prompt": "<p>Write a program that prints exactly these two lines:</p>\n<pre class=\"code-block\"><code class=\"hl\">Hello, Python!\nI am learning to code.\n</code></pre>\n",
+   "hints": [
+    "<p>You need two separate <code>print(...)</code> instructions, one per line. Text goes inside quotes.</p>\n",
+    "<p>Check the exact spelling, capitals and punctuation: <code>print(&quot;Hello, Python!&quot;)</code> is the first line.</p>\n"
+   ],
+   "files": {
+    "main.py": "# Write two print(...) lines below.\n\n"
+   },
+   "solution": {
+    "main.py": "print(\"Hello, Python!\")\nprint(\"I am learning to code.\")\n"
+   },
+   "readonly": [],
+   "entry": "main.py",
+   "tests": "@test(\"prints exactly the two lines\", visible=True)\ndef _():\n    expect_output(printed(), \"Hello, Python!\\nI am learning to code.\")\n"
+  },
+  "s01-l01/ex2": {
+   "id": "s01-l01/ex2",
+   "localId": "ex2",
+   "type": "code",
+   "title": "Seconds in a week",
+   "concepts": [
+    "print.basic",
+    "comments"
+   ],
+   "reviews": [],
+   "optional": false,
+   "timeout": 10,
+   "seeds": 1,
+   "solutionAfter": 3,
+   "noSolution": false,
+   "prompt": "<p>Print one line that starts with the text <code>Seconds in a week:</code> followed by the number of\nseconds in a week. <strong>Let Python do the arithmetic</strong>: write the calculation, not the answer.</p>\n",
+   "hints": [
+    "<p><code>print</code> takes two items here, separated by a comma: the label (a string, in quotes) and the\ncalculation (no quotes).</p>\n",
+    "<p>Multiplication in Python is <code>*</code>. The calculation is <code>60 * 60 * 24 * 7</code>.</p>\n"
+   ],
+   "files": {
+    "main.py": "# 60 seconds in a minute, 60 minutes in an hour, 24 hours in a day, 7 days in a week\n\n"
+   },
+   "solution": {
+    "main.py": "# 60 seconds in a minute, 60 minutes in an hour, 24 hours in a day, 7 days in a week\nprint(\"Seconds in a week:\", 60 * 60 * 24 * 7)\n"
+   },
+   "readonly": [],
+   "entry": "main.py",
+   "tests": "@test(\"prints the label and the number\", visible=True)\ndef _():\n    expect_output(printed(), \"Seconds in a week: 604800\")\n\n@test(\"Python does the arithmetic (no typed-in answer)\")\ndef _():\n    expect(\"604800\" not in source(), \"Write the multiplication in your code instead of typing the answer.\")\n    expect(\"*\" in source(), \"Use * to multiply.\")\n"
+  },
+  "s01-l01/ex3": {
+   "id": "s01-l01/ex3",
+   "localId": "ex3",
+   "type": "predict",
+   "title": "Predict the output",
+   "concepts": [
+    "print.sep_end"
+   ],
+   "reviews": [],
+   "optional": false,
+   "timeout": 10,
+   "seeds": 1,
+   "solutionAfter": 3,
+   "noSolution": false,
+   "prompt": "<p>What exactly does this program print? Type the output into the box, one line at a time, then\npress <strong>Check</strong>.</p>\n",
+   "hints": [
+    "<p>The second line prints <code>a</code> with <strong>no</strong> newline after it, so the next print continues on the\nsame line. Within a single <code>print</code>, <code>sep</code> goes between the items.</p>\n"
+   ],
+   "snippet": "print(1, 2, 3, sep=\"-\")\nprint(\"a\", end=\"\")\nprint(\"b\", \"c\")\nprint(\"x\", \"y\", sep=\"\", end=\"!\\n\")\n",
+   "expected": "1-2-3\nab c\nxy!\n"
+  },
+  "s01-l01/ex4": {
+   "id": "s01-l01/ex4",
+   "localId": "ex4",
+   "type": "fix",
+   "title": "Fix the broken program",
+   "concepts": [
+    "errors.syntax",
+    "print.basic"
+   ],
+   "reviews": [],
+   "optional": false,
+   "timeout": 10,
+   "seeds": 1,
+   "solutionAfter": 3,
+   "noSolution": false,
+   "prompt": "<p>This program should print:</p>\n<pre class=\"code-block\"><code class=\"hl\">Market open\nPrice: 101.5\n</code></pre>\n<p>but it has <strong>two</strong> mistakes. Press <strong>Run</strong> to see the error, fix it, and repeat until it works.</p>\n",
+   "hints": [
+    "<p>Read the error's last line, then look at the line it points to. Every opening <code>&quot;</code> needs a\nclosing <code>&quot;</code>, and every <code>(</code> needs a <code>)</code>.</p>\n",
+    "<p>Line 1 is missing a closing quote; line 2 is missing a closing bracket.</p>\n"
+   ],
+   "files": {
+    "main.py": "print(\"Market open)\nprint(\"Price:\", 101.5\n"
+   },
+   "solution": {
+    "main.py": "print(\"Market open\")\nprint(\"Price:\", 101.5)\n"
+   },
+   "readonly": [],
+   "entry": "main.py",
+   "tests": "@test(\"prints both lines correctly\", visible=True)\ndef _():\n    expect_output(printed(), \"Market open\\nPrice: 101.5\")\n"
+  }
+ }
+}

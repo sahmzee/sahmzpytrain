@@ -1,0 +1,46 @@
+# Concept ids used for tagging exercises and spaced repetition.
+# id: {name: shown to the learner, stage: where it's introduced}
+concepts:
+  # ---- Stage 1
+  print.basic:          {name: "print() basics", stage: 1}
+  print.sep_end:        {name: "print's sep= and end=", stage: 1}
+  comments:             {name: "Comments", stage: 1}
+  errors.syntax:        {name: "Reading SyntaxErrors", stage: 1}
+  arith.ops:            {name: "Arithmetic operators", stage: 1}
+  arith.intdiv_mod:     {name: "Floor division // and remainder %", stage: 1}
+  arith.power:          {name: "Powers **", stage: 1}
+  arith.precedence:     {name: "Operator precedence", stage: 1}
+  float.imprecision:    {name: "Floats aren't exact (math.isclose)", stage: 1}
+  math.module:          {name: "The math module", stage: 1}
+  vars.assign:          {name: "Assignment and names", stage: 1}
+  vars.augmented:       {name: "Augmented assignment (+=, *=)", stage: 1}
+  vars.swap:            {name: "Multiple assignment and swapping", stage: 1}
+  func.def:             {name: "Defining functions", stage: 1}
+  func.return:          {name: "return", stage: 1}
+  func.params:          {name: "Parameters and arguments", stage: 1}
+  func.return_vs_print: {name: "return vs print", stage: 1}
+  str.basics:           {name: "Strings: concatenation, len, indexing", stage: 1}
+  str.fstring:          {name: "f-strings", stage: 1}
+  str.format_spec:      {name: "Format specs (:.2f, :>8, :.1%)", stage: 1}
+  types.convert:        {name: "Types and conversion (int, float, str, type)", stage: 1}
+  bool.compare:         {name: "Comparisons and chaining", stage: 1}
+  bool.logic:           {name: "and / or / not", stage: 1}
+  bool.truthiness:      {name: "Truthiness", stage: 1}
+  if.basic:             {name: "if / else", stage: 1}
+  if.elif:              {name: "elif chains and condition order", stage: 1}
+  func.defaults:        {name: "Default arguments", stage: 1}
+  func.multi_return:    {name: "Returning several values", stage: 1}
+  func.scope:           {name: "Local vs global scope", stage: 1}
+  func.compose:         {name: "Functions calling functions", stage: 1}
+  loop.while:           {name: "while loops", stage: 1}
+  loop.for_range:       {name: "for loops and range()", stage: 1}
+  loop.accumulator:     {name: "Accumulator pattern", stage: 1}
+  loop.counter:         {name: "Counter and running max patterns", stage: 1}
+  loop.break_continue:  {name: "break and continue", stage: 1}
+  loop.nested:          {name: "Nested loops", stage: 1}
+  random.basic:         {name: "random: random(), randint(), choice()", stage: 1}
+  random.seed:          {name: "Seeds and reproducibility", stage: 1}
+  prob.estimate:        {name: "Estimating probabilities by simulation", stage: 1}
+  market.price_return:  {name: "Prices and returns", stage: 1}
+  market.compound:      {name: "Compound growth", stage: 1}
+  market.bid_ask:       {name: "Bid, ask and tick size", stage: 1}
