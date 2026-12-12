@@ -1663,6 +1663,536 @@
      ]
     }
    ]
+  },
+  {
+   "n": 3,
+   "title": "Errors and debugging",
+   "goal": "Read any traceback without panic, find bugs systematically, and write code that fails loudly and clearly.",
+   "lessons": [
+    {
+     "id": "s03-l01",
+     "title": "Anatomy of a traceback",
+     "kind": "lesson",
+     "minutes": 25,
+     "concepts": [
+      "err.traceback"
+     ],
+     "exercises": [
+      {
+       "id": "s03-l01/ex1",
+       "optional": false,
+       "type": "mcq",
+       "concepts": [
+        "err.traceback"
+       ]
+      },
+      {
+       "id": "s03-l01/ex2",
+       "optional": false,
+       "type": "fix",
+       "concepts": [
+        "err.traceback",
+        "err.common"
+       ]
+      },
+      {
+       "id": "s03-l01/ex3",
+       "optional": false,
+       "type": "predict",
+       "concepts": [
+        "err.traceback",
+        "err.common"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "s03-l02",
+     "title": "The common errors",
+     "kind": "lesson",
+     "minutes": 25,
+     "concepts": [
+      "err.common"
+     ],
+     "exercises": [
+      {
+       "id": "s03-l02/ex1",
+       "optional": false,
+       "type": "fix",
+       "concepts": [
+        "err.common"
+       ]
+      },
+      {
+       "id": "s03-l02/ex2",
+       "optional": false,
+       "type": "code",
+       "concepts": [
+        "err.common",
+        "dict.basic"
+       ]
+      },
+      {
+       "id": "s03-l02/ex3",
+       "optional": false,
+       "type": "fix",
+       "concepts": [
+        "err.common",
+        "stats.mean_var",
+        "stats.median"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "s03-l03",
+     "title": "Debugging strategy",
+     "kind": "lesson",
+     "minutes": 30,
+     "concepts": [
+      "debug.strategy",
+      "debug.offbyone"
+     ],
+     "exercises": [
+      {
+       "id": "s03-l03/ex1",
+       "optional": false,
+       "type": "fix",
+       "concepts": [
+        "debug.strategy",
+        "market.drawdown",
+        "iter.for_each"
+       ]
+      },
+      {
+       "id": "s03-l03/ex2",
+       "optional": false,
+       "type": "code",
+       "concepts": [
+        "debug.strategy",
+        "list.slice"
+       ]
+      },
+      {
+       "id": "s03-l03/ex3",
+       "optional": false,
+       "type": "fix",
+       "concepts": [
+        "debug.offbyone",
+        "list.slice",
+        "iter.enumerate_zip"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "s03-l04",
+     "title": "try and except",
+     "kind": "lesson",
+     "minutes": 25,
+     "concepts": [
+      "exc.try_except"
+     ],
+     "exercises": [
+      {
+       "id": "s03-l04/ex1",
+       "optional": false,
+       "type": "code",
+       "concepts": [
+        "exc.try_except",
+        "types.convert",
+        "func.defaults"
+       ]
+      },
+      {
+       "id": "s03-l04/ex2",
+       "optional": false,
+       "type": "code",
+       "concepts": [
+        "exc.try_except",
+        "str.split_join",
+        "tuple.unpack",
+        "list.methods"
+       ]
+      },
+      {
+       "id": "s03-l04/ex3",
+       "optional": false,
+       "type": "fix",
+       "concepts": [
+        "exc.try_except",
+        "err.common"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "s03-l05",
+     "title": "Raising exceptions",
+     "kind": "lesson",
+     "minutes": 25,
+     "concepts": [
+      "exc.raise"
+     ],
+     "exercises": [
+      {
+       "id": "s03-l05/ex1",
+       "optional": false,
+       "type": "code",
+       "concepts": [
+        "exc.raise",
+        "market.bid_ask",
+        "bool.logic",
+        "dict.basic"
+       ]
+      },
+      {
+       "id": "s03-l05/ex2",
+       "optional": false,
+       "type": "code",
+       "concepts": [
+        "exc.raise",
+        "str.fstring"
+       ]
+      },
+      {
+       "id": "s03-l05/ex3",
+       "optional": false,
+       "type": "code",
+       "concepts": [
+        "exc.raise",
+        "exc.try_except",
+        "types.convert"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "s03-l06",
+     "title": "assert and invariants",
+     "kind": "lesson",
+     "minutes": 20,
+     "concepts": [
+      "exc.assert"
+     ],
+     "exercises": [
+      {
+       "id": "s03-l06/ex1",
+       "optional": false,
+       "type": "code",
+       "concepts": [
+        "exc.assert",
+        "market.position",
+        "iter.for_each"
+       ]
+      },
+      {
+       "id": "s03-l06/ex2",
+       "optional": false,
+       "type": "mcq",
+       "concepts": [
+        "exc.assert",
+        "exc.raise"
+       ]
+      },
+      {
+       "id": "s03-l06/ex3",
+       "optional": false,
+       "type": "fix",
+       "concepts": [
+        "exc.assert",
+        "err.common"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "s03-l07",
+     "title": "Classic Python traps",
+     "kind": "lesson",
+     "minutes": 25,
+     "concepts": [
+      "trap.mutable_default",
+      "trap.shadowing",
+      "trap.modify_iter",
+      "trap.float_eq"
+     ],
+     "exercises": [
+      {
+       "id": "s03-l07/ex1",
+       "optional": false,
+       "type": "predict",
+       "concepts": [
+        "trap.mutable_default"
+       ]
+      },
+      {
+       "id": "s03-l07/ex2",
+       "optional": false,
+       "type": "fix",
+       "concepts": [
+        "trap.mutable_default",
+        "func.defaults",
+        "list.methods"
+       ]
+      },
+      {
+       "id": "s03-l07/ex3",
+       "optional": false,
+       "type": "fix",
+       "concepts": [
+        "trap.shadowing"
+       ]
+      },
+      {
+       "id": "s03-l07/ex4",
+       "optional": false,
+       "type": "fix",
+       "concepts": [
+        "trap.modify_iter",
+        "list.alias"
+       ]
+      },
+      {
+       "id": "s03-l07/ex5",
+       "optional": false,
+       "type": "fix",
+       "concepts": [
+        "trap.float_eq",
+        "loop.while",
+        "float.imprecision"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "s03-l08",
+     "title": "Debug detective",
+     "kind": "lesson",
+     "minutes": 30,
+     "concepts": [
+      "debug.strategy",
+      "dict.nested"
+     ],
+     "exercises": [
+      {
+       "id": "s03-l08/ex1",
+       "optional": false,
+       "type": "fix",
+       "concepts": [
+        "debug.strategy",
+        "stats.mean_var",
+        "dict.get_count",
+        "stats.median",
+        "dict.items"
+       ]
+      },
+      {
+       "id": "s03-l08/ex2",
+       "optional": false,
+       "type": "fix",
+       "concepts": [
+        "debug.strategy",
+        "dict.nested",
+        "market.position",
+        "dict.items",
+        "sort.key"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "s03-p3",
+     "title": "Project: Trade Log Analyser",
+     "kind": "project",
+     "minutes": 50,
+     "concepts": [
+      "log.parse",
+      "market.avg_cost",
+      "market.vwap",
+      "exc.raise",
+      "exc.try_except"
+     ],
+     "exercises": [
+      {
+       "id": "s03-p3/part1",
+       "optional": false,
+       "type": "code",
+       "concepts": [
+        "log.parse",
+        "exc.raise",
+        "str.split_join",
+        "types.convert"
+       ]
+      },
+      {
+       "id": "s03-p3/part2",
+       "optional": false,
+       "type": "code",
+       "concepts": [
+        "log.parse",
+        "exc.try_except",
+        "iter.enumerate_zip",
+        "tuple.basic"
+       ]
+      },
+      {
+       "id": "s03-p3/part3",
+       "optional": false,
+       "type": "code",
+       "concepts": [
+        "market.avg_cost",
+        "dict.nested",
+        "dict.basic",
+        "market.position"
+       ]
+      },
+      {
+       "id": "s03-p3/part4",
+       "optional": false,
+       "type": "code",
+       "concepts": [
+        "market.avg_cost",
+        "dict.get_count",
+        "trap.float_eq"
+       ]
+      },
+      {
+       "id": "s03-p3/part5",
+       "optional": false,
+       "type": "code",
+       "concepts": [
+        "market.vwap",
+        "dict.get_count",
+        "dict.comp",
+        "stats.mean_var"
+       ]
+      },
+      {
+       "id": "s03-p3/part6",
+       "optional": false,
+       "type": "code",
+       "concepts": [
+        "log.parse",
+        "str.fstring",
+        "str.format_spec",
+        "sort.key"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "s03-check",
+     "title": "Checkpoint 3: errors and debugging",
+     "kind": "checkpoint",
+     "minutes": 30,
+     "concepts": [
+      "exc.try_except",
+      "exc.raise",
+      "trap.mutable_default",
+      "debug.offbyone",
+      "err.common"
+     ],
+     "exercises": [
+      {
+       "id": "s03-check/q1",
+       "optional": false,
+       "type": "predict",
+       "concepts": [
+        "err.common",
+        "exc.try_except"
+       ]
+      },
+      {
+       "id": "s03-check/q2",
+       "optional": false,
+       "type": "fix",
+       "concepts": [
+        "trap.mutable_default"
+       ]
+      },
+      {
+       "id": "s03-check/q3",
+       "optional": false,
+       "type": "code",
+       "concepts": [
+        "exc.try_except",
+        "stats.mean_var",
+        "str.split_join"
+       ]
+      },
+      {
+       "id": "s03-check/q4",
+       "optional": false,
+       "type": "code",
+       "concepts": [
+        "exc.raise",
+        "list.methods",
+        "comp.list"
+       ]
+      },
+      {
+       "id": "s03-check/q5",
+       "optional": false,
+       "type": "predict",
+       "concepts": [
+        "list.alias",
+        "list.slice",
+        "dict.basic"
+       ]
+      },
+      {
+       "id": "s03-check/q6",
+       "optional": false,
+       "type": "code",
+       "concepts": [
+        "sort.key",
+        "dict.nested",
+        "dict.get_count",
+        "tuple.unpack"
+       ]
+      },
+      {
+       "id": "s03-check/q7",
+       "optional": false,
+       "type": "code",
+       "concepts": [
+        "loop.counter",
+        "iter.enumerate_zip",
+        "loop.accumulator"
+       ]
+      },
+      {
+       "id": "s03-check/q8",
+       "optional": false,
+       "type": "fix",
+       "concepts": [
+        "debug.offbyone",
+        "list.slice"
+       ]
+      },
+      {
+       "id": "s03-check/q9",
+       "optional": false,
+       "type": "mcq",
+       "concepts": [
+        "err.traceback"
+       ]
+      },
+      {
+       "id": "s03-check/q10",
+       "optional": false,
+       "type": "code",
+       "concepts": [
+        "prob.estimate",
+        "set.basic",
+        "random.seed",
+        "dict.get_count"
+       ]
+      }
+     ]
+    }
+   ]
   }
  ],
  "concepts": {
@@ -1941,6 +2471,62 @@
   "walk.random": {
    "name": "Random walks",
    "stage": 2
+  },
+  "err.traceback": {
+   "name": "Reading a traceback",
+   "stage": 3
+  },
+  "err.common": {
+   "name": "The common exception types",
+   "stage": 3
+  },
+  "debug.strategy": {
+   "name": "Debugging strategy",
+   "stage": 3
+  },
+  "debug.offbyone": {
+   "name": "Off-by-one errors",
+   "stage": 3
+  },
+  "exc.try_except": {
+   "name": "try / except",
+   "stage": 3
+  },
+  "exc.raise": {
+   "name": "Raising exceptions",
+   "stage": 3
+  },
+  "exc.assert": {
+   "name": "assert and invariants",
+   "stage": 3
+  },
+  "trap.mutable_default": {
+   "name": "Mutable default arguments",
+   "stage": 3
+  },
+  "trap.shadowing": {
+   "name": "Shadowing built-ins",
+   "stage": 3
+  },
+  "trap.modify_iter": {
+   "name": "Changing a list while looping",
+   "stage": 3
+  },
+  "trap.float_eq": {
+   "name": "Float equality traps",
+   "stage": 3
+  },
+  "market.avg_cost": {
+   "name": "Average cost and realised PnL",
+   "stage": 3
+  },
+  "market.vwap": {
+   "name": "VWAP",
+   "stage": 3
+  },
+  "log.parse": {
+   "name": "Parsing and validating logs",
+   "stage": 3
   }
  }
 }

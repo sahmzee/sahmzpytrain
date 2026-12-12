@@ -1,0 +1,128 @@
+{
+ "id": "s03-l01",
+ "title": "Anatomy of a traceback",
+ "stage": 3,
+ "kind": "lesson",
+ "minutes": 25,
+ "concepts": [
+  "err.traceback"
+ ],
+ "blocks": [
+  {
+   "kind": "html",
+   "html": "<h2>An error message is a map</h2>\n<p>When Python crashes it prints a <strong>traceback</strong>. Read it <strong>from the bottom up</strong>:</p>\n<pre class=\"code-block\"><code class=\"hl\">Traceback (most recent call last):\n  File \"main.py\", line 9, in &lt;module&gt;\n    report(prices)\n  File \"main.py\", line 6, in report\n    return summarise(xs)\n  File \"main.py\", line 3, in summarise\n    return total / count\nZeroDivisionError: division by zero\n</code></pre>\n<ol>\n<li><strong>Last line</strong>: the exception <strong>type</strong> and <strong>message</strong>: <em>what</em> went wrong.</li>\n<li>The line just above it: <em>where</em> it happened (file, line number, the code).</li>\n<li>The lines above that: the <strong>call stack</strong>, i.e. who called whom to get there.</li>\n</ol>\n<p>The bug is usually at (or just before) the deepest line that is <em>your</em> code, but remember that the line\nshown is where Python <em>noticed</em>; the real mistake might be a bad value passed in from higher up the stack.</p>\n"
+  },
+  {
+   "kind": "exercise",
+   "id": "s03-l01/ex1"
+  },
+  {
+   "kind": "exercise",
+   "id": "s03-l01/ex2"
+  },
+  {
+   "kind": "exercise",
+   "id": "s03-l01/ex3"
+  },
+  {
+   "kind": "html",
+   "html": "<h2>Recap</h2>\n<ul>\n<li>Read tracebacks from the bottom: type and message, then the line, then the call stack.</li>\n<li>The crash line is where Python <em>noticed</em>; the cause may be a bad value from earlier.</li>\n<li>Fix one error at a time and run again.</li>\n</ul>\n"
+  }
+ ],
+ "exercises": {
+  "s03-l01/ex1": {
+   "id": "s03-l01/ex1",
+   "localId": "ex1",
+   "type": "mcq",
+   "title": "Which line is the bug on?",
+   "concepts": [
+    "err.traceback"
+   ],
+   "reviews": [],
+   "optional": false,
+   "timeout": 10,
+   "seeds": 1,
+   "solutionAfter": 3,
+   "noSolution": false,
+   "prompt": "<pre class=\"code-block\"><code class=\"hl\">Traceback (most recent call last):\n  File \"main.py\", line 12, in &lt;module&gt;\n    print(average_price(prices))\n  File \"main.py\", line 7, in average_price\n    return total / len(prices)\nZeroDivisionError: division by zero\n</code></pre>\n<p><code>prices</code> was passed in as an empty list. Where does the <strong>crash</strong> happen, and what is the real cause?</p>\n",
+   "hints": [
+    "<p>Read the bottom line first: what type of error, and on which line of which function?</p>\n"
+   ],
+   "options": [
+    {
+     "html": "<p>Line 12, because <code>print</code> is broken.</p>\n",
+     "correct": false,
+     "why": "<p><code>print</code> is fine. It's just the line that called the function that crashed.</p>\n"
+    },
+    {
+     "html": "<p>Line 7 is where it crashes; the cause is dividing by <code>len(prices)</code> when <code>prices</code> is empty.</p>\n",
+     "correct": true,
+     "why": "<p>Yes: the traceback's deepest line shows the division, and the empty list explains the zero.</p>\n"
+    },
+    {
+     "html": "<p>Line 7, because <code>total</code> was never defined.</p>\n",
+     "correct": false,
+     "why": "<p>That would be a <code>NameError</code>; this error is <code>ZeroDivisionError</code>.</p>\n"
+    },
+    {
+     "html": "<p>The traceback doesn't say.</p>\n",
+     "correct": false,
+     "why": "<p>It says exactly: the last lines name the type, the message and the line.</p>\n"
+    }
+   ],
+   "multi": false
+  },
+  "s03-l01/ex2": {
+   "id": "s03-l01/ex2",
+   "localId": "ex2",
+   "type": "fix",
+   "title": "Fix it from the traceback alone",
+   "concepts": [
+    "err.traceback",
+    "err.common"
+   ],
+   "reviews": [],
+   "optional": false,
+   "timeout": 10,
+   "seeds": 1,
+   "solutionAfter": 3,
+   "noSolution": false,
+   "prompt": "<p>Each of these three small functions has <strong>one</strong> error. <strong>Run</strong> the file: Python reports the first\none. Fix it, run again, and continue until all three work.</p>\n",
+   "hints": [
+    "<p>Read each error's last line. A <code>NameError</code> names a variable Python doesn't know; a <code>TypeError</code> says what\ncouldn't be combined; an <code>IndexError</code> says an index was out of range.</p>\n",
+    "<p>Three different fixes: a misspelt variable, converting a number to text, and counting from 0.</p>\n"
+   ],
+   "files": {
+    "main.py": "def total_cost(price, qty):\n    return price * quantity\n\ndef label(symbol, qty):\n    return symbol + \": \" + qty\n\ndef third(xs):\n    return xs[3]\n\nprint(total_cost(2.5, 4))\nprint(label(\"ABC\", 10))\nprint(third([10, 20, 30]))\n"
+   },
+   "solution": {
+    "main.py": "def total_cost(price, qty):\n    return price * qty\n\ndef label(symbol, qty):\n    return symbol + \": \" + str(qty)\n\ndef third(xs):\n    return xs[2]\n\nprint(total_cost(2.5, 4))\nprint(label(\"ABC\", 10))\nprint(third([10, 20, 30]))\n"
+   },
+   "readonly": [],
+   "entry": "main.py",
+   "tests": "@test(\"total_cost\", visible=True)\ndef _():\n    expect_close(total_cost(2.5, 4), 10.0, msg=\"total_cost(2.5, 4)\")\n\n@test(\"label\")\ndef _():\n    expect_equal(label(\"ABC\", 10), \"ABC: 10\", msg='label(\"ABC\", 10)')\n\n@test(\"third\")\ndef _():\n    expect_equal(third([10, 20, 30]), 30, msg=\"third([10, 20, 30])\")\n    expect_equal(third([1, 2, 3, 4]), 3, msg=\"third([1, 2, 3, 4])\")\n\n@test(\"the program prints the three results\")\ndef _():\n    expect_output(printed(), \"10.0\\nABC: 10\\n30\")\n"
+  },
+  "s03-l01/ex3": {
+   "id": "s03-l01/ex3",
+   "localId": "ex3",
+   "type": "predict",
+   "title": "Which error?",
+   "concepts": [
+    "err.traceback",
+    "err.common"
+   ],
+   "reviews": [],
+   "optional": false,
+   "timeout": 10,
+   "seeds": 1,
+   "solutionAfter": 3,
+   "noSolution": false,
+   "prompt": "<p>Each snippet is run safely and the <strong>name of the error type</strong> is printed. What is printed?</p>\n",
+   "hints": [
+    "<p>Match each one with what the error is about: a bad position, a missing key, a value of the right type but\nunusable content, a zero denominator, mixing types, an unknown name.</p>\n"
+   ],
+   "snippet": "def run(f):\n    try:\n        f()\n    except Exception as e:\n        print(type(e).__name__)\n\nrun(lambda: [1, 2][5])\nrun(lambda: {\"a\": 1}[\"b\"])\nrun(lambda: int(\"abc\"))\nrun(lambda: 1 / 0)\nrun(lambda: \"x\" + 1)\nrun(lambda: undefined_name)\n",
+   "expected": "IndexError\nKeyError\nValueError\nZeroDivisionError\nTypeError\nNameError\n"
+  }
+ }
+}

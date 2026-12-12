@@ -3297,6 +3297,885 @@
    "entry": "main.py",
    "tests": "@test(\"examples\")\ndef _():\n    expect_equal(went_negative([0, 1, 0, -1, 0]), True, msg=\"went_negative([0, 1, 0, -1, 0])\")\n    expect_equal(went_negative([0, 1, 2]), False, msg=\"went_negative([0, 1, 2])\")\n    expect_equal(went_negative([]), False, msg=\"went_negative([])\")\n",
    "stage": 2
+  },
+  {
+   "id": "r-s03/tb-1",
+   "localId": "tb-1",
+   "type": "mcq",
+   "title": "Where to look first",
+   "concepts": [
+    "err.traceback"
+   ],
+   "reviews": [],
+   "optional": false,
+   "timeout": 10,
+   "seeds": 1,
+   "solutionAfter": 3,
+   "noSolution": false,
+   "prompt": "<p>A traceback ends with <code>KeyError: 'EUR'</code> on line 14 of <code>convert</code>, which was called from line 30 of <code>main</code>. Where do you start?</p>\n",
+   "hints": [
+    "<p>Read from the bottom up.</p>\n"
+   ],
+   "options": [
+    {
+     "html": "<p>Line 14 of <code>convert</code>: that's where the missing key was looked up</p>\n",
+     "correct": true,
+     "why": "<p>Yes: the last lines show the deepest point, and the message shows which key was missing.</p>\n"
+    },
+    {
+     "html": "<p>Line 30 of <code>main</code>, because it's the last line you wrote</p>\n",
+     "correct": false,
+     "why": "<p>Line 30 is the caller; it may be <em>why</em> the key is wrong, but line 14 is where it surfaced.</p>\n"
+    },
+    {
+     "html": "<p>The first line, <code>Traceback (most recent call last)</code></p>\n",
+     "correct": false,
+     "why": "<p>That line is just a header.</p>\n"
+    },
+    {
+     "html": "<p>Nowhere: KeyErrors are random</p>\n",
+     "correct": false,
+     "why": "<p>Errors are deterministic and the traceback tells you precisely where.</p>\n"
+    }
+   ],
+   "multi": false,
+   "stage": 3
+  },
+  {
+   "id": "r-s03/tb-2",
+   "localId": "tb-2",
+   "type": "mcq",
+   "title": "What a traceback contains",
+   "concepts": [
+    "err.traceback"
+   ],
+   "reviews": [],
+   "optional": false,
+   "timeout": 10,
+   "seeds": 1,
+   "solutionAfter": 3,
+   "noSolution": false,
+   "prompt": "<p>Which of these does a Python traceback <strong>not</strong> tell you directly?</p>\n",
+   "hints": [
+    "<p>Look at what each line of a traceback shows.</p>\n"
+   ],
+   "options": [
+    {
+     "html": "<p>The type of the error</p>\n",
+     "correct": false,
+     "why": "<p>It's on the last line.</p>\n"
+    },
+    {
+     "html": "<p>The line number where it happened</p>\n",
+     "correct": false,
+     "why": "<p>Yes, it's shown with the code.</p>\n"
+    },
+    {
+     "html": "<p>Which functions called which</p>\n",
+     "correct": false,
+     "why": "<p>That's the call stack above the last line.</p>\n"
+    },
+    {
+     "html": "<p>The correct fix for the bug</p>\n",
+     "correct": true,
+     "why": "<p>Python can say where and what, but you have to work out the fix.</p>\n"
+    }
+   ],
+   "multi": false,
+   "stage": 3
+  },
+  {
+   "id": "r-s03/ec-1",
+   "localId": "ec-1",
+   "type": "predict",
+   "title": "Which errors?",
+   "concepts": [
+    "err.common"
+   ],
+   "reviews": [],
+   "optional": false,
+   "timeout": 10,
+   "seeds": 1,
+   "solutionAfter": 3,
+   "noSolution": false,
+   "prompt": "",
+   "hints": [
+    "<p>Think what is wrong in each: a bad string for <code>int</code>, an empty list, the wrong type for <code>len</code>, a method on <code>None</code>.</p>\n"
+   ],
+   "snippet": "def kind(f):\n    try:\n        f()\n    except Exception as e:\n        return type(e).__name__\n    return \"fine\"\n\nprint(kind(lambda: int(\"3.5\")))\nprint(kind(lambda: [][0]))\nprint(kind(lambda: len(5)))\nprint(kind(lambda: None.upper()))\n",
+   "expected": "ValueError\nIndexError\nTypeError\nAttributeError\n",
+   "stage": 3
+  },
+  {
+   "id": "r-s03/ec-2",
+   "localId": "ec-2",
+   "type": "fix",
+   "title": "None has no append",
+   "concepts": [
+    "err.common",
+    "list.methods"
+   ],
+   "reviews": [],
+   "optional": false,
+   "timeout": 10,
+   "seeds": 1,
+   "solutionAfter": 3,
+   "noSolution": false,
+   "prompt": "<p><code>add_sorted(xs, x)</code> should return a new sorted list with <code>x</code> added. It crashes with <code>AttributeError: 'NoneType' object has no attribute ...</code> when used. Fix it.</p>\n",
+   "hints": [
+    "<p><code>.sort()</code> returns... what?</p>\n",
+    "<p>Use the built-in that returns a new sorted list.</p>\n"
+   ],
+   "files": {
+    "main.py": "def add_sorted(xs, x):\n    return (xs + [x]).sort()\n"
+   },
+   "solution": {
+    "main.py": "def add_sorted(xs, x):\n    return sorted(xs + [x])\n"
+   },
+   "readonly": [],
+   "entry": "main.py",
+   "tests": "@test(\"works\")\ndef _():\n    expect_equal(add_sorted([1, 5], 3), [1, 3, 5], msg=\"add_sorted([1, 5], 3)\")\n    expect_equal(add_sorted([], 2), [2], msg=\"add_sorted([], 2)\")\n",
+   "stage": 3
+  },
+  {
+   "id": "r-s03/ds-1",
+   "localId": "ds-1",
+   "type": "mcq",
+   "title": "First debugging step",
+   "concepts": [
+    "debug.strategy"
+   ],
+   "reviews": [],
+   "optional": false,
+   "timeout": 10,
+   "seeds": 1,
+   "solutionAfter": 3,
+   "noSolution": false,
+   "prompt": "<p>A function returns a wrong answer on a big input. What should you do <strong>first</strong>?</p>\n",
+   "hints": [
+    "<p>Reproduce, then shrink.</p>\n"
+   ],
+   "options": [
+    {
+     "html": "<p>Rewrite the whole function</p>\n",
+     "correct": false,
+     "why": "<p>You'd lose the chance to learn what's actually wrong.</p>\n"
+    },
+    {
+     "html": "<p>Find the smallest input that still gives a wrong answer</p>\n",
+     "correct": true,
+     "why": "<p>Yes: small inputs can be traced by hand.</p>\n"
+    },
+    {
+     "html": "<p>Add <code>try/except</code> around it</p>\n",
+     "correct": false,
+     "why": "<p>That hides errors instead of finding them.</p>\n"
+    },
+    {
+     "html": "<p>Run it again and hope</p>\n",
+     "correct": false,
+     "why": "<p>Deterministic bugs don't go away.</p>\n"
+    }
+   ],
+   "multi": false,
+   "stage": 3
+  },
+  {
+   "id": "r-s03/ds-2",
+   "localId": "ds-2",
+   "type": "fix",
+   "title": "Average that is off",
+   "concepts": [
+    "debug.strategy",
+    "loop.accumulator"
+   ],
+   "reviews": [],
+   "optional": false,
+   "timeout": 10,
+   "seeds": 1,
+   "solutionAfter": 3,
+   "noSolution": false,
+   "prompt": "<p><code>average(xs)</code> gives wrong answers for lists with more than one item. Find the bug and fix it.</p>\n",
+   "hints": [
+    "<p>Trace it on <code>[2, 4, 6]</code> with a print inside the loop. How many times does the loop body run?</p>\n",
+    "<p>Look at the indentation of the <code>return</code>.</p>\n"
+   ],
+   "files": {
+    "main.py": "def average(xs):\n    total = 0\n    for x in xs:\n        total += x\n        return total / len(xs)\n"
+   },
+   "solution": {
+    "main.py": "def average(xs):\n    total = 0\n    for x in xs:\n        total += x\n    return total / len(xs)\n"
+   },
+   "readonly": [],
+   "entry": "main.py",
+   "tests": "@test(\"works\")\ndef _():\n    expect_close(average([2, 4, 6]), 4.0, msg=\"average([2, 4, 6])\")\n    expect_close(average([5]), 5.0, msg=\"average([5])\")\n",
+   "stage": 3
+  },
+  {
+   "id": "r-s03/ob-1",
+   "localId": "ob-1",
+   "type": "predict",
+   "title": "Counting with range",
+   "concepts": [
+    "debug.offbyone"
+   ],
+   "reviews": [],
+   "optional": false,
+   "timeout": 10,
+   "seeds": 1,
+   "solutionAfter": 3,
+   "noSolution": false,
+   "prompt": "",
+   "hints": [
+    "<p>The end of a range or slice is excluded.</p>\n"
+   ],
+   "snippet": "print(len(range(1, 10)), len(range(10)), len(range(3, 3)))\nxs = [10, 20, 30, 40]\nprint(len(xs[1:3]), xs[len(xs) - 1], xs[-len(xs)])\n",
+   "expected": "9 10 0\n2 40 10\n",
+   "stage": 3
+  },
+  {
+   "id": "r-s03/ob-2",
+   "localId": "ob-2",
+   "type": "fix",
+   "title": "Sum of the first n",
+   "concepts": [
+    "debug.offbyone",
+    "loop.for_range"
+   ],
+   "reviews": [],
+   "optional": false,
+   "timeout": 10,
+   "seeds": 1,
+   "solutionAfter": 3,
+   "noSolution": false,
+   "prompt": "<p><code>sum_first(n)</code> should return <span class=\"math inline\">1+2+\\dots+n</span>. It's off by one. Fix it.</p>\n",
+   "hints": [
+    "<p>Which numbers does <code>range(1, n)</code> produce for <code>n = 4</code>?</p>\n",
+    "<p>The stop value of <code>range</code> is excluded.</p>\n"
+   ],
+   "files": {
+    "main.py": "def sum_first(n):\n    total = 0\n    for k in range(1, n):\n        total += k\n    return total\n"
+   },
+   "solution": {
+    "main.py": "def sum_first(n):\n    total = 0\n    for k in range(1, n + 1):\n        total += k\n    return total\n"
+   },
+   "readonly": [],
+   "entry": "main.py",
+   "tests": "@test(\"works\")\ndef _():\n    expect_equal(sum_first(4), 10, msg=\"sum_first(4)\")\n    expect_equal(sum_first(1), 1, msg=\"sum_first(1)\")\n    expect_equal(sum_first(0), 0, msg=\"sum_first(0)\")\n",
+   "stage": 3
+  },
+  {
+   "id": "r-s03/te-1",
+   "localId": "te-1",
+   "type": "predict",
+   "title": "try, else, finally",
+   "concepts": [
+    "exc.try_except"
+   ],
+   "reviews": [],
+   "optional": false,
+   "timeout": 10,
+   "seeds": 1,
+   "solutionAfter": 3,
+   "noSolution": false,
+   "prompt": "",
+   "hints": [
+    "<p><code>finally</code> always runs, whichever branch returned.</p>\n"
+   ],
+   "snippet": "def f(s):\n    try:\n        n = int(s)\n    except ValueError:\n        print(\"bad\")\n        return None\n    else:\n        print(\"ok\")\n        return n\n    finally:\n        print(\"end\")\n\nprint(f(\"4\"))\nprint(f(\"x\"))\n",
+   "expected": "ok\nend\n4\nbad\nend\nNone\n",
+   "stage": 3
+  },
+  {
+   "id": "r-s03/te-2",
+   "localId": "te-2",
+   "type": "code",
+   "title": "safe_int",
+   "concepts": [
+    "exc.try_except",
+    "types.convert"
+   ],
+   "reviews": [],
+   "optional": false,
+   "timeout": 10,
+   "seeds": 1,
+   "solutionAfter": 3,
+   "noSolution": false,
+   "prompt": "<p>Write <code>safe_int(text, default=0)</code> returning <code>int(text)</code>, or <code>default</code> if the text isn't a whole number. Catch only the right error.</p>\n",
+   "hints": [
+    "<p>Put only the conversion inside <code>try</code>.</p>\n",
+    "<p><code>except ValueError:</code></p>\n"
+   ],
+   "files": {
+    "main.py": "def safe_int(text, default=0):\n    ...\n"
+   },
+   "solution": {
+    "main.py": "def safe_int(text, default=0):\n    try:\n        return int(text)\n    except ValueError:\n        return default\n"
+   },
+   "readonly": [],
+   "entry": "main.py",
+   "tests": "@test(\"works\")\ndef _():\n    expect_equal(safe_int(\"42\"), 42, msg='safe_int(\"42\")')\n    expect_equal(safe_int(\"4.2\"), 0, msg='safe_int(\"4.2\")')\n    expect_equal(safe_int(\"x\", -1), -1, msg='safe_int(\"x\", -1)')\n    expect_raises(TypeError, safe_int, None)\n",
+   "stage": 3
+  },
+  {
+   "id": "r-s03/er-1",
+   "localId": "er-1",
+   "type": "code",
+   "title": "require_positive",
+   "concepts": [
+    "exc.raise"
+   ],
+   "reviews": [],
+   "optional": false,
+   "timeout": 10,
+   "seeds": 1,
+   "solutionAfter": 3,
+   "noSolution": false,
+   "prompt": "<p>Write <code>require_positive(x)</code> that returns <code>x</code> if it's greater than 0 and otherwise raises <code>ValueError</code> with a message containing the bad value.</p>\n",
+   "hints": [
+    "<p>Check the rule, then raise inside the <code>if</code>.</p>\n",
+    "<p><code>raise ValueError(f&quot;...{x}...&quot;)</code></p>\n"
+   ],
+   "files": {
+    "main.py": "def require_positive(x):\n    ...\n"
+   },
+   "solution": {
+    "main.py": "def require_positive(x):\n    if x <= 0:\n        raise ValueError(f\"expected a positive number, got {x}\")\n    return x\n"
+   },
+   "readonly": [],
+   "entry": "main.py",
+   "tests": "@test(\"works\")\ndef _():\n    expect_equal(require_positive(3), 3, msg=\"require_positive(3)\")\n    try:\n        require_positive(-7)\n    except ValueError as e:\n        expect(\"-7\" in str(e), f\"The message {str(e)!r} should mention -7.\")\n    else:\n        fail(\"Expected ValueError for -7.\")\n    expect_raises(ValueError, require_positive, 0)\n",
+   "stage": 3
+  },
+  {
+   "id": "r-s03/er-2",
+   "localId": "er-2",
+   "type": "mcq",
+   "title": "A good message",
+   "concepts": [
+    "exc.raise"
+   ],
+   "reviews": [],
+   "optional": false,
+   "timeout": 10,
+   "seeds": 1,
+   "solutionAfter": 3,
+   "noSolution": false,
+   "prompt": "<p>Which error message is most useful for debugging?</p>\n",
+   "hints": [
+    "<p>What would you want to read at 2 a.m.?</p>\n"
+   ],
+   "options": [
+    {
+     "html": "<p><code>ValueError(&quot;bad&quot;)</code></p>\n",
+     "correct": false,
+     "why": "<p>It doesn't say what or why.</p>\n"
+    },
+    {
+     "html": "<p><code>ValueError(f&quot;qty must be a positive integer, got {qty!r}&quot;)</code></p>\n",
+     "correct": true,
+     "why": "<p>It states the rule and shows the offending value.</p>\n"
+    },
+    {
+     "html": "<p><code>ValueError()</code></p>\n",
+     "correct": false,
+     "why": "<p>No message at all.</p>\n"
+    },
+    {
+     "html": "<p><code>Exception(&quot;error&quot;)</code></p>\n",
+     "correct": false,
+     "why": "<p>Vague type and vague message.</p>\n"
+    }
+   ],
+   "multi": false,
+   "stage": 3
+  },
+  {
+   "id": "r-s03/as-1",
+   "localId": "as-1",
+   "type": "mcq",
+   "title": "assert or raise",
+   "concepts": [
+    "exc.assert",
+    "exc.raise"
+   ],
+   "reviews": [],
+   "optional": false,
+   "timeout": 10,
+   "seeds": 1,
+   "solutionAfter": 3,
+   "noSolution": false,
+   "prompt": "<p>Your function receives a list from a file that someone else produced. It must not be empty. What do you use?</p>\n",
+   "hints": [
+    "<p>Is the problem a bug in your code, or bad input from outside?</p>\n"
+   ],
+   "options": [
+    {
+     "html": "<p><code>assert</code> only</p>\n",
+     "correct": false,
+     "why": "<p>Asserts can be disabled and are for your own invariants.</p>\n"
+    },
+    {
+     "html": "<p><code>raise ValueError(...)</code></p>\n",
+     "correct": true,
+     "why": "<p>Outside data can always be wrong, so validate it with a proper exception.</p>\n"
+    },
+    {
+     "html": "<p><code>try/except</code> with <code>pass</code></p>\n",
+     "correct": false,
+     "why": "<p>That hides the problem.</p>\n"
+    },
+    {
+     "html": "<p>Nothing: files are always correct</p>\n",
+     "correct": false,
+     "why": "<p>They never are.</p>\n"
+    }
+   ],
+   "multi": false,
+   "stage": 3
+  },
+  {
+   "id": "r-s03/as-2",
+   "localId": "as-2",
+   "type": "code",
+   "title": "Probabilities sum to 1",
+   "concepts": [
+    "exc.assert"
+   ],
+   "reviews": [],
+   "optional": false,
+   "timeout": 10,
+   "seeds": 1,
+   "solutionAfter": 3,
+   "noSolution": false,
+   "prompt": "<p>Write <code>check_probs(ps)</code> that asserts the numbers sum to 1 (within 1e-9) with a helpful message, and returns <code>ps</code> unchanged.</p>\n",
+   "hints": [
+    "<p>Floats: compare with a tolerance, not <code>==</code>.</p>\n",
+    "<p><code>assert abs(sum(ps) - 1) &lt; 1e-9, message</code></p>\n"
+   ],
+   "files": {
+    "main.py": "def check_probs(ps):\n    ...\n"
+   },
+   "solution": {
+    "main.py": "def check_probs(ps):\n    assert abs(sum(ps) - 1) < 1e-9, f\"probabilities sum to {sum(ps)}, not 1\"\n    return ps\n"
+   },
+   "readonly": [],
+   "entry": "main.py",
+   "tests": "@test(\"works\")\ndef _():\n    p = [0.5, 0.25, 0.25]\n    expect(check_probs(p) is p, \"Return the same list.\")\n    expect_raises(AssertionError, check_probs, [0.5, 0.6])\n    expect_raises(AssertionError, check_probs, [])\n",
+   "stage": 3
+  },
+  {
+   "id": "r-s03/md-1",
+   "localId": "md-1",
+   "type": "predict",
+   "title": "The shared default",
+   "concepts": [
+    "trap.mutable_default"
+   ],
+   "reviews": [],
+   "optional": false,
+   "timeout": 10,
+   "seeds": 1,
+   "solutionAfter": 3,
+   "noSolution": false,
+   "prompt": "",
+   "hints": [
+    "<p>Calls without <code>bag</code> share one list.</p>\n"
+   ],
+   "snippet": "def collect(x, bag=[]):\n    bag.append(x)\n    return len(bag)\n\nprint(collect(\"a\"), collect(\"b\"), collect(\"c\", []), collect(\"d\"))\n",
+   "expected": "1 2 1 3\n",
+   "stage": 3
+  },
+  {
+   "id": "r-s03/md-2",
+   "localId": "md-2",
+   "type": "fix",
+   "title": "Fix the default",
+   "concepts": [
+    "trap.mutable_default",
+    "func.defaults"
+   ],
+   "reviews": [],
+   "optional": false,
+   "timeout": 10,
+   "seeds": 1,
+   "solutionAfter": 3,
+   "noSolution": false,
+   "prompt": "<p><code>tally(item, counts={})</code> should add one to <code>counts[item]</code> and return the dict; separate calls without <code>counts</code> should be independent. Fix the default.</p>\n",
+   "hints": [
+    "<p>The default is created once at definition time.</p>\n",
+    "<p>Use <code>None</code> and create the dict inside.</p>\n"
+   ],
+   "files": {
+    "main.py": "def tally(item, counts={}):\n    counts[item] = counts.get(item, 0) + 1\n    return counts\n"
+   },
+   "solution": {
+    "main.py": "def tally(item, counts=None):\n    if counts is None:\n        counts = {}\n    counts[item] = counts.get(item, 0) + 1\n    return counts\n"
+   },
+   "readonly": [],
+   "entry": "main.py",
+   "tests": "@test(\"independent calls\")\ndef _():\n    expect_equal(tally(\"a\"), {\"a\": 1}, msg='tally(\"a\")')\n    expect_equal(tally(\"b\"), {\"b\": 1}, msg='tally(\"b\") after tally(\"a\")')\n    d = {\"a\": 5}\n    expect_equal(tally(\"a\", d), {\"a\": 6}, msg='tally(\"a\", {\"a\": 5})')\n",
+   "stage": 3
+  },
+  {
+   "id": "r-s03/sh-1",
+   "localId": "sh-1",
+   "type": "mcq",
+   "title": "Shadowing",
+   "concepts": [
+    "trap.shadowing"
+   ],
+   "reviews": [],
+   "optional": false,
+   "timeout": 10,
+   "seeds": 1,
+   "solutionAfter": 3,
+   "noSolution": false,
+   "prompt": "<p>After <code>max = 10</code>, what does <code>max([3, 8])</code> do?</p>\n",
+   "hints": [
+    "<p>What is <code>max</code> now?</p>\n"
+   ],
+   "options": [
+    {
+     "html": "<p>Returns 8</p>\n",
+     "correct": false,
+     "why": "<p>The name <code>max</code> no longer refers to the built-in.</p>\n"
+    },
+    {
+     "html": "<p>Raises <code>TypeError: 'int' object is not callable</code></p>\n",
+     "correct": true,
+     "why": "<p>Yes: <code>max</code> is now the number 10.</p>\n"
+    },
+    {
+     "html": "<p>Returns 10</p>\n",
+     "correct": false,
+     "why": "<p>It's not that either: calling an int is an error.</p>\n"
+    },
+    {
+     "html": "<p>Nothing: the built-in is protected</p>\n",
+     "correct": false,
+     "why": "<p>Python lets you overwrite built-in names.</p>\n"
+    }
+   ],
+   "multi": false,
+   "stage": 3
+  },
+  {
+   "id": "r-s03/sh-2",
+   "localId": "sh-2",
+   "type": "fix",
+   "title": "Rename it",
+   "concepts": [
+    "trap.shadowing"
+   ],
+   "reviews": [],
+   "optional": false,
+   "timeout": 10,
+   "seeds": 1,
+   "solutionAfter": 3,
+   "noSolution": false,
+   "prompt": "<p><code>top_two(xs)</code> should return <code>(largest, second_largest)</code> of a list of positive numbers whose maximum appears once. It crashes with <code>'int' object is not callable</code>. Fix it by renaming a variable.</p>\n",
+   "hints": [
+    "<p>Which line gives a new meaning to a built-in name that is used later?</p>\n",
+    "<p>Pick a name like <code>best</code> for the variable.</p>\n"
+   ],
+   "files": {
+    "main.py": "def top_two(xs):\n    max = 0\n    for x in xs:\n        if x > max:\n            max = x\n    rest = [x for x in xs if x != max]\n    return max, max(rest)\n"
+   },
+   "solution": {
+    "main.py": "def top_two(xs):\n    best = 0\n    for x in xs:\n        if x > best:\n            best = x\n    rest = [x for x in xs if x != best]\n    return best, max(rest)\n"
+   },
+   "readonly": [],
+   "entry": "main.py",
+   "tests": "@test(\"works\")\ndef _():\n    expect_equal(top_two([3, 9, 5]), (9, 5), msg=\"top_two([3, 9, 5])\")\n    expect_equal(top_two([1, 2]), (2, 1), msg=\"top_two([1, 2])\")\n",
+   "stage": 3
+  },
+  {
+   "id": "r-s03/mi-1",
+   "localId": "mi-1",
+   "type": "predict",
+   "title": "Removing while looping",
+   "concepts": [
+    "trap.modify_iter"
+   ],
+   "reviews": [],
+   "optional": false,
+   "timeout": 10,
+   "seeds": 1,
+   "solutionAfter": 3,
+   "noSolution": false,
+   "prompt": "",
+   "hints": [
+    "<p>After the first removal the list shifts left, and the loop skips the next item.</p>\n"
+   ],
+   "snippet": "xs = [1, 2, 2, 3]\nfor x in xs:\n    if x == 2:\n        xs.remove(x)\nprint(xs)\n",
+   "expected": "[1, 2, 3]\n",
+   "stage": 3
+  },
+  {
+   "id": "r-s03/mi-2",
+   "localId": "mi-2",
+   "type": "code",
+   "title": "Remove zeros",
+   "concepts": [
+    "trap.modify_iter",
+    "comp.list"
+   ],
+   "reviews": [],
+   "optional": false,
+   "timeout": 10,
+   "seeds": 1,
+   "solutionAfter": 3,
+   "noSolution": false,
+   "prompt": "<p>Write <code>without_zeros(xs)</code> returning a new list with all zeros removed; the input must not change.</p>\n",
+   "hints": [
+    "<p>Build a new list instead of deleting from the old one.</p>\n",
+    "<p>A comprehension with an <code>if</code> does it in one line.</p>\n"
+   ],
+   "files": {
+    "main.py": "def without_zeros(xs):\n    ...\n"
+   },
+   "solution": {
+    "main.py": "def without_zeros(xs):\n    return [x for x in xs if x != 0]\n"
+   },
+   "readonly": [],
+   "entry": "main.py",
+   "tests": "@test(\"works\")\ndef _():\n    d = [0, 0, 1, 0, 2]\n    expect_equal(without_zeros(d), [1, 2], msg=\"without_zeros([0, 0, 1, 0, 2])\")\n    expect_equal(d, [0, 0, 1, 0, 2], msg=\"the input\")\n",
+   "stage": 3
+  },
+  {
+   "id": "r-s03/fe-1",
+   "localId": "fe-1",
+   "type": "predict",
+   "title": "Float equality",
+   "concepts": [
+    "trap.float_eq",
+    "float.imprecision"
+   ],
+   "reviews": [],
+   "optional": false,
+   "timeout": 10,
+   "seeds": 1,
+   "solutionAfter": 3,
+   "noSolution": false,
+   "prompt": "",
+   "hints": [
+    "<p>Floats carry tiny rounding errors.</p>\n"
+   ],
+   "snippet": "import math\nx = 0.1 + 0.2\nprint(x == 0.3, abs(x - 0.3) < 1e-9, math.isclose(x, 0.3))\nprint(0.1 * 3 == 0.3)\n",
+   "expected": "False True True\nFalse\n",
+   "stage": 3
+  },
+  {
+   "id": "r-s03/fe-2",
+   "localId": "fe-2",
+   "type": "code",
+   "title": "Close enough",
+   "concepts": [
+    "trap.float_eq"
+   ],
+   "reviews": [],
+   "optional": false,
+   "timeout": 10,
+   "seeds": 1,
+   "solutionAfter": 3,
+   "noSolution": false,
+   "prompt": "<p>Write <code>almost_equal(a, b, tol=1e-9)</code> returning <code>True</code> if <code>a</code> and <code>b</code> differ by less than <code>tol</code>.</p>\n",
+   "hints": [
+    "<p>Compare the <em>difference</em> with a tolerance.</p>\n",
+    "<p><code>abs(a - b) &lt; tol</code></p>\n"
+   ],
+   "files": {
+    "main.py": "def almost_equal(a, b, tol=1e-9):\n    ...\n"
+   },
+   "solution": {
+    "main.py": "def almost_equal(a, b, tol=1e-9):\n    return abs(a - b) < tol\n"
+   },
+   "readonly": [],
+   "entry": "main.py",
+   "tests": "@test(\"works\")\ndef _():\n    expect_equal(almost_equal(0.1 + 0.2, 0.3), True, msg=\"almost_equal(0.1 + 0.2, 0.3)\")\n    expect_equal(almost_equal(1.0, 1.1), False, msg=\"almost_equal(1.0, 1.1)\")\n    expect_equal(almost_equal(1.0, 1.05, tol=0.1), True, msg=\"almost_equal(1.0, 1.05, tol=0.1)\")\n",
+   "stage": 3
+  },
+  {
+   "id": "r-s03/ac-1",
+   "localId": "ac-1",
+   "type": "code",
+   "title": "Average cost",
+   "concepts": [
+    "market.avg_cost",
+    "market.position"
+   ],
+   "reviews": [],
+   "optional": false,
+   "timeout": 10,
+   "seeds": 1,
+   "solutionAfter": 3,
+   "noSolution": false,
+   "prompt": "<p>You hold <code>qty</code> shares at average cost <code>avg</code> and buy <code>new_qty</code> more at <code>price</code>. Write <code>new_average(qty, avg, new_qty, price)</code> returning the new average cost per share.</p>\n",
+   "hints": [
+    "<p>It's a weighted average of old cost and new price.</p>\n",
+    "<p>Total cost divided by total shares.</p>\n"
+   ],
+   "files": {
+    "main.py": "def new_average(qty, avg, new_qty, price):\n    ...\n"
+   },
+   "solution": {
+    "main.py": "def new_average(qty, avg, new_qty, price):\n    return (qty * avg + new_qty * price) / (qty + new_qty)\n"
+   },
+   "readonly": [],
+   "entry": "main.py",
+   "tests": "@test(\"works\")\ndef _():\n    expect_close(new_average(100, 99.5, 50, 101.0), 100.0, msg=\"new_average(100, 99.5, 50, 101.0)\")\n    expect_close(new_average(0, 0.0, 10, 5.0), 5.0, msg=\"new_average(0, 0.0, 10, 5.0)\")\n",
+   "stage": 3
+  },
+  {
+   "id": "r-s03/ac-2",
+   "localId": "ac-2",
+   "type": "predict",
+   "title": "Realised PnL",
+   "concepts": [
+    "market.avg_cost"
+   ],
+   "reviews": [],
+   "optional": false,
+   "timeout": 10,
+   "seeds": 1,
+   "solutionAfter": 3,
+   "noSolution": false,
+   "prompt": "",
+   "hints": [
+    "<p>A sale realises <code>(price − avg cost) × quantity</code>, and doesn't change the average cost of the rest.</p>\n"
+   ],
+   "snippet": "qty, avg = 10, 20.0\nsell_qty, sell_price = 4, 23.0\nrealised = (sell_price - avg) * sell_qty\nqty -= sell_qty\nprint(realised, qty, avg)\n",
+   "expected": "12.0 6 20.0\n",
+   "stage": 3
+  },
+  {
+   "id": "r-s03/vw-1",
+   "localId": "vw-1",
+   "type": "code",
+   "title": "VWAP of a list",
+   "concepts": [
+    "market.vwap"
+   ],
+   "reviews": [],
+   "optional": false,
+   "timeout": 10,
+   "seeds": 1,
+   "solutionAfter": 3,
+   "noSolution": false,
+   "prompt": "<p>Trades are <code>(price, qty)</code> tuples. Write <code>vwap_of(trades)</code> returning <span class=\"math inline\">\\sum p q/\\sum q</span> (assume at least one trade).</p>\n",
+   "hints": [
+    "<p>Weight each price by its quantity.</p>\n",
+    "<p>Total notional divided by total quantity.</p>\n"
+   ],
+   "files": {
+    "main.py": "def vwap_of(trades):\n    ...\n"
+   },
+   "solution": {
+    "main.py": "def vwap_of(trades):\n    value = sum(p * q for p, q in trades)\n    volume = sum(q for p, q in trades)\n    return value / volume\n"
+   },
+   "readonly": [],
+   "entry": "main.py",
+   "tests": "@test(\"works\")\ndef _():\n    expect_close(vwap_of([(10.0, 100), (20.0, 300)]), 17.5, msg=\"vwap_of([(10.0, 100), (20.0, 300)])\")\n    expect_close(vwap_of([(5.0, 1)]), 5.0, msg=\"vwap_of([(5.0, 1)])\")\n",
+   "stage": 3
+  },
+  {
+   "id": "r-s03/vw-2",
+   "localId": "vw-2",
+   "type": "mcq",
+   "title": "VWAP vs average",
+   "concepts": [
+    "market.vwap",
+    "stats.mean_var"
+   ],
+   "reviews": [],
+   "optional": false,
+   "timeout": 10,
+   "seeds": 1,
+   "solutionAfter": 3,
+   "noSolution": false,
+   "prompt": "<p>You traded 1 share at 100 and 999 shares at 110. Which is closer to the true average price you paid per share?</p>\n",
+   "hints": [
+    "<p>Weight by size.</p>\n"
+   ],
+   "options": [
+    {
+     "html": "<p>The simple average of the two prices, 105</p>\n",
+     "correct": false,
+     "why": "<p>It ignores that almost all shares were at 110.</p>\n"
+    },
+    {
+     "html": "<p>The VWAP, about 109.99</p>\n",
+     "correct": true,
+     "why": "<p>Yes: weighting by quantity reflects what you actually paid.</p>\n"
+    },
+    {
+     "html": "<p>The median trade size</p>\n",
+     "correct": false,
+     "why": "<p>That isn't a price.</p>\n"
+    },
+    {
+     "html": "<p>100, the first trade</p>\n",
+     "correct": false,
+     "why": "<p>The first trade is only 1 share.</p>\n"
+    }
+   ],
+   "multi": false,
+   "stage": 3
+  },
+  {
+   "id": "r-s03/lp-1",
+   "localId": "lp-1",
+   "type": "predict",
+   "title": "Splitting log lines",
+   "concepts": [
+    "log.parse",
+    "str.split_join"
+   ],
+   "reviews": [],
+   "optional": false,
+   "timeout": 10,
+   "seeds": 1,
+   "solutionAfter": 3,
+   "noSolution": false,
+   "prompt": "",
+   "hints": [
+    "<p><code>split()</code> with no argument collapses runs of whitespace; <code>split(&quot;,&quot;)</code> keeps empty pieces.</p>\n"
+   ],
+   "snippet": "line = \"  2026-01-05   BUY ABC 100 @ 99.50 \"\nparts = line.split()\nprint(len(parts), parts[1], parts[-1])\nprint(\"a,b,,c\".split(\",\"))\n",
+   "expected": "6 BUY 99.50\n['a', 'b', '', 'c']\n",
+   "stage": 3
+  },
+  {
+   "id": "r-s03/lp-2",
+   "localId": "lp-2",
+   "type": "code",
+   "title": "Parse or complain",
+   "concepts": [
+    "log.parse",
+    "exc.raise"
+   ],
+   "reviews": [],
+   "optional": false,
+   "timeout": 10,
+   "seeds": 1,
+   "solutionAfter": 3,
+   "noSolution": false,
+   "prompt": "<p>Write <code>parse_qty_line(line)</code> for lines like <code>&quot;BUY 100&quot;</code> returning <code>(&quot;BUY&quot;, 100)</code> and raising <code>ValueError</code> (message mentioning the line) if it doesn't have exactly two fields or the quantity isn't a positive integer.</p>\n",
+   "hints": [
+    "<p>Split, count the fields, then convert and validate the number.</p>\n",
+    "<p>Catch the <code>int</code> conversion error and raise your own, clearer one.</p>\n"
+   ],
+   "files": {
+    "main.py": "def parse_qty_line(line):\n    ...\n"
+   },
+   "solution": {
+    "main.py": "def parse_qty_line(line):\n    parts = line.split()\n    if len(parts) != 2:\n        raise ValueError(f\"expected 'SIDE QTY', got {line!r}\")\n    side, qty_text = parts\n    try:\n        qty = int(qty_text)\n    except ValueError:\n        raise ValueError(f\"bad quantity in {line!r}\") from None\n    if qty <= 0:\n        raise ValueError(f\"quantity must be positive in {line!r}\")\n    return side, qty\n"
+   },
+   "readonly": [],
+   "entry": "main.py",
+   "tests": "@test(\"works\")\ndef _():\n    expect_equal(parse_qty_line(\" BUY   100 \"), (\"BUY\", 100), msg=\"parse_qty_line(' BUY   100 ')\")\n    for bad in [\"\", \"BUY\", \"BUY 1 2\", \"BUY x\", \"BUY -3\", \"BUY 0\"]:\n        expect_raises(ValueError, parse_qty_line, bad)\n",
+   "stage": 3
   }
  ]
 }

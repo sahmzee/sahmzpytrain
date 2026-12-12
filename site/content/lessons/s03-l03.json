@@ -1,0 +1,130 @@
+{
+ "id": "s03-l03",
+ "title": "Debugging strategy",
+ "stage": 3,
+ "kind": "lesson",
+ "minutes": 30,
+ "concepts": [
+  "debug.strategy",
+  "debug.offbyone"
+ ],
+ "blocks": [
+  {
+   "kind": "html",
+   "html": "<h2>The hardest bugs don't crash</h2>\n<p>A crash is a gift: Python tells you where. The nasty bug gives a <strong>wrong answer</strong> with no error. A method:</p>\n<ol>\n<li><strong>Reproduce</strong> it reliably, with the same input every time (a fixed seed!).</li>\n<li><strong>Shrink</strong> it: find the <em>smallest</em> input that still goes wrong.</li>\n<li><strong>Hypothesise</strong>: what must be happening for that output?</li>\n<li><strong>Test the hypothesis</strong>: <code>print</code> the intermediate values, or check one step by hand.</li>\n<li><strong>Fix one thing</strong>, then re-run everything.</li>\n</ol>\n<p>Print-tracing is the most useful tool in your kit:</p>\n<pre class=\"code-block runnable\" data-code=\"total = 0&#10;for k in range(1, 4):&#10;    total += k&#10;    print(&quot;k =&quot;, k, &quot;total =&quot;, total)   # watch the values change&#10;\"><code class=\"hl\"><span class=\"n\">total</span> <span class=\"o\">=</span> <span class=\"mi\">0</span>\n<span class=\"k\">for</span> <span class=\"n\">k</span> <span class=\"ow\">in</span> <span class=\"nb\">range</span><span class=\"p\">(</span><span class=\"mi\">1</span><span class=\"p\">,</span> <span class=\"mi\">4</span><span class=\"p\">):</span>\n    <span class=\"n\">total</span> <span class=\"o\">+=</span> <span class=\"n\">k</span>\n    <span class=\"nb\">print</span><span class=\"p\">(</span><span class=\"s2\">\"k =\"</span><span class=\"p\">,</span> <span class=\"n\">k</span><span class=\"p\">,</span> <span class=\"s2\">\"total =\"</span><span class=\"p\">,</span> <span class=\"n\">total</span><span class=\"p\">)</span>   <span class=\"c1\"># watch the values change</span>\n</code></pre>\n<p><strong>Off-by-one errors</strong> are the most common wrong-answer bug: loops that run once too few or too many, slices\nand ranges that exclude the end. When something is &quot;nearly right&quot;, check the boundaries first.</p>\n"
+  },
+  {
+   "kind": "exercise",
+   "id": "s03-l03/ex1"
+  },
+  {
+   "kind": "exercise",
+   "id": "s03-l03/ex2"
+  },
+  {
+   "kind": "exercise",
+   "id": "s03-l03/ex3"
+  },
+  {
+   "kind": "html",
+   "html": "<h2>Recap</h2>\n<ul>\n<li>Reproduce → shrink → hypothesise → test → fix one thing.</li>\n<li><code>print</code> intermediate values to <em>see</em> what the code is doing.</li>\n<li>For &quot;almost right&quot; results, check the boundaries: first, last, empty, equal.</li>\n</ul>\n"
+  }
+ ],
+ "exercises": {
+  "s03-l03/ex1": {
+   "id": "s03-l03/ex1",
+   "localId": "ex1",
+   "type": "fix",
+   "title": "Wrong answer, no error",
+   "concepts": [
+    "debug.strategy",
+    "market.drawdown"
+   ],
+   "reviews": [
+    "iter.for_each"
+   ],
+   "optional": false,
+   "timeout": 10,
+   "seeds": 1,
+   "solutionAfter": 3,
+   "noSolution": false,
+   "prompt": "<p><code>max_drawdown(prices)</code> should return the largest fall from a previous peak\n(<code>[100, 120, 90, 110, 80]</code> → <code>40</code>). It runs without error but returns the wrong number. Trace it with <code>print</code>\nto find out why, then fix it.</p>\n",
+   "hints": [
+    "<p>Add <code>print(p, peak, drawdown)</code> inside the loop and run it on <code>[10, 9, 8, 7]</code>. What <em>should</em> <code>peak</code> be on each line?</p>\n",
+    "<p><code>peak</code> should be the <strong>highest</strong> price seen so far. What does <code>peak = p</code> do instead?</p>\n"
+   ],
+   "files": {
+    "main.py": "def max_drawdown(prices):\n    peak = prices[0]\n    worst = 0\n    for p in prices:\n        drawdown = peak - p\n        if drawdown > worst:\n            worst = drawdown\n        peak = p\n    return worst\n"
+   },
+   "solution": {
+    "main.py": "def max_drawdown(prices):\n    peak = prices[0]\n    worst = 0\n    for p in prices:\n        if p > peak:\n            peak = p\n        drawdown = peak - p\n        if drawdown > worst:\n            worst = drawdown\n    return worst\n"
+   },
+   "readonly": [],
+   "entry": "main.py",
+   "tests": "@test(\"the example\", visible=True)\ndef _():\n    expect_equal(max_drawdown([100, 120, 90, 110, 80]), 40, msg=\"max_drawdown([100, 120, 90, 110, 80])\")\n\n@test(\"a slow decline\")\ndef _():\n    expect_equal(max_drawdown([10, 9, 8, 7]), 3, msg=\"max_drawdown([10, 9, 8, 7])\")\n\n@test(\"rising and flat series have no drawdown\")\ndef _():\n    expect_equal(max_drawdown([1, 2, 3]), 0, msg=\"max_drawdown([1, 2, 3])\")\n    expect_equal(max_drawdown([5]), 0, msg=\"max_drawdown([5])\")\n"
+  },
+  "s03-l03/ex2": {
+   "id": "s03-l03/ex2",
+   "localId": "ex2",
+   "type": "code",
+   "title": "Shrink the failing input",
+   "concepts": [
+    "debug.strategy"
+   ],
+   "reviews": [
+    "list.slice"
+   ],
+   "optional": false,
+   "timeout": 10,
+   "seeds": 1,
+   "solutionAfter": 3,
+   "noSolution": false,
+   "prompt": "<p><code>is_sorted_buggy(xs)</code> is meant to say whether a list is in non-decreasing order, but it's wrong for some lists\n(try it in the Playground or with <code>print</code>). Write <code>minimal_failing_input()</code> returning the <strong>shortest</strong> list\nfor which it gives the wrong answer, so the bug can be reported.</p>\n",
+   "hints": [
+    "<p>Try a few lists of length 2 and 3. What kind of pair does the function get wrong?</p>\n",
+    "<p>Look at the comparison: what happens when two neighbours are <strong>equal</strong>?</p>\n"
+   ],
+   "files": {
+    "main.py": "def is_sorted_buggy(xs):\n    for a, b in zip(xs, xs[1:]):\n        if a >= b:\n            return False\n    return True\n\ndef minimal_failing_input():\n    ...\n"
+   },
+   "solution": {
+    "main.py": "def is_sorted_buggy(xs):\n    for a, b in zip(xs, xs[1:]):\n        if a >= b:\n            return False\n    return True\n\ndef minimal_failing_input():\n    return [1, 1]\n"
+   },
+   "readonly": [],
+   "entry": "main.py",
+   "tests": "def _buggy(xs):\n    for a, b in zip(xs, xs[1:]):\n        if a >= b:\n            return False\n    return True\n\ndef _correct(xs):\n    return all(a <= b for a, b in zip(xs, xs[1:]))\n\n@test(\"it is a list that really fails\", visible=True)\ndef _():\n    r = minimal_failing_input()\n    expect(isinstance(r, list), \"Return a list.\")\n    expect(_buggy(r) != _correct(r), f\"is_sorted_buggy({r}) gives the right answer here, so it isn't a failing input.\")\n\n@test(\"and it is as short as possible\")\ndef _():\n    r = minimal_failing_input()\n    expect(_buggy(r) != _correct(r), \"That list doesn't make the function fail.\")\n    expect(len(r) == 2, f\"Your failing input has {len(r)} items. Is there a shorter one that still fails?\")\n"
+  },
+  "s03-l03/ex3": {
+   "id": "s03-l03/ex3",
+   "localId": "ex3",
+   "type": "fix",
+   "title": "Off by one in a moving window",
+   "concepts": [
+    "debug.offbyone",
+    "list.slice"
+   ],
+   "reviews": [
+    "iter.enumerate_zip"
+   ],
+   "optional": false,
+   "timeout": 10,
+   "seeds": 1,
+   "solutionAfter": 3,
+   "noSolution": false,
+   "prompt": "<p><code>window_sums(xs, k)</code> should return the sum of every run of <code>k</code> consecutive items:\n<code>window_sums([1, 2, 3, 4], 2)</code> → <code>[3, 5, 7]</code>. It misses the last window. Fix it.</p>\n",
+   "hints": [
+    "<p>For 4 items and <code>k = 2</code> there are 3 windows. How many values does <code>range(len(xs) - k)</code> give?</p>\n",
+    "<p>Count the windows: <code>len(xs) - k + 1</code>.</p>\n"
+   ],
+   "files": {
+    "main.py": "def window_sums(xs, k):\n    sums = []\n    for i in range(len(xs) - k):\n        sums.append(sum(xs[i:i + k]))\n    return sums\n"
+   },
+   "solution": {
+    "main.py": "def window_sums(xs, k):\n    sums = []\n    for i in range(len(xs) - k + 1):\n        sums.append(sum(xs[i:i + k]))\n    return sums\n"
+   },
+   "readonly": [],
+   "entry": "main.py",
+   "tests": "@test(\"the example\", visible=True)\ndef _():\n    expect_equal(window_sums([1, 2, 3, 4], 2), [3, 5, 7], msg=\"window_sums([1, 2, 3, 4], 2)\")\n\n@test(\"other window sizes\")\ndef _():\n    expect_equal(window_sums([1, 2, 3, 4], 4), [10], msg=\"window_sums([1, 2, 3, 4], 4)\")\n    expect_equal(window_sums([5, 5, 5], 1), [5, 5, 5], msg=\"window_sums([5, 5, 5], 1)\")\n    expect_equal(window_sums([1, 2], 3), [], msg=\"window_sums([1, 2], 3)\")\n"
+  }
+ }
+}

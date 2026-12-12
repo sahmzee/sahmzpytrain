@@ -73,3 +73,19 @@ concepts:
   market.drawdown:      {name: "Drawdown", stage: 2}
   market.order_priority: {name: "Price-time priority", stage: 2}
   walk.random:          {name: "Random walks", stage: 2}
+
+  # ---- Stage 3
+  err.traceback:        {name: "Reading a traceback", stage: 3}
+  err.common:           {name: "The common exception types", stage: 3}
+  debug.strategy:       {name: "Debugging strategy", stage: 3}
+  debug.offbyone:       {name: "Off-by-one errors", stage: 3}
+  exc.try_except:       {name: "try / except", stage: 3}
+  exc.raise:            {name: "Raising exceptions", stage: 3}
+  exc.assert:           {name: "assert and invariants", stage: 3}
+  trap.mutable_default: {name: "Mutable default arguments", stage: 3}
+  trap.shadowing:       {name: "Shadowing built-ins", stage: 3}
+  trap.modify_iter:     {name: "Changing a list while looping", stage: 3}
+  trap.float_eq:        {name: "Float equality traps", stage: 3}
+  market.avg_cost:      {name: "Average cost and realised PnL", stage: 3}
+  market.vwap:          {name: "VWAP", stage: 3}
+  log.parse:            {name: "Parsing and validating logs", stage: 3}

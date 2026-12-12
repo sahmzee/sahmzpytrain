@@ -1,6 +1,6 @@
 # PROGRESS
 
-_Last updated: 2026-12-11 (Stage 2 done)_
+_Last updated: 2026-12-12 (Stage 3 done)_
 
 ## Decisions made with the user
 - Session length 20–30 min → lessons of 3–5 exercises.
@@ -30,11 +30,15 @@ _Last updated: 2026-12-11 (Stage 2 done)_
     Engine tweaks made while writing it: review cards are only offered once **every** concept on the
     card has been learned (`srs.buildQueue`); `build_content.py` keeps computed predict outputs when a
     snippet is unchanged; `validate.mjs` prints per-exercise timings.
-- [ ] Step 3: Stages 3–13, one at a time
+- [ ] Step 3: Stages 4–13, one at a time
   - [x] Stage 2 — Data structures (2026-12-11): L01–L12 (lists, mutation/aliasing, iterating, comprehensions,
     tuples, strings II, dicts I/II, sets, statistics from scratch, sorting with keys, choosing structures),
     P2 Random Walk Lab (6 parts incl. gambler's ruin), Checkpoint 2 (10 items), 54 review cards
     (`content/reviews/stage02.md`, ≥ 2 per concept, 27 new concepts). `tools/build.sh`: 247/247 valid.
+  - [x] Stage 3 — Errors and debugging (2026-12-12): L01–L08 (tracebacks, common errors, debugging strategy,
+    try/except, raising, assert, classic traps, debug detective), P3 Trade Log Analyser (6 parts: parse a line,
+    parse a log without crashing, average-cost positions, realised PnL, VWAP, report), Checkpoint 3 (10 items),
+    28 review cards (14 new concepts, ≥ 2 each). `tools/build.sh`: 316/316 valid.
 
 ## Hosting
 - Website: GitHub Pages at https://sahmzee.github.io/sahmzpytrain/, deployed by
@@ -52,10 +56,9 @@ _Last updated: 2026-12-11 (Stage 2 done)_
 `tools/build.sh` (needs `pip install markdown-it-py mdit-py-plugins pygments pyyaml` and Node 18+).
 
 ## Next action
-Stage 3 (Errors and debugging): write `content/stage03-*/` (stage.yaml, lessons S3-L01…, checkpoint if
-CURRICULUM.md lists one), add concepts to `content/concepts.yaml`, write `content/reviews/stage03.md`.
-Follow CURRICULUM.md and docs/AUTHORING.md; validate with `tools/build.sh`; run
-`node tools/e2e/smoke.mjs`; update this file; commit and push.
+Stage 4 (Functions and the standard library): write `content/stage04-*/` following CURRICULUM.md's Stage 4
+section, add concepts, write `content/reviews/stage04.md`. Validate with `tools/build.sh`, run
+`node tools/e2e/smoke.mjs`, update this file, commit and push.
 Recommended model: Sonnet, medium effort.
 
 ## Lessons learned while authoring
@@ -67,6 +70,10 @@ Recommended model: Sonnet, medium effort.
 
 - Every non-mcq/predict exercise needs ≥ 2 hints (the build enforces it); write both while drafting.
 - Tests that compare against statistical limits need `seeds: N` on the exercise so the validator tries several seeds.
+
+- Python 3.12+ `sum()` compensates float rounding: `sum([0.1]*10) == 1.0` is True here. Use `0.1 * 3 == 0.3` or `0.1 + 0.2` for float-noise demos.
+- Generate repetitive content (review cards, similar project parts) with a small script so definitions stay consistent; compute expected outputs by running the reference solution.
+- The validator catches wrong test data (e.g. a ranking example whose order was miscalculated): always trust and read its failures.
 
 ## Known issues / ideas
 - Capstone workspace (zip download/upload) isn't built yet: planned before Stage 13.

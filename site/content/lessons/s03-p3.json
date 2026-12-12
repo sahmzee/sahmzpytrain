@@ -1,0 +1,247 @@
+{
+ "id": "s03-p3",
+ "title": "Project: Trade Log Analyser",
+ "stage": 3,
+ "kind": "project",
+ "minutes": 50,
+ "concepts": [
+  "log.parse",
+  "market.avg_cost",
+  "market.vwap",
+  "exc.raise",
+  "exc.try_except"
+ ],
+ "blocks": [
+  {
+   "kind": "html",
+   "html": "<h2>What you'll build</h2>\n<p>You've been handed a <strong>trade log</strong>: a text file with one trade per line, like</p>\n<pre class=\"code-block\"><code class=\"hl\">2026-01-05 BUY ABC 100 @ 99.50\n</code></pre>\n<p>Real logs are messy: typos, missing fields, blank lines. Your analyser must <strong>never crash on bad data</strong>: it reports\neach bad line with a clear message and carries on with the rest. Then it computes the numbers a trader cares about.</p>\n<blockquote>\n<p>📈 <strong>Market note: average cost and PnL.</strong> If you buy 100 shares at 99.50 and 50 more at 101.00, your\n<strong>average cost</strong> is the weighted average: <span class=\"math inline\">(100\\times99.50+50\\times101.00)/150 = 100.00</span>. When you <strong>sell</strong>, you\n<em>realise</em> a profit or loss of <span class=\"math inline\">(\\text{sell price}-\\text{average cost})\\times\\text{quantity}</span>; selling doesn't change the\naverage cost of what's left. Profit on shares you still hold is <strong>unrealised</strong>.</p>\n<p>The <strong>VWAP</strong> (volume-weighted average price) of your trades is <span class=\"math inline\">\\sum p\\,q/\\sum q</span>. It tells you the typical price\nyou traded at, weighted by size.</p>\n</blockquote>\n<p>The hidden tests include hostile inputs. Each part's earlier functions are included in the starter.</p>\n"
+  },
+  {
+   "kind": "exercise",
+   "id": "s03-p3/part1"
+  },
+  {
+   "kind": "exercise",
+   "id": "s03-p3/part2"
+  },
+  {
+   "kind": "exercise",
+   "id": "s03-p3/part3"
+  },
+  {
+   "kind": "exercise",
+   "id": "s03-p3/part4"
+  },
+  {
+   "kind": "exercise",
+   "id": "s03-p3/part5"
+  },
+  {
+   "kind": "exercise",
+   "id": "s03-p3/part6"
+  },
+  {
+   "kind": "html",
+   "html": "<h2>What you built</h2>\n<p>A small but real data pipeline: <strong>parse → validate → aggregate → report</strong>, and it survives hostile input.\nEvery trading system you will ever read does these four jobs, and your market-making simulator will produce a log\nlike this one that you can analyse with this very code.</p>\n"
+  }
+ ],
+ "exercises": {
+  "s03-p3/part1": {
+   "id": "s03-p3/part1",
+   "localId": "part1",
+   "type": "code",
+   "title": "Part 1: parse one line",
+   "concepts": [
+    "log.parse",
+    "exc.raise"
+   ],
+   "reviews": [
+    "str.split_join",
+    "types.convert"
+   ],
+   "optional": false,
+   "timeout": 10,
+   "seeds": 1,
+   "solutionAfter": 5,
+   "noSolution": false,
+   "prompt": "<p>Write <code>parse_line(line)</code> for lines <code>&quot;DATE SIDE SYMBOL QTY @ PRICE&quot;</code> returning a dict with keys <code>date</code>, <code>side</code> (upper-case), <code>symbol</code> (upper-case), <code>qty</code> (int) and <code>price</code> (float). Raise <code>ValueError</code> with a <strong>clear message naming the bad part</strong> when:</p>\n<ul>\n<li>there aren't exactly six whitespace-separated fields, or the fifth isn't <code>@</code>;</li>\n<li>the date isn't <code>YYYY-MM-DD</code> (month 01–12, day 01–31);</li>\n<li>the side isn't BUY or SELL (any letter case is accepted);</li>\n<li>the symbol isn't made of letters only;</li>\n<li>the quantity isn't a positive whole number;</li>\n<li>the price isn't a positive, finite number.</li>\n</ul>\n<p>Never let any other kind of exception escape.</p>\n",
+   "hints": [
+    "<p>Split the line first, then check the pieces one at a time, raising <code>ValueError</code> with an f-string message as soon as one is wrong.</p>\n",
+    "<p>Converting with <code>int(...)</code>/<code>float(...)</code> raises its own <code>ValueError</code>; catch it and raise yours with a clearer message. <code>float('nan') &gt; 0</code> is <code>False</code>, and infinity needs its own check.</p>\n"
+   ],
+   "files": {
+    "main.py": "def parse_line(line):\n    ...\n"
+   },
+   "solution": {
+    "main.py": "def parse_line(line):\n    parts = line.split()\n    if len(parts) != 6 or parts[4] != \"@\":\n        raise ValueError(f\"expected 'DATE SIDE SYMBOL QTY @ PRICE', got {line!r}\")\n    date, side, symbol, qty_text, _, price_text = parts\n    if not (len(date) == 10 and date[4] == \"-\" and date[7] == \"-\"\n            and (date[:4] + date[5:7] + date[8:]).isdigit()\n            and 1 <= int(date[5:7]) <= 12 and 1 <= int(date[8:]) <= 31):\n        raise ValueError(f\"bad date {date!r} (expected YYYY-MM-DD)\")\n    side = side.upper()\n    if side not in (\"BUY\", \"SELL\"):\n        raise ValueError(f\"bad side {side!r} (must be BUY or SELL)\")\n    if not symbol.isalpha():\n        raise ValueError(f\"bad symbol {symbol!r}\")\n    try:\n        qty = int(qty_text)\n    except ValueError:\n        raise ValueError(f\"bad quantity {qty_text!r}\") from None\n    if qty <= 0:\n        raise ValueError(f\"quantity must be positive, got {qty}\")\n    try:\n        price = float(price_text)\n    except ValueError:\n        raise ValueError(f\"bad price {price_text!r}\") from None\n    if not (price > 0 and price != float(\"inf\")):\n        raise ValueError(f\"price must be positive and finite, got {price_text!r}\")\n    return {\"date\": date, \"side\": side, \"symbol\": symbol.upper(), \"qty\": qty, \"price\": price}\n"
+   },
+   "readonly": [],
+   "entry": "main.py",
+   "tests": "@test(\"a valid line\", visible=True)\ndef _():\n    expect_equal(parse_line(\"2026-01-05 BUY ABC 100 @ 99.50\"),\n                 {\"date\": \"2026-01-05\", \"side\": \"BUY\", \"symbol\": \"ABC\", \"qty\": 100, \"price\": 99.5},\n                 msg=\"parse_line('2026-01-05 BUY ABC 100 @ 99.50')\")\n\n@test(\"case and spacing are normalised\")\ndef _():\n    expect_equal(parse_line(\"  2026-02-01   sell  xyz  7  @  10  \"),\n                 {\"date\": \"2026-02-01\", \"side\": \"SELL\", \"symbol\": \"XYZ\", \"qty\": 7, \"price\": 10.0},\n                 msg=\"messy but valid line\")\n\n@test(\"wrong shape\")\ndef _():\n    for bad in [\"\", \"BUY\", \"2026-01-05 BUY ABC 100 99.50\", \"2026-01-05 BUY ABC 100 @ 99.50 extra\", \"2026-01-05 BUY ABC 100 # 99.50\"]:\n        expect_raises(ValueError, parse_line, bad)\n\n@test(\"bad dates\")\ndef _():\n    for bad in [\"2026-1-05 BUY ABC 1 @ 1\", \"2026-13-05 BUY ABC 1 @ 1\", \"2026-01-32 BUY ABC 1 @ 1\", \"20260105 BUY ABC 1 @ 1\", \"2026-0a-05 BUY ABC 1 @ 1\"]:\n        expect_raises(ValueError, parse_line, bad)\n\n@test(\"bad side, symbol\")\ndef _():\n    expect_raises(ValueError, parse_line, \"2026-01-05 HOLD ABC 1 @ 1\")\n    expect_raises(ValueError, parse_line, \"2026-01-05 BUY AB1 1 @ 1\")\n\n@test(\"bad quantities\")\ndef _():\n    for q in [\"0\", \"-5\", \"1.5\", \"1e2\", \"abc\"]:\n        expect_raises(ValueError, parse_line, f\"2026-01-05 BUY ABC {q} @ 1\")\n\n@test(\"bad prices\")\ndef _():\n    for p in [\"0\", \"-1\", \"abc\", \"nan\", \"inf\"]:\n        expect_raises(ValueError, parse_line, f\"2026-01-05 BUY ABC 1 @ {p}\")\n\n@test(\"messages name the problem\")\ndef _():\n    for line, needle in [(\"2026-01-05 HOLD ABC 1 @ 1\", \"HOLD\"), (\"2026-01-05 BUY ABC x7 @ 1\", \"x7\"), (\"2026-01-05 BUY ABC 1 @ -2\", \"-2\")]:\n        try:\n            parse_line(line)\n        except ValueError as e:\n            expect(needle in str(e), f\"The message {str(e)!r} should mention {needle!r}.\")\n        else:\n            fail(f\"{line!r} should raise ValueError.\")\n"
+  },
+  "s03-p3/part2": {
+   "id": "s03-p3/part2",
+   "localId": "part2",
+   "type": "code",
+   "title": "Part 2: parse a whole log",
+   "concepts": [
+    "log.parse",
+    "exc.try_except"
+   ],
+   "reviews": [
+    "iter.enumerate_zip",
+    "tuple.basic"
+   ],
+   "optional": false,
+   "timeout": 10,
+   "seeds": 1,
+   "solutionAfter": 5,
+   "noSolution": false,
+   "prompt": "<p>Write <code>parse_log(text)</code> that returns <code>(trades, errors)</code>: <code>trades</code> is the list of parsed trade dicts (in order), and <code>errors</code> is a list of <code>(line_number, message)</code> tuples for the lines that failed (line numbers start at 1). <strong>Blank lines and lines starting with <code>#</code> are skipped silently.</strong></p>\n",
+   "hints": [
+    "<p>Loop over <code>text.splitlines()</code> with <code>enumerate(..., 1)</code> to get line numbers that start at 1.</p>\n",
+    "<p>Wrap <code>parse_line(line)</code> in <code>try</code>/<code>except ValueError as e</code> and store <code>(line_no, str(e))</code>. Skip lines that are empty after <code>strip()</code> or that start with <code>#</code>.</p>\n"
+   ],
+   "files": {
+    "main.py": "def parse_line(line):\n    parts = line.split()\n    if len(parts) != 6 or parts[4] != \"@\":\n        raise ValueError(f\"expected 'DATE SIDE SYMBOL QTY @ PRICE', got {line!r}\")\n    date, side, symbol, qty_text, _, price_text = parts\n    if not (len(date) == 10 and date[4] == \"-\" and date[7] == \"-\"\n            and (date[:4] + date[5:7] + date[8:]).isdigit()\n            and 1 <= int(date[5:7]) <= 12 and 1 <= int(date[8:]) <= 31):\n        raise ValueError(f\"bad date {date!r} (expected YYYY-MM-DD)\")\n    side = side.upper()\n    if side not in (\"BUY\", \"SELL\"):\n        raise ValueError(f\"bad side {side!r} (must be BUY or SELL)\")\n    if not symbol.isalpha():\n        raise ValueError(f\"bad symbol {symbol!r}\")\n    try:\n        qty = int(qty_text)\n    except ValueError:\n        raise ValueError(f\"bad quantity {qty_text!r}\") from None\n    if qty <= 0:\n        raise ValueError(f\"quantity must be positive, got {qty}\")\n    try:\n        price = float(price_text)\n    except ValueError:\n        raise ValueError(f\"bad price {price_text!r}\") from None\n    if not (price > 0 and price != float(\"inf\")):\n        raise ValueError(f\"price must be positive and finite, got {price_text!r}\")\n    return {\"date\": date, \"side\": side, \"symbol\": symbol.upper(), \"qty\": qty, \"price\": price}\n\ndef parse_log(text):\n    ...\n"
+   },
+   "solution": {
+    "main.py": "def parse_line(line):\n    parts = line.split()\n    if len(parts) != 6 or parts[4] != \"@\":\n        raise ValueError(f\"expected 'DATE SIDE SYMBOL QTY @ PRICE', got {line!r}\")\n    date, side, symbol, qty_text, _, price_text = parts\n    if not (len(date) == 10 and date[4] == \"-\" and date[7] == \"-\"\n            and (date[:4] + date[5:7] + date[8:]).isdigit()\n            and 1 <= int(date[5:7]) <= 12 and 1 <= int(date[8:]) <= 31):\n        raise ValueError(f\"bad date {date!r} (expected YYYY-MM-DD)\")\n    side = side.upper()\n    if side not in (\"BUY\", \"SELL\"):\n        raise ValueError(f\"bad side {side!r} (must be BUY or SELL)\")\n    if not symbol.isalpha():\n        raise ValueError(f\"bad symbol {symbol!r}\")\n    try:\n        qty = int(qty_text)\n    except ValueError:\n        raise ValueError(f\"bad quantity {qty_text!r}\") from None\n    if qty <= 0:\n        raise ValueError(f\"quantity must be positive, got {qty}\")\n    try:\n        price = float(price_text)\n    except ValueError:\n        raise ValueError(f\"bad price {price_text!r}\") from None\n    if not (price > 0 and price != float(\"inf\")):\n        raise ValueError(f\"price must be positive and finite, got {price_text!r}\")\n    return {\"date\": date, \"side\": side, \"symbol\": symbol.upper(), \"qty\": qty, \"price\": price}\n\ndef parse_log(text):\n    trades, errors = [], []\n    for line_no, line in enumerate(text.splitlines(), 1):\n        if line.strip() == \"\" or line.strip().startswith(\"#\"):\n            continue\n        try:\n            trades.append(parse_line(line))\n        except ValueError as e:\n            errors.append((line_no, str(e)))\n    return trades, errors\n"
+   },
+   "readonly": [],
+   "entry": "main.py",
+   "tests": "LOG = \"\"\"# my trades\n2026-01-05 BUY ABC 100 @ 99.50\n\n2026-01-06 BUY ABC x @ 101\n  # indented comment\n2026-01-07 SELL ABC 60 @ 102.00\ngarbage line here\n\"\"\"\n\n@test(\"good and bad lines\", visible=True)\ndef _():\n    trades, errors = parse_log(LOG)\n    expect_equal([t[\"date\"] for t in trades], [\"2026-01-05\", \"2026-01-07\"], msg=\"dates of the good trades\")\n    expect_equal([n for n, m in errors], [4, 7], msg=\"line numbers of the bad lines\")\n    expect(all(isinstance(m, str) and m for n, m in errors), \"Each error needs a non-empty message string.\")\n\n@test(\"empty and all-bad logs\")\ndef _():\n    expect_equal(parse_log(\"\"), ([], []), msg=\"parse_log('')\")\n    trades, errors = parse_log(\"a\\nb\\nc\")\n    expect_equal(trades, [], msg=\"trades\")\n    expect_equal([n for n, m in errors], [1, 2, 3], msg=\"error line numbers\")\n\n@test(\"never crashes\")\ndef _():\n    nasty = \"\\x00\\n\\t\\n  \\n2026-01-05 BUY ABC 1 @ 1\\r\\n\" + \"9\" * 500 + \"\\n@ @ @ @ @ @\"\n    trades, errors = parse_log(nasty)\n    expect_equal(len(trades), 1, msg=\"the one good line is still found\")\n"
+  },
+  "s03-p3/part3": {
+   "id": "s03-p3/part3",
+   "localId": "part3",
+   "type": "code",
+   "title": "Part 3: positions and average cost",
+   "concepts": [
+    "market.avg_cost",
+    "dict.nested"
+   ],
+   "reviews": [
+    "dict.basic",
+    "market.position"
+   ],
+   "optional": false,
+   "timeout": 10,
+   "seeds": 1,
+   "solutionAfter": 5,
+   "noSolution": false,
+   "prompt": "<p>Write <code>positions(trades)</code> returning <code>{symbol: {&quot;qty&quot;: quantity held, &quot;avg_cost&quot;: average cost per share}}</code> using the <strong>average-cost method</strong>: a BUY of <code>q</code> at price <code>p</code> gives new average <code>(old_qty*old_avg + q*p) / (old_qty + q)</code>; a SELL reduces <code>qty</code> and leaves <code>avg_cost</code> unchanged (set it to <code>0.0</code> when the position reaches 0). Selling more than you hold is invalid: raise <code>ValueError</code> whose message contains the symbol.</p>\n",
+   "hints": [
+    "<p>Keep a dict of dicts. Use <code>setdefault</code> (or an <code>if symbol not in book</code>) to start each symbol at <code>{&quot;qty&quot;: 0, &quot;avg_cost&quot;: 0.0}</code>.</p>\n",
+    "<p>For a BUY the new average is the total cost of old plus new shares divided by the new quantity. Check the oversell condition <strong>before</strong> reducing the quantity.</p>\n"
+   ],
+   "files": {
+    "main.py": "def parse_line(line):\n    parts = line.split()\n    if len(parts) != 6 or parts[4] != \"@\":\n        raise ValueError(f\"expected 'DATE SIDE SYMBOL QTY @ PRICE', got {line!r}\")\n    date, side, symbol, qty_text, _, price_text = parts\n    if not (len(date) == 10 and date[4] == \"-\" and date[7] == \"-\"\n            and (date[:4] + date[5:7] + date[8:]).isdigit()\n            and 1 <= int(date[5:7]) <= 12 and 1 <= int(date[8:]) <= 31):\n        raise ValueError(f\"bad date {date!r} (expected YYYY-MM-DD)\")\n    side = side.upper()\n    if side not in (\"BUY\", \"SELL\"):\n        raise ValueError(f\"bad side {side!r} (must be BUY or SELL)\")\n    if not symbol.isalpha():\n        raise ValueError(f\"bad symbol {symbol!r}\")\n    try:\n        qty = int(qty_text)\n    except ValueError:\n        raise ValueError(f\"bad quantity {qty_text!r}\") from None\n    if qty <= 0:\n        raise ValueError(f\"quantity must be positive, got {qty}\")\n    try:\n        price = float(price_text)\n    except ValueError:\n        raise ValueError(f\"bad price {price_text!r}\") from None\n    if not (price > 0 and price != float(\"inf\")):\n        raise ValueError(f\"price must be positive and finite, got {price_text!r}\")\n    return {\"date\": date, \"side\": side, \"symbol\": symbol.upper(), \"qty\": qty, \"price\": price}\n\ndef parse_log(text):\n    trades, errors = [], []\n    for line_no, line in enumerate(text.splitlines(), 1):\n        if line.strip() == \"\" or line.strip().startswith(\"#\"):\n            continue\n        try:\n            trades.append(parse_line(line))\n        except ValueError as e:\n            errors.append((line_no, str(e)))\n    return trades, errors\n\ndef positions(trades):\n    ...\n"
+   },
+   "solution": {
+    "main.py": "def parse_line(line):\n    parts = line.split()\n    if len(parts) != 6 or parts[4] != \"@\":\n        raise ValueError(f\"expected 'DATE SIDE SYMBOL QTY @ PRICE', got {line!r}\")\n    date, side, symbol, qty_text, _, price_text = parts\n    if not (len(date) == 10 and date[4] == \"-\" and date[7] == \"-\"\n            and (date[:4] + date[5:7] + date[8:]).isdigit()\n            and 1 <= int(date[5:7]) <= 12 and 1 <= int(date[8:]) <= 31):\n        raise ValueError(f\"bad date {date!r} (expected YYYY-MM-DD)\")\n    side = side.upper()\n    if side not in (\"BUY\", \"SELL\"):\n        raise ValueError(f\"bad side {side!r} (must be BUY or SELL)\")\n    if not symbol.isalpha():\n        raise ValueError(f\"bad symbol {symbol!r}\")\n    try:\n        qty = int(qty_text)\n    except ValueError:\n        raise ValueError(f\"bad quantity {qty_text!r}\") from None\n    if qty <= 0:\n        raise ValueError(f\"quantity must be positive, got {qty}\")\n    try:\n        price = float(price_text)\n    except ValueError:\n        raise ValueError(f\"bad price {price_text!r}\") from None\n    if not (price > 0 and price != float(\"inf\")):\n        raise ValueError(f\"price must be positive and finite, got {price_text!r}\")\n    return {\"date\": date, \"side\": side, \"symbol\": symbol.upper(), \"qty\": qty, \"price\": price}\n\ndef parse_log(text):\n    trades, errors = [], []\n    for line_no, line in enumerate(text.splitlines(), 1):\n        if line.strip() == \"\" or line.strip().startswith(\"#\"):\n            continue\n        try:\n            trades.append(parse_line(line))\n        except ValueError as e:\n            errors.append((line_no, str(e)))\n    return trades, errors\n\ndef positions(trades):\n    book = {}\n    for t in trades:\n        p = book.setdefault(t[\"symbol\"], {\"qty\": 0, \"avg_cost\": 0.0})\n        if t[\"side\"] == \"BUY\":\n            new_qty = p[\"qty\"] + t[\"qty\"]\n            p[\"avg_cost\"] = (p[\"qty\"] * p[\"avg_cost\"] + t[\"qty\"] * t[\"price\"]) / new_qty\n            p[\"qty\"] = new_qty\n        else:\n            if t[\"qty\"] > p[\"qty\"]:\n                raise ValueError(f\"cannot sell {t['qty']} {t['symbol']}: only {p['qty']} held\")\n            p[\"qty\"] -= t[\"qty\"]\n            if p[\"qty\"] == 0:\n                p[\"avg_cost\"] = 0.0\n    return book\n"
+   },
+   "readonly": [],
+   "entry": "main.py",
+   "tests": "def T(side, sym, qty, price):\n    return {\"date\": \"2026-01-01\", \"side\": side, \"symbol\": sym, \"qty\": qty, \"price\": price}\n\n@test(\"average cost after two buys\", visible=True)\ndef _():\n    p = positions([T(\"BUY\", \"ABC\", 100, 99.5), T(\"BUY\", \"ABC\", 50, 101.0)])\n    expect_equal(p[\"ABC\"][\"qty\"], 150, msg=\"qty\")\n    expect_close(p[\"ABC\"][\"avg_cost\"], 100.0, msg=\"avg_cost\")\n\n@test(\"a sell reduces quantity but keeps the average cost\")\ndef _():\n    p = positions([T(\"BUY\", \"ABC\", 100, 10.0), T(\"SELL\", \"ABC\", 40, 12.0)])\n    expect_equal(p[\"ABC\"][\"qty\"], 60, msg=\"qty\")\n    expect_close(p[\"ABC\"][\"avg_cost\"], 10.0, msg=\"avg_cost\")\n\n@test(\"several symbols, and back to flat\")\ndef _():\n    p = positions([T(\"BUY\", \"A\", 10, 5.0), T(\"BUY\", \"B\", 3, 7.0), T(\"SELL\", \"A\", 10, 6.0)])\n    expect_equal(sorted(p), [\"A\", \"B\"], msg=\"symbols\")\n    expect_equal(p[\"A\"], {\"qty\": 0, \"avg_cost\": 0.0}, msg=\"a flat position\")\n    expect_close(p[\"B\"][\"avg_cost\"], 7.0, msg=\"B avg_cost\")\n\n@test(\"a buy after being flat starts afresh\")\ndef _():\n    p = positions([T(\"BUY\", \"A\", 10, 5.0), T(\"SELL\", \"A\", 10, 6.0), T(\"BUY\", \"A\", 5, 8.0)])\n    expect_close(p[\"A\"][\"avg_cost\"], 8.0, msg=\"avg_cost after re-entering\")\n\n@test(\"overselling is an error that names the symbol\")\ndef _():\n    try:\n        positions([T(\"BUY\", \"ABC\", 5, 1.0), T(\"SELL\", \"ABC\", 6, 1.0)])\n    except ValueError as e:\n        expect(\"ABC\" in str(e), f\"The message {str(e)!r} should mention the symbol.\")\n    else:\n        fail(\"Selling more than you hold should raise ValueError.\")\n    expect_raises(ValueError, positions, [T(\"SELL\", \"ZZZ\", 1, 1.0)])\n"
+  },
+  "s03-p3/part4": {
+   "id": "s03-p3/part4",
+   "localId": "part4",
+   "type": "code",
+   "title": "Part 4: realised PnL",
+   "concepts": [
+    "market.avg_cost"
+   ],
+   "reviews": [
+    "dict.get_count",
+    "trap.float_eq"
+   ],
+   "optional": false,
+   "timeout": 10,
+   "seeds": 1,
+   "solutionAfter": 5,
+   "noSolution": false,
+   "prompt": "<p>Write <code>realised_pnl(trades)</code> returning <code>{symbol: realised profit or loss}</code> (a float for every symbol that appears), using the same average-cost bookkeeping: each SELL realises <code>(price - avg_cost) * qty</code>. Raise <code>ValueError</code> for overselling as before.</p>\n",
+   "hints": [
+    "<p>It's the same bookkeeping as <code>positions</code>: update the average cost on buys; on sells, add <code>(price - avg_cost) * qty</code> to that symbol's total first.</p>\n",
+    "<p>Compute the profit <strong>before</strong> reducing the quantity or resetting the average cost.</p>\n"
+   ],
+   "files": {
+    "main.py": "def parse_line(line):\n    parts = line.split()\n    if len(parts) != 6 or parts[4] != \"@\":\n        raise ValueError(f\"expected 'DATE SIDE SYMBOL QTY @ PRICE', got {line!r}\")\n    date, side, symbol, qty_text, _, price_text = parts\n    if not (len(date) == 10 and date[4] == \"-\" and date[7] == \"-\"\n            and (date[:4] + date[5:7] + date[8:]).isdigit()\n            and 1 <= int(date[5:7]) <= 12 and 1 <= int(date[8:]) <= 31):\n        raise ValueError(f\"bad date {date!r} (expected YYYY-MM-DD)\")\n    side = side.upper()\n    if side not in (\"BUY\", \"SELL\"):\n        raise ValueError(f\"bad side {side!r} (must be BUY or SELL)\")\n    if not symbol.isalpha():\n        raise ValueError(f\"bad symbol {symbol!r}\")\n    try:\n        qty = int(qty_text)\n    except ValueError:\n        raise ValueError(f\"bad quantity {qty_text!r}\") from None\n    if qty <= 0:\n        raise ValueError(f\"quantity must be positive, got {qty}\")\n    try:\n        price = float(price_text)\n    except ValueError:\n        raise ValueError(f\"bad price {price_text!r}\") from None\n    if not (price > 0 and price != float(\"inf\")):\n        raise ValueError(f\"price must be positive and finite, got {price_text!r}\")\n    return {\"date\": date, \"side\": side, \"symbol\": symbol.upper(), \"qty\": qty, \"price\": price}\n\ndef parse_log(text):\n    trades, errors = [], []\n    for line_no, line in enumerate(text.splitlines(), 1):\n        if line.strip() == \"\" or line.strip().startswith(\"#\"):\n            continue\n        try:\n            trades.append(parse_line(line))\n        except ValueError as e:\n            errors.append((line_no, str(e)))\n    return trades, errors\n\ndef positions(trades):\n    book = {}\n    for t in trades:\n        p = book.setdefault(t[\"symbol\"], {\"qty\": 0, \"avg_cost\": 0.0})\n        if t[\"side\"] == \"BUY\":\n            new_qty = p[\"qty\"] + t[\"qty\"]\n            p[\"avg_cost\"] = (p[\"qty\"] * p[\"avg_cost\"] + t[\"qty\"] * t[\"price\"]) / new_qty\n            p[\"qty\"] = new_qty\n        else:\n            if t[\"qty\"] > p[\"qty\"]:\n                raise ValueError(f\"cannot sell {t['qty']} {t['symbol']}: only {p['qty']} held\")\n            p[\"qty\"] -= t[\"qty\"]\n            if p[\"qty\"] == 0:\n                p[\"avg_cost\"] = 0.0\n    return book\n\ndef realised_pnl(trades):\n    ...\n"
+   },
+   "solution": {
+    "main.py": "def parse_line(line):\n    parts = line.split()\n    if len(parts) != 6 or parts[4] != \"@\":\n        raise ValueError(f\"expected 'DATE SIDE SYMBOL QTY @ PRICE', got {line!r}\")\n    date, side, symbol, qty_text, _, price_text = parts\n    if not (len(date) == 10 and date[4] == \"-\" and date[7] == \"-\"\n            and (date[:4] + date[5:7] + date[8:]).isdigit()\n            and 1 <= int(date[5:7]) <= 12 and 1 <= int(date[8:]) <= 31):\n        raise ValueError(f\"bad date {date!r} (expected YYYY-MM-DD)\")\n    side = side.upper()\n    if side not in (\"BUY\", \"SELL\"):\n        raise ValueError(f\"bad side {side!r} (must be BUY or SELL)\")\n    if not symbol.isalpha():\n        raise ValueError(f\"bad symbol {symbol!r}\")\n    try:\n        qty = int(qty_text)\n    except ValueError:\n        raise ValueError(f\"bad quantity {qty_text!r}\") from None\n    if qty <= 0:\n        raise ValueError(f\"quantity must be positive, got {qty}\")\n    try:\n        price = float(price_text)\n    except ValueError:\n        raise ValueError(f\"bad price {price_text!r}\") from None\n    if not (price > 0 and price != float(\"inf\")):\n        raise ValueError(f\"price must be positive and finite, got {price_text!r}\")\n    return {\"date\": date, \"side\": side, \"symbol\": symbol.upper(), \"qty\": qty, \"price\": price}\n\ndef parse_log(text):\n    trades, errors = [], []\n    for line_no, line in enumerate(text.splitlines(), 1):\n        if line.strip() == \"\" or line.strip().startswith(\"#\"):\n            continue\n        try:\n            trades.append(parse_line(line))\n        except ValueError as e:\n            errors.append((line_no, str(e)))\n    return trades, errors\n\ndef positions(trades):\n    book = {}\n    for t in trades:\n        p = book.setdefault(t[\"symbol\"], {\"qty\": 0, \"avg_cost\": 0.0})\n        if t[\"side\"] == \"BUY\":\n            new_qty = p[\"qty\"] + t[\"qty\"]\n            p[\"avg_cost\"] = (p[\"qty\"] * p[\"avg_cost\"] + t[\"qty\"] * t[\"price\"]) / new_qty\n            p[\"qty\"] = new_qty\n        else:\n            if t[\"qty\"] > p[\"qty\"]:\n                raise ValueError(f\"cannot sell {t['qty']} {t['symbol']}: only {p['qty']} held\")\n            p[\"qty\"] -= t[\"qty\"]\n            if p[\"qty\"] == 0:\n                p[\"avg_cost\"] = 0.0\n    return book\n\ndef realised_pnl(trades):\n    book = {}\n    pnl = {}\n    for t in trades:\n        sym = t[\"symbol\"]\n        p = book.setdefault(sym, {\"qty\": 0, \"avg_cost\": 0.0})\n        pnl.setdefault(sym, 0.0)\n        if t[\"side\"] == \"BUY\":\n            new_qty = p[\"qty\"] + t[\"qty\"]\n            p[\"avg_cost\"] = (p[\"qty\"] * p[\"avg_cost\"] + t[\"qty\"] * t[\"price\"]) / new_qty\n            p[\"qty\"] = new_qty\n        else:\n            if t[\"qty\"] > p[\"qty\"]:\n                raise ValueError(f\"cannot sell {t['qty']} {sym}: only {p['qty']} held\")\n            pnl[sym] += (t[\"price\"] - p[\"avg_cost\"]) * t[\"qty\"]\n            p[\"qty\"] -= t[\"qty\"]\n            if p[\"qty\"] == 0:\n                p[\"avg_cost\"] = 0.0\n    return pnl\n"
+   },
+   "readonly": [],
+   "entry": "main.py",
+   "tests": "def T(side, sym, qty, price):\n    return {\"date\": \"2026-01-01\", \"side\": side, \"symbol\": sym, \"qty\": qty, \"price\": price}\n\n@test(\"the worked example\", visible=True)\ndef _():\n    trades = [T(\"BUY\", \"ABC\", 100, 99.5), T(\"BUY\", \"ABC\", 50, 101.0), T(\"SELL\", \"ABC\", 60, 102.0)]\n    expect_close(realised_pnl(trades)[\"ABC\"], 120.0, msg=\"realised PnL (avg cost 100.00, sold 60 at 102)\")\n\n@test(\"losses are negative; buys alone realise nothing\")\ndef _():\n    r = realised_pnl([T(\"BUY\", \"A\", 10, 10.0), T(\"SELL\", \"A\", 4, 8.0), T(\"BUY\", \"B\", 5, 3.0)])\n    expect_close(r[\"A\"], -8.0, msg=\"loss on A\")\n    expect_close(r[\"B\"], 0.0, msg=\"B has no sales\")\n\n@test(\"average cost carries across partial sales and new buys\")\ndef _():\n    r = realised_pnl([T(\"BUY\", \"A\", 10, 10.0), T(\"SELL\", \"A\", 5, 12.0), T(\"BUY\", \"A\", 5, 14.0), T(\"SELL\", \"A\", 10, 13.0)])\n    # after first sale: 5 @ 10; buy 5 @ 14 -> avg 12; sell 10 @ 13 -> +10\n    expect_close(r[\"A\"], 10.0 + 10.0, msg=\"realised PnL for A\")\n\n@test(\"overselling is still an error\")\ndef _():\n    expect_raises(ValueError, realised_pnl, [T(\"SELL\", \"A\", 1, 1.0)])\n"
+  },
+  "s03-p3/part5": {
+   "id": "s03-p3/part5",
+   "localId": "part5",
+   "type": "code",
+   "title": "Part 5: VWAP",
+   "concepts": [
+    "market.vwap",
+    "dict.get_count"
+   ],
+   "reviews": [
+    "dict.comp",
+    "stats.mean_var"
+   ],
+   "optional": false,
+   "timeout": 10,
+   "seeds": 1,
+   "solutionAfter": 5,
+   "noSolution": false,
+   "prompt": "<p>Write <code>vwap(trades)</code> returning <code>{symbol: volume-weighted average price}</code> over <strong>all</strong> that symbol's trades (buys and sells): <span class=\"math inline\">\\sum p\\,q/\\sum q</span>.</p>\n",
+   "hints": [
+    "<p>Keep two running totals per symbol: total traded value (price × quantity) and total quantity.</p>\n",
+    "<p>Then divide the first by the second for each symbol, perhaps with a dict comprehension.</p>\n"
+   ],
+   "files": {
+    "main.py": "def parse_line(line):\n    parts = line.split()\n    if len(parts) != 6 or parts[4] != \"@\":\n        raise ValueError(f\"expected 'DATE SIDE SYMBOL QTY @ PRICE', got {line!r}\")\n    date, side, symbol, qty_text, _, price_text = parts\n    if not (len(date) == 10 and date[4] == \"-\" and date[7] == \"-\"\n            and (date[:4] + date[5:7] + date[8:]).isdigit()\n            and 1 <= int(date[5:7]) <= 12 and 1 <= int(date[8:]) <= 31):\n        raise ValueError(f\"bad date {date!r} (expected YYYY-MM-DD)\")\n    side = side.upper()\n    if side not in (\"BUY\", \"SELL\"):\n        raise ValueError(f\"bad side {side!r} (must be BUY or SELL)\")\n    if not symbol.isalpha():\n        raise ValueError(f\"bad symbol {symbol!r}\")\n    try:\n        qty = int(qty_text)\n    except ValueError:\n        raise ValueError(f\"bad quantity {qty_text!r}\") from None\n    if qty <= 0:\n        raise ValueError(f\"quantity must be positive, got {qty}\")\n    try:\n        price = float(price_text)\n    except ValueError:\n        raise ValueError(f\"bad price {price_text!r}\") from None\n    if not (price > 0 and price != float(\"inf\")):\n        raise ValueError(f\"price must be positive and finite, got {price_text!r}\")\n    return {\"date\": date, \"side\": side, \"symbol\": symbol.upper(), \"qty\": qty, \"price\": price}\n\ndef parse_log(text):\n    trades, errors = [], []\n    for line_no, line in enumerate(text.splitlines(), 1):\n        if line.strip() == \"\" or line.strip().startswith(\"#\"):\n            continue\n        try:\n            trades.append(parse_line(line))\n        except ValueError as e:\n            errors.append((line_no, str(e)))\n    return trades, errors\n\ndef vwap(trades):\n    ...\n"
+   },
+   "solution": {
+    "main.py": "def parse_line(line):\n    parts = line.split()\n    if len(parts) != 6 or parts[4] != \"@\":\n        raise ValueError(f\"expected 'DATE SIDE SYMBOL QTY @ PRICE', got {line!r}\")\n    date, side, symbol, qty_text, _, price_text = parts\n    if not (len(date) == 10 and date[4] == \"-\" and date[7] == \"-\"\n            and (date[:4] + date[5:7] + date[8:]).isdigit()\n            and 1 <= int(date[5:7]) <= 12 and 1 <= int(date[8:]) <= 31):\n        raise ValueError(f\"bad date {date!r} (expected YYYY-MM-DD)\")\n    side = side.upper()\n    if side not in (\"BUY\", \"SELL\"):\n        raise ValueError(f\"bad side {side!r} (must be BUY or SELL)\")\n    if not symbol.isalpha():\n        raise ValueError(f\"bad symbol {symbol!r}\")\n    try:\n        qty = int(qty_text)\n    except ValueError:\n        raise ValueError(f\"bad quantity {qty_text!r}\") from None\n    if qty <= 0:\n        raise ValueError(f\"quantity must be positive, got {qty}\")\n    try:\n        price = float(price_text)\n    except ValueError:\n        raise ValueError(f\"bad price {price_text!r}\") from None\n    if not (price > 0 and price != float(\"inf\")):\n        raise ValueError(f\"price must be positive and finite, got {price_text!r}\")\n    return {\"date\": date, \"side\": side, \"symbol\": symbol.upper(), \"qty\": qty, \"price\": price}\n\ndef parse_log(text):\n    trades, errors = [], []\n    for line_no, line in enumerate(text.splitlines(), 1):\n        if line.strip() == \"\" or line.strip().startswith(\"#\"):\n            continue\n        try:\n            trades.append(parse_line(line))\n        except ValueError as e:\n            errors.append((line_no, str(e)))\n    return trades, errors\n\ndef vwap(trades):\n    notional, volume = {}, {}\n    for t in trades:\n        s = t[\"symbol\"]\n        notional[s] = notional.get(s, 0.0) + t[\"price\"] * t[\"qty\"]\n        volume[s] = volume.get(s, 0) + t[\"qty\"]\n    return {s: notional[s] / volume[s] for s in notional}\n"
+   },
+   "readonly": [],
+   "entry": "main.py",
+   "tests": "def T(side, sym, qty, price):\n    return {\"date\": \"2026-01-01\", \"side\": side, \"symbol\": sym, \"qty\": qty, \"price\": price}\n\n@test(\"weighted by size\", visible=True)\ndef _():\n    v = vwap([T(\"BUY\", \"A\", 100, 10.0), T(\"BUY\", \"A\", 300, 20.0)])\n    expect_close(v[\"A\"], 17.5, msg=\"vwap of 100 @ 10 and 300 @ 20\")\n\n@test(\"buys and sells both count; symbols are separate\")\ndef _():\n    v = vwap([T(\"BUY\", \"A\", 10, 5.0), T(\"SELL\", \"A\", 10, 7.0), T(\"BUY\", \"B\", 1, 100.0)])\n    expect_close(v[\"A\"], 6.0, msg=\"vwap A\")\n    expect_close(v[\"B\"], 100.0, msg=\"vwap B\")\n\n@test(\"empty input\")\ndef _():\n    expect_equal(vwap([]), {}, msg=\"vwap([])\")\n"
+  },
+  "s03-p3/part6": {
+   "id": "s03-p3/part6",
+   "localId": "part6",
+   "type": "code",
+   "title": "Part 6: the report",
+   "concepts": [
+    "log.parse",
+    "str.fstring"
+   ],
+   "reviews": [
+    "str.format_spec",
+    "sort.key"
+   ],
+   "optional": false,
+   "timeout": 10,
+   "seeds": 1,
+   "solutionAfter": 5,
+   "noSolution": false,
+   "prompt": "<p>Put it all together. Write <code>report(text)</code> that returns one string, with these lines in order:</p>\n<ol>\n<li>for each symbol in alphabetical order, one line formatted exactly as\n<code>f&quot;{sym:&lt;5} qty={qty:&gt;5d} avg={avg:&gt;9.2f} realised={pnl:&gt;+10.2f} vwap={vwap:&gt;9.2f}&quot;</code></li>\n<li>for each bad line, <code>f&quot;line {n}: {message}&quot;</code></li>\n<li>a final line <code>f&quot;{n_trades} trades, {n_errors} errors&quot;</code></li>\n</ol>\n<p>Join the lines with <code>&quot;\\n&quot;</code> (no trailing newline).</p>\n",
+   "hints": [
+    "<p>Reuse your four functions: parse the log, then compute positions, realised PnL and VWAP from the good trades.</p>\n",
+    "<p>Look carefully at the format spec widths: <code>&lt;5</code> left-aligns the symbol; <code>&gt;+10.2f</code> right-aligns a signed number with 2 decimals.</p>\n"
+   ],
+   "files": {
+    "main.py": "def parse_line(line):\n    parts = line.split()\n    if len(parts) != 6 or parts[4] != \"@\":\n        raise ValueError(f\"expected 'DATE SIDE SYMBOL QTY @ PRICE', got {line!r}\")\n    date, side, symbol, qty_text, _, price_text = parts\n    if not (len(date) == 10 and date[4] == \"-\" and date[7] == \"-\"\n            and (date[:4] + date[5:7] + date[8:]).isdigit()\n            and 1 <= int(date[5:7]) <= 12 and 1 <= int(date[8:]) <= 31):\n        raise ValueError(f\"bad date {date!r} (expected YYYY-MM-DD)\")\n    side = side.upper()\n    if side not in (\"BUY\", \"SELL\"):\n        raise ValueError(f\"bad side {side!r} (must be BUY or SELL)\")\n    if not symbol.isalpha():\n        raise ValueError(f\"bad symbol {symbol!r}\")\n    try:\n        qty = int(qty_text)\n    except ValueError:\n        raise ValueError(f\"bad quantity {qty_text!r}\") from None\n    if qty <= 0:\n        raise ValueError(f\"quantity must be positive, got {qty}\")\n    try:\n        price = float(price_text)\n    except ValueError:\n        raise ValueError(f\"bad price {price_text!r}\") from None\n    if not (price > 0 and price != float(\"inf\")):\n        raise ValueError(f\"price must be positive and finite, got {price_text!r}\")\n    return {\"date\": date, \"side\": side, \"symbol\": symbol.upper(), \"qty\": qty, \"price\": price}\n\ndef parse_log(text):\n    trades, errors = [], []\n    for line_no, line in enumerate(text.splitlines(), 1):\n        if line.strip() == \"\" or line.strip().startswith(\"#\"):\n            continue\n        try:\n            trades.append(parse_line(line))\n        except ValueError as e:\n            errors.append((line_no, str(e)))\n    return trades, errors\n\ndef positions(trades):\n    book = {}\n    for t in trades:\n        p = book.setdefault(t[\"symbol\"], {\"qty\": 0, \"avg_cost\": 0.0})\n        if t[\"side\"] == \"BUY\":\n            new_qty = p[\"qty\"] + t[\"qty\"]\n            p[\"avg_cost\"] = (p[\"qty\"] * p[\"avg_cost\"] + t[\"qty\"] * t[\"price\"]) / new_qty\n            p[\"qty\"] = new_qty\n        else:\n            if t[\"qty\"] > p[\"qty\"]:\n                raise ValueError(f\"cannot sell {t['qty']} {t['symbol']}: only {p['qty']} held\")\n            p[\"qty\"] -= t[\"qty\"]\n            if p[\"qty\"] == 0:\n                p[\"avg_cost\"] = 0.0\n    return book\n\ndef realised_pnl(trades):\n    book = {}\n    pnl = {}\n    for t in trades:\n        sym = t[\"symbol\"]\n        p = book.setdefault(sym, {\"qty\": 0, \"avg_cost\": 0.0})\n        pnl.setdefault(sym, 0.0)\n        if t[\"side\"] == \"BUY\":\n            new_qty = p[\"qty\"] + t[\"qty\"]\n            p[\"avg_cost\"] = (p[\"qty\"] * p[\"avg_cost\"] + t[\"qty\"] * t[\"price\"]) / new_qty\n            p[\"qty\"] = new_qty\n        else:\n            if t[\"qty\"] > p[\"qty\"]:\n                raise ValueError(f\"cannot sell {t['qty']} {sym}: only {p['qty']} held\")\n            pnl[sym] += (t[\"price\"] - p[\"avg_cost\"]) * t[\"qty\"]\n            p[\"qty\"] -= t[\"qty\"]\n            if p[\"qty\"] == 0:\n                p[\"avg_cost\"] = 0.0\n    return pnl\n\ndef vwap(trades):\n    notional, volume = {}, {}\n    for t in trades:\n        s = t[\"symbol\"]\n        notional[s] = notional.get(s, 0.0) + t[\"price\"] * t[\"qty\"]\n        volume[s] = volume.get(s, 0) + t[\"qty\"]\n    return {s: notional[s] / volume[s] for s in notional}\n\ndef report(text):\n    ...\n"
+   },
+   "solution": {
+    "main.py": "def parse_line(line):\n    parts = line.split()\n    if len(parts) != 6 or parts[4] != \"@\":\n        raise ValueError(f\"expected 'DATE SIDE SYMBOL QTY @ PRICE', got {line!r}\")\n    date, side, symbol, qty_text, _, price_text = parts\n    if not (len(date) == 10 and date[4] == \"-\" and date[7] == \"-\"\n            and (date[:4] + date[5:7] + date[8:]).isdigit()\n            and 1 <= int(date[5:7]) <= 12 and 1 <= int(date[8:]) <= 31):\n        raise ValueError(f\"bad date {date!r} (expected YYYY-MM-DD)\")\n    side = side.upper()\n    if side not in (\"BUY\", \"SELL\"):\n        raise ValueError(f\"bad side {side!r} (must be BUY or SELL)\")\n    if not symbol.isalpha():\n        raise ValueError(f\"bad symbol {symbol!r}\")\n    try:\n        qty = int(qty_text)\n    except ValueError:\n        raise ValueError(f\"bad quantity {qty_text!r}\") from None\n    if qty <= 0:\n        raise ValueError(f\"quantity must be positive, got {qty}\")\n    try:\n        price = float(price_text)\n    except ValueError:\n        raise ValueError(f\"bad price {price_text!r}\") from None\n    if not (price > 0 and price != float(\"inf\")):\n        raise ValueError(f\"price must be positive and finite, got {price_text!r}\")\n    return {\"date\": date, \"side\": side, \"symbol\": symbol.upper(), \"qty\": qty, \"price\": price}\n\ndef parse_log(text):\n    trades, errors = [], []\n    for line_no, line in enumerate(text.splitlines(), 1):\n        if line.strip() == \"\" or line.strip().startswith(\"#\"):\n            continue\n        try:\n            trades.append(parse_line(line))\n        except ValueError as e:\n            errors.append((line_no, str(e)))\n    return trades, errors\n\ndef positions(trades):\n    book = {}\n    for t in trades:\n        p = book.setdefault(t[\"symbol\"], {\"qty\": 0, \"avg_cost\": 0.0})\n        if t[\"side\"] == \"BUY\":\n            new_qty = p[\"qty\"] + t[\"qty\"]\n            p[\"avg_cost\"] = (p[\"qty\"] * p[\"avg_cost\"] + t[\"qty\"] * t[\"price\"]) / new_qty\n            p[\"qty\"] = new_qty\n        else:\n            if t[\"qty\"] > p[\"qty\"]:\n                raise ValueError(f\"cannot sell {t['qty']} {t['symbol']}: only {p['qty']} held\")\n            p[\"qty\"] -= t[\"qty\"]\n            if p[\"qty\"] == 0:\n                p[\"avg_cost\"] = 0.0\n    return book\n\ndef realised_pnl(trades):\n    book = {}\n    pnl = {}\n    for t in trades:\n        sym = t[\"symbol\"]\n        p = book.setdefault(sym, {\"qty\": 0, \"avg_cost\": 0.0})\n        pnl.setdefault(sym, 0.0)\n        if t[\"side\"] == \"BUY\":\n            new_qty = p[\"qty\"] + t[\"qty\"]\n            p[\"avg_cost\"] = (p[\"qty\"] * p[\"avg_cost\"] + t[\"qty\"] * t[\"price\"]) / new_qty\n            p[\"qty\"] = new_qty\n        else:\n            if t[\"qty\"] > p[\"qty\"]:\n                raise ValueError(f\"cannot sell {t['qty']} {sym}: only {p['qty']} held\")\n            pnl[sym] += (t[\"price\"] - p[\"avg_cost\"]) * t[\"qty\"]\n            p[\"qty\"] -= t[\"qty\"]\n            if p[\"qty\"] == 0:\n                p[\"avg_cost\"] = 0.0\n    return pnl\n\ndef vwap(trades):\n    notional, volume = {}, {}\n    for t in trades:\n        s = t[\"symbol\"]\n        notional[s] = notional.get(s, 0.0) + t[\"price\"] * t[\"qty\"]\n        volume[s] = volume.get(s, 0) + t[\"qty\"]\n    return {s: notional[s] / volume[s] for s in notional}\n\ndef report(text):\n    trades, errors = parse_log(text)\n    book = positions(trades)\n    pnl = realised_pnl(trades)\n    px = vwap(trades)\n    lines = []\n    for sym in sorted(book):\n        p = book[sym]\n        lines.append(f\"{sym:<5} qty={p['qty']:>5d} avg={p['avg_cost']:>9.2f} realised={pnl[sym]:>+10.2f} vwap={px[sym]:>9.2f}\")\n    for line_no, msg in errors:\n        lines.append(f\"line {line_no}: {msg}\")\n    lines.append(f\"{len(trades)} trades, {len(errors)} errors\")\n    return \"\\n\".join(lines)\n"
+   },
+   "readonly": [],
+   "entry": "main.py",
+   "tests": "SAMPLE = \"\"\"# trade log\n2026-01-05 BUY ABC 100 @ 99.50\n2026-01-06 BUY ABC 50 @ 101.00\n2026-01-07 SELL ABC 60 @ 102.00\noops\n2026-01-08 BUY XYZ 10 @ 20.00\n\n2026-01-09 HOLD XYZ 5 @ 21.00\n2026-01-10 sell xyz 4 @ 22.50\"\"\"\n\n@test(\"the sample log\", visible=True)\ndef _():\n    expect_equal(report(SAMPLE), \"ABC   qty=   90 avg=   100.00 realised=   +120.00 vwap=   100.57\\nXYZ   qty=    6 avg=    20.00 realised=    +10.00 vwap=    20.71\\nline 5: expected 'DATE SIDE SYMBOL QTY @ PRICE', got 'oops'\\nline 8: bad side 'HOLD' (must be BUY or SELL)\\n5 trades, 2 errors\", msg=\"report(SAMPLE)\")\n\n@test(\"an empty log\")\ndef _():\n    expect_equal(report(\"\"), \"0 trades, 0 errors\", msg=\"report('')\")\n\n@test(\"only bad lines\")\ndef _():\n    r = report(\"nonsense\\n2026-01-05 BUY ABC 0 @ 1\")\n    lines = r.split(\"\\n\")\n    expect_equal(len(lines), 3, msg=\"number of lines\")\n    expect(lines[0].startswith(\"line 1:\") and lines[1].startswith(\"line 2:\"), \"Error lines should come first, numbered.\")\n    expect_equal(lines[2], \"0 trades, 2 errors\", msg=\"last line\")\n"
+  }
+ }
+}

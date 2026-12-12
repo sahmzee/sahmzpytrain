@@ -1,0 +1,129 @@
+{
+ "id": "s03-l05",
+ "title": "Raising exceptions",
+ "stage": 3,
+ "kind": "lesson",
+ "minutes": 25,
+ "concepts": [
+  "exc.raise"
+ ],
+ "blocks": [
+  {
+   "kind": "html",
+   "html": "<h2>Failing loudly, on purpose</h2>\n<p>If a function gets input it can't sensibly work with, <strong>raise</strong> an exception rather than returning a\nnonsense value or <code>None</code>:</p>\n<pre class=\"code-block runnable\" data-code=\"def sqrt_of(x):&#10;    if x &lt; 0:&#10;        raise ValueError(f&quot;sqrt_of needs x &gt;= 0, got {x}&quot;)&#10;    return x ** 0.5&#10;&#10;try:&#10;    sqrt_of(-4)&#10;except ValueError as e:&#10;    print(&quot;caught:&quot;, e)&#10;\"><code class=\"hl\"><span class=\"k\">def</span><span class=\"w\"> </span><span class=\"nf\">sqrt_of</span><span class=\"p\">(</span><span class=\"n\">x</span><span class=\"p\">):</span>\n    <span class=\"k\">if</span> <span class=\"n\">x</span> <span class=\"o\">&lt;</span> <span class=\"mi\">0</span><span class=\"p\">:</span>\n        <span class=\"k\">raise</span> <span class=\"ne\">ValueError</span><span class=\"p\">(</span><span class=\"sa\">f</span><span class=\"s2\">\"sqrt_of needs x &gt;= 0, got </span><span class=\"si\">{</span><span class=\"n\">x</span><span class=\"si\">}</span><span class=\"s2\">\"</span><span class=\"p\">)</span>\n    <span class=\"k\">return</span> <span class=\"n\">x</span> <span class=\"o\">**</span> <span class=\"mf\">0.5</span>\n\n<span class=\"k\">try</span><span class=\"p\">:</span>\n    <span class=\"n\">sqrt_of</span><span class=\"p\">(</span><span class=\"o\">-</span><span class=\"mi\">4</span><span class=\"p\">)</span>\n<span class=\"k\">except</span> <span class=\"ne\">ValueError</span> <span class=\"k\">as</span> <span class=\"n\">e</span><span class=\"p\">:</span>\n    <span class=\"nb\">print</span><span class=\"p\">(</span><span class=\"s2\">\"caught:\"</span><span class=\"p\">,</span> <span class=\"n\">e</span><span class=\"p\">)</span>\n</code></pre>\n<p>A good error message says <strong>what</strong> was wrong, <strong>which value</strong> was bad, and what was expected. Choose the\ntype that fits: <code>ValueError</code> for a bad value, <code>TypeError</code> for a bad type.</p>\n<p>You can also catch an error, add context, and raise a new one that remembers the original:</p>\n<pre class=\"code-block runnable\" data-code=\"try:&#10;    try:&#10;        int(&quot;x1&quot;)&#10;    except ValueError as e:&#10;        raise ValueError(&quot;line 7: bad quantity 'x1'&quot;) from e&#10;except ValueError as e:&#10;    print(e, &quot;| caused by:&quot;, repr(e.__cause__))&#10;\"><code class=\"hl\"><span class=\"k\">try</span><span class=\"p\">:</span>\n    <span class=\"k\">try</span><span class=\"p\">:</span>\n        <span class=\"nb\">int</span><span class=\"p\">(</span><span class=\"s2\">\"x1\"</span><span class=\"p\">)</span>\n    <span class=\"k\">except</span> <span class=\"ne\">ValueError</span> <span class=\"k\">as</span> <span class=\"n\">e</span><span class=\"p\">:</span>\n        <span class=\"k\">raise</span> <span class=\"ne\">ValueError</span><span class=\"p\">(</span><span class=\"s2\">\"line 7: bad quantity 'x1'\"</span><span class=\"p\">)</span> <span class=\"kn\">from</span><span class=\"w\"> </span><span class=\"nn\">e</span>\n<span class=\"k\">except</span> <span class=\"ne\">ValueError</span> <span class=\"k\">as</span> <span class=\"n\">e</span><span class=\"p\">:</span>\n    <span class=\"nb\">print</span><span class=\"p\">(</span><span class=\"n\">e</span><span class=\"p\">,</span> <span class=\"s2\">\"| caused by:\"</span><span class=\"p\">,</span> <span class=\"nb\">repr</span><span class=\"p\">(</span><span class=\"n\">e</span><span class=\"o\">.</span><span class=\"n\">__cause__</span><span class=\"p\">))</span>\n</code></pre>\n<blockquote>\n<p>📈 <strong>Market note: orders.</strong> An <strong>order</strong> says: buy or sell, how many, and (for a limit order) at what\nprice. Exchanges reject nonsense: a zero quantity or a negative price. Your own code should too.</p>\n</blockquote>\n"
+  },
+  {
+   "kind": "exercise",
+   "id": "s03-l05/ex1"
+  },
+  {
+   "kind": "exercise",
+   "id": "s03-l05/ex2"
+  },
+  {
+   "kind": "exercise",
+   "id": "s03-l05/ex3"
+  },
+  {
+   "kind": "html",
+   "html": "<h2>Recap</h2>\n<ul>\n<li><code>raise SomeError(&quot;message&quot;)</code> stops the function immediately.</li>\n<li>Good messages name the bad value and what was expected.</li>\n<li><code>raise NewError(...) from e</code> adds context while keeping the original cause.</li>\n</ul>\n"
+  }
+ ],
+ "exercises": {
+  "s03-l05/ex1": {
+   "id": "s03-l05/ex1",
+   "localId": "ex1",
+   "type": "code",
+   "title": "Validate an order",
+   "concepts": [
+    "exc.raise",
+    "market.bid_ask"
+   ],
+   "reviews": [
+    "bool.logic",
+    "dict.basic"
+   ],
+   "optional": false,
+   "timeout": 10,
+   "seeds": 1,
+   "solutionAfter": 3,
+   "noSolution": false,
+   "prompt": "<p>Write <code>make_order(side, qty, price)</code> that returns <code>{&quot;side&quot;: side, &quot;qty&quot;: qty, &quot;price&quot;: price}</code> but raises\n<code>ValueError</code> when:</p>\n<ul>\n<li><code>side</code> is not <code>&quot;BUY&quot;</code> or <code>&quot;SELL&quot;</code>,</li>\n<li><code>qty</code> is not a positive whole number (<code>int</code>),</li>\n<li><code>price</code> is not greater than 0.</li>\n</ul>\n",
+   "hints": [
+    "<p>Check each rule in turn, and <code>raise ValueError(...)</code> the moment one fails; return the dict only at the end.</p>\n",
+    "<p><code>isinstance(qty, int)</code> checks the type. Remember that quantity must also be positive.</p>\n"
+   ],
+   "files": {
+    "main.py": "def make_order(side, qty, price):\n    ...\n"
+   },
+   "solution": {
+    "main.py": "def make_order(side, qty, price):\n    if side not in (\"BUY\", \"SELL\"):\n        raise ValueError(f\"side must be BUY or SELL, got {side!r}\")\n    if not isinstance(qty, int) or qty <= 0:\n        raise ValueError(f\"qty must be a positive integer, got {qty!r}\")\n    if price <= 0:\n        raise ValueError(f\"price must be positive, got {price!r}\")\n    return {\"side\": side, \"qty\": qty, \"price\": price}\n"
+   },
+   "readonly": [],
+   "entry": "main.py",
+   "tests": "@test(\"a valid order\", visible=True)\ndef _():\n    expect_equal(make_order(\"BUY\", 100, 99.5), {\"side\": \"BUY\", \"qty\": 100, \"price\": 99.5}, msg='make_order(\"BUY\", 100, 99.5)')\n\n@test(\"bad side\")\ndef _():\n    expect_raises(ValueError, make_order, \"HOLD\", 1, 1.0)\n    expect_raises(ValueError, make_order, \"buy\", 1, 1.0)\n\n@test(\"bad quantity\")\ndef _():\n    expect_raises(ValueError, make_order, \"SELL\", 0, 1.0)\n    expect_raises(ValueError, make_order, \"SELL\", -5, 1.0)\n    expect_raises(ValueError, make_order, \"SELL\", 2.5, 1.0)\n\n@test(\"bad price\")\ndef _():\n    expect_raises(ValueError, make_order, \"SELL\", 1, 0)\n    expect_raises(ValueError, make_order, \"SELL\", 1, -3.2)\n"
+  },
+  "s03-l05/ex2": {
+   "id": "s03-l05/ex2",
+   "localId": "ex2",
+   "type": "code",
+   "title": "A message that names the bad value",
+   "concepts": [
+    "exc.raise",
+    "str.fstring"
+   ],
+   "reviews": [],
+   "optional": false,
+   "timeout": 10,
+   "seeds": 1,
+   "solutionAfter": 3,
+   "noSolution": false,
+   "prompt": "<p>Prices are whole numbers of pence and must be a multiple of the tick size. Write <code>check_tick(price, tick)</code> that\ndoes nothing when <code>price % tick == 0</code>, and otherwise raises <code>ValueError</code> whose message contains <strong>both</strong> the\nbad price and the tick size, e.g. <code>&quot;price 103 is not a multiple of tick 5&quot;</code>.</p>\n",
+   "hints": [
+    "<p>An f-string lets you put both values straight into the message.</p>\n",
+    "<p><code>raise ValueError(f&quot;price {price} is not a multiple of tick {tick}&quot;)</code></p>\n"
+   ],
+   "files": {
+    "main.py": "def check_tick(price, tick):\n    ...\n"
+   },
+   "solution": {
+    "main.py": "def check_tick(price, tick):\n    if price % tick != 0:\n        raise ValueError(f\"price {price} is not a multiple of tick {tick}\")\n"
+   },
+   "readonly": [],
+   "entry": "main.py",
+   "tests": "@test(\"valid prices are accepted\", visible=True)\ndef _():\n    check_tick(100, 5)\n    check_tick(0, 5)\n\n@test(\"invalid price raises ValueError with a useful message\")\ndef _():\n    try:\n        check_tick(103, 5)\n    except ValueError as e:\n        msg = str(e)\n        expect(\"103\" in msg, f\"The message {msg!r} should mention the bad price (103).\")\n        expect(\"5\" in msg, f\"The message {msg!r} should mention the tick size (5).\")\n    else:\n        fail(\"check_tick(103, 5) should raise a ValueError.\")\n\n@test(\"returns nothing\")\ndef _():\n    expect(check_tick(10, 5) is None, \"A valid price should just return None.\")\n"
+  },
+  "s03-l05/ex3": {
+   "id": "s03-l05/ex3",
+   "localId": "ex3",
+   "type": "code",
+   "title": "Re-raise with context",
+   "concepts": [
+    "exc.raise",
+    "exc.try_except"
+   ],
+   "reviews": [
+    "types.convert"
+   ],
+   "optional": false,
+   "timeout": 10,
+   "seeds": 1,
+   "solutionAfter": 3,
+   "noSolution": false,
+   "prompt": "<p>Write <code>read_price(text, line_no)</code> that returns <code>float(text)</code>. If the conversion fails, raise a <strong>new</strong>\n<code>ValueError</code> whose message includes the line number and the bad text (e.g. <code>&quot;line 7: bad price 'x1'&quot;</code>), chained\nto the original error with <code>raise ... from e</code>.</p>\n",
+   "hints": [
+    "<p>Catch the conversion error with <code>except ValueError as e</code>, then raise a new, more informative error inside that block.</p>\n",
+    "<p><code>raise ValueError(f&quot;line {line_no}: bad price {text!r}&quot;) from e</code></p>\n"
+   ],
+   "files": {
+    "main.py": "def read_price(text, line_no):\n    ...\n"
+   },
+   "solution": {
+    "main.py": "def read_price(text, line_no):\n    try:\n        return float(text)\n    except ValueError as e:\n        raise ValueError(f\"line {line_no}: bad price {text!r}\") from e\n"
+   },
+   "readonly": [],
+   "entry": "main.py",
+   "tests": "@test(\"valid input\", visible=True)\ndef _():\n    expect_close(read_price(\"12.5\", 3), 12.5, msg='read_price(\"12.5\", 3)')\n\n@test(\"context in the message\")\ndef _():\n    try:\n        read_price(\"x1\", 7)\n    except ValueError as e:\n        msg = str(e)\n        expect(\"7\" in msg and \"x1\" in msg, f\"The message {msg!r} should mention the line number (7) and the bad text (x1).\")\n    else:\n        fail('read_price(\"x1\", 7) should raise a ValueError.')\n\n@test(\"the original error is chained\")\ndef _():\n    try:\n        read_price(\"zz\", 1)\n    except ValueError as e:\n        expect(isinstance(e.__cause__, ValueError), \"Use `raise ... from e` so the original error is kept as the cause.\")\n    else:\n        fail(\"Expected a ValueError.\")\n"
+  }
+ }
+}

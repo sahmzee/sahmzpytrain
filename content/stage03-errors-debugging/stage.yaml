@@ -1,0 +1,3 @@
+n: 3
+title: Errors and debugging
+goal: Read any traceback without panic, find bugs systematically, and write code that fails loudly and clearly.

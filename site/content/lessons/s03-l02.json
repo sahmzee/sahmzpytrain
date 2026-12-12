@@ -1,0 +1,125 @@
+{
+ "id": "s03-l02",
+ "title": "The common errors",
+ "stage": 3,
+ "kind": "lesson",
+ "minutes": 25,
+ "concepts": [
+  "err.common"
+ ],
+ "blocks": [
+  {
+   "kind": "html",
+   "html": "<h2>A field guide</h2>\n<table>\n<thead>\n<tr>\n<th>Error</th>\n<th>Typical cause</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td><code>NameError</code></td>\n<td>A name that doesn't exist: a typo, or used before it's defined</td>\n</tr>\n<tr>\n<td><code>TypeError</code></td>\n<td>An operation on the wrong type: <code>&quot;a&quot; + 1</code>, calling a function with the wrong number of arguments</td>\n</tr>\n<tr>\n<td><code>ValueError</code></td>\n<td>Right type, unacceptable value: <code>int(&quot;abc&quot;)</code></td>\n</tr>\n<tr>\n<td><code>IndexError</code></td>\n<td>List index out of range</td>\n</tr>\n<tr>\n<td><code>KeyError</code></td>\n<td>Dict key not present</td>\n</tr>\n<tr>\n<td><code>AttributeError</code></td>\n<td><code>x.something</code> where <code>x</code> has no such attribute: e.g. <code>None.append</code>, a typo in a method name</td>\n</tr>\n<tr>\n<td><code>ZeroDivisionError</code></td>\n<td>Dividing by 0</td>\n</tr>\n<tr>\n<td><code>IndentationError</code></td>\n<td>Inconsistent indentation (a kind of <code>SyntaxError</code>)</td>\n</tr>\n</tbody>\n</table>\n<pre class=\"code-block runnable\" data-code=\"try:&#10;    x = None&#10;    x.append(3)&#10;except AttributeError as e:&#10;    print(&quot;AttributeError:&quot;, e)&#10;\"><code class=\"hl\"><span class=\"k\">try</span><span class=\"p\">:</span>\n    <span class=\"n\">x</span> <span class=\"o\">=</span> <span class=\"kc\">None</span>\n    <span class=\"n\">x</span><span class=\"o\">.</span><span class=\"n\">append</span><span class=\"p\">(</span><span class=\"mi\">3</span><span class=\"p\">)</span>\n<span class=\"k\">except</span> <span class=\"ne\">AttributeError</span> <span class=\"k\">as</span> <span class=\"n\">e</span><span class=\"p\">:</span>\n    <span class=\"nb\">print</span><span class=\"p\">(</span><span class=\"s2\">\"AttributeError:\"</span><span class=\"p\">,</span> <span class=\"n\">e</span><span class=\"p\">)</span>\n</code></pre>\n<p><code>AttributeError: 'NoneType' ...</code> almost always means a function you called <strong>returned <code>None</code></strong> (forgot <code>return</code>,\nor used a method like <code>.sort()</code> that returns <code>None</code>) and you then used the result as if it were a list.</p>\n"
+  },
+  {
+   "kind": "exercise",
+   "id": "s03-l02/ex1"
+  },
+  {
+   "kind": "exercise",
+   "id": "s03-l02/ex2"
+  },
+  {
+   "kind": "exercise",
+   "id": "s03-l02/ex3"
+  },
+  {
+   "kind": "html",
+   "html": "<h2>Recap</h2>\n<ul>\n<li>Learn to recognise the eight common errors and what usually causes each.</li>\n<li><code>AttributeError: 'NoneType'…</code> usually means a missing <code>return</code>.</li>\n<li>Many crashes are edge cases (empty list, zero). Test them on purpose.</li>\n</ul>\n"
+  }
+ ],
+ "exercises": {
+  "s03-l02/ex1": {
+   "id": "s03-l02/ex1",
+   "localId": "ex1",
+   "type": "fix",
+   "title": "The error zoo",
+   "concepts": [
+    "err.common"
+   ],
+   "reviews": [],
+   "optional": false,
+   "timeout": 10,
+   "seeds": 1,
+   "solutionAfter": 3,
+   "noSolution": false,
+   "prompt": "<p>Four functions, four different errors. Run it, read the error, fix it, repeat.</p>\n",
+   "hints": [
+    "<p><code>count_up</code> is fine for a non-empty list; the other three each have one slip. Read the error messages: one is a\n<code>NameError</code>-like confusion about a <em>method</em> that was never called, one is an index, one returns <code>None</code>.</p>\n",
+    "<p><code>.sort()</code> returns <code>None</code>. A method needs its brackets to be called. The first word is at index 0.</p>\n"
+   ],
+   "files": {
+    "main.py": "def first_word(text):\n    return text.split()[1]\n\ndef count_up(xs):\n    total = 0\n    for x in xs:\n        total += x\n    return total / len(xs)\n\ndef sorted_copy(xs):\n    return xs.copy().sort()\n\ndef price_of(book, symbol):\n    return book[symbol.upper]\n\nprint(first_word(\"hello world\"))\nprint(count_up([2, 4]))\nprint(sorted_copy([3, 1, 2]))\nprint(price_of({\"ABC\": 5.0}, \"abc\"))\n"
+   },
+   "solution": {
+    "main.py": "def first_word(text):\n    return text.split()[0]\n\ndef count_up(xs):\n    total = 0\n    for x in xs:\n        total += x\n    return total / len(xs)\n\ndef sorted_copy(xs):\n    return sorted(xs)\n\ndef price_of(book, symbol):\n    return book[symbol.upper()]\n\nprint(first_word(\"hello world\"))\nprint(count_up([2, 4]))\nprint(sorted_copy([3, 1, 2]))\nprint(price_of({\"ABC\": 5.0}, \"abc\"))\n"
+   },
+   "readonly": [],
+   "entry": "main.py",
+   "tests": "@test(\"first_word\", visible=True)\ndef _():\n    expect_equal(first_word(\"hello world\"), \"hello\", msg='first_word(\"hello world\")')\n    expect_equal(first_word(\"one\"), \"one\", msg='first_word(\"one\")')\n\n@test(\"count_up\")\ndef _():\n    expect_close(count_up([2, 4]), 3.0, msg=\"count_up([2, 4])\")\n\n@test(\"sorted_copy returns the sorted list and leaves the input alone\")\ndef _():\n    d = [3, 1, 2]\n    expect_equal(sorted_copy(d), [1, 2, 3], msg=\"sorted_copy([3, 1, 2])\")\n    expect_equal(d, [3, 1, 2], msg=\"the input after the call\")\n\n@test(\"price_of\")\ndef _():\n    expect_close(price_of({\"ABC\": 5.0}, \"abc\"), 5.0, msg='price_of({\"ABC\": 5.0}, \"abc\")')\n"
+  },
+  "s03-l02/ex2": {
+   "id": "s03-l02/ex2",
+   "localId": "ex2",
+   "type": "code",
+   "title": "Cause the errors yourself",
+   "concepts": [
+    "err.common",
+    "dict.basic"
+   ],
+   "reviews": [],
+   "optional": false,
+   "timeout": 10,
+   "seeds": 1,
+   "solutionAfter": 3,
+   "noSolution": false,
+   "prompt": "<p>The best way to learn errors is to cause them on purpose. Write four functions, each taking no arguments and\neach <strong>raising</strong> the named error when called (and nothing else):</p>\n<ul>\n<li><code>make_key_error()</code> → <code>KeyError</code></li>\n<li><code>make_index_error()</code> → <code>IndexError</code></li>\n<li><code>make_value_error()</code> → <code>ValueError</code></li>\n<li><code>make_type_error()</code> → <code>TypeError</code></li>\n</ul>\n",
+   "hints": [
+    "<p>Think about what each error means, then write the shortest line that does it.</p>\n",
+    "<p>A missing dict key; an index beyond the end of a list; <code>int()</code> of text that isn't a number; adding text to a number.</p>\n"
+   ],
+   "files": {
+    "main.py": "def make_key_error():\n    ...\n\ndef make_index_error():\n    ...\n\ndef make_value_error():\n    ...\n\ndef make_type_error():\n    ...\n"
+   },
+   "solution": {
+    "main.py": "def make_key_error():\n    return {\"a\": 1}[\"b\"]\n\ndef make_index_error():\n    return [1, 2, 3][10]\n\ndef make_value_error():\n    return int(\"not a number\")\n\ndef make_type_error():\n    return \"abc\" + 5\n"
+   },
+   "readonly": [],
+   "entry": "main.py",
+   "tests": "@test(\"KeyError\", visible=True)\ndef _():\n    expect_raises(KeyError, make_key_error)\n\n@test(\"IndexError\")\ndef _():\n    expect_raises(IndexError, make_index_error)\n\n@test(\"ValueError\")\ndef _():\n    expect_raises(ValueError, make_value_error)\n\n@test(\"TypeError\")\ndef _():\n    expect_raises(TypeError, make_type_error)\n"
+  },
+  "s03-l02/ex3": {
+   "id": "s03-l02/ex3",
+   "localId": "ex3",
+   "type": "fix",
+   "title": "It only crashes on an empty list",
+   "concepts": [
+    "err.common",
+    "stats.mean_var"
+   ],
+   "reviews": [
+    "stats.median"
+   ],
+   "optional": false,
+   "timeout": 10,
+   "seeds": 1,
+   "solutionAfter": 3,
+   "noSolution": false,
+   "prompt": "<p><code>spread(xs)</code> should return <code>max - min</code> of a list, and <code>None</code> for an empty list. It crashes for an empty\nlist. Fix it so it returns <code>None</code> instead.</p>\n",
+   "hints": [
+    "<p><code>max([])</code> raises a <code>ValueError</code>. Which case do you need to handle <em>before</em> calling it?</p>\n",
+    "<p>Check for the empty list at the top of the function and return <code>None</code> straight away.</p>\n"
+   ],
+   "files": {
+    "main.py": "def spread(xs):\n    return max(xs) - min(xs)\n"
+   },
+   "solution": {
+    "main.py": "def spread(xs):\n    if len(xs) == 0:\n        return None\n    return max(xs) - min(xs)\n"
+   },
+   "readonly": [],
+   "entry": "main.py",
+   "tests": "@test(\"normal lists\", visible=True)\ndef _():\n    expect_equal(spread([3, 9, 1]), 8, msg=\"spread([3, 9, 1])\")\n    expect_equal(spread([4]), 0, msg=\"spread([4])\")\n\n@test(\"empty list\")\ndef _():\n    expect(spread([]) is None, \"spread([]) should return None.\")\n"
+  }
+ }
+}

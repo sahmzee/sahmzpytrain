@@ -1,0 +1,139 @@
+{
+ "id": "s03-l06",
+ "title": "assert and invariants",
+ "stage": 3,
+ "kind": "lesson",
+ "minutes": 20,
+ "concepts": [
+  "exc.assert"
+ ],
+ "blocks": [
+  {
+   "kind": "html",
+   "html": "<h2>Checking your own assumptions</h2>\n<p>An <strong>invariant</strong> is something that must <em>always</em> be true if your code is correct: &quot;the position never exceeds\nthe limit&quot;, &quot;probabilities sum to 1&quot;. <code>assert</code> checks one and crashes with an <code>AssertionError</code> if it fails:</p>\n<pre class=\"code-block runnable\" data-code=\"def mean(xs):&#10;    assert len(xs) &gt; 0, &quot;mean of an empty list&quot;&#10;    return sum(xs) / len(xs)&#10;&#10;print(mean([1, 2, 3]))&#10;\"><code class=\"hl\"><span class=\"k\">def</span><span class=\"w\"> </span><span class=\"nf\">mean</span><span class=\"p\">(</span><span class=\"n\">xs</span><span class=\"p\">):</span>\n    <span class=\"k\">assert</span> <span class=\"nb\">len</span><span class=\"p\">(</span><span class=\"n\">xs</span><span class=\"p\">)</span> <span class=\"o\">&gt;</span> <span class=\"mi\">0</span><span class=\"p\">,</span> <span class=\"s2\">\"mean of an empty list\"</span>\n    <span class=\"k\">return</span> <span class=\"nb\">sum</span><span class=\"p\">(</span><span class=\"n\">xs</span><span class=\"p\">)</span> <span class=\"o\">/</span> <span class=\"nb\">len</span><span class=\"p\">(</span><span class=\"n\">xs</span><span class=\"p\">)</span>\n\n<span class=\"nb\">print</span><span class=\"p\">(</span><span class=\"n\">mean</span><span class=\"p\">([</span><span class=\"mi\">1</span><span class=\"p\">,</span> <span class=\"mi\">2</span><span class=\"p\">,</span> <span class=\"mi\">3</span><span class=\"p\">]))</span>\n</code></pre>\n<p><strong><code>assert</code> vs <code>raise</code>:</strong></p>\n<ul>\n<li><code>raise</code> is for <strong>bad input from outside</strong> (users, files, other people's code): expected failures you report cleanly.</li>\n<li><code>assert</code> is for <strong>&quot;this can't happen&quot;</strong> inside your own logic: a failed assert means <em>you</em> have a bug.</li>\n</ul>\n<p>Careful: <code>assert (condition, &quot;message&quot;)</code>, with brackets around both, is a <strong>non-empty tuple</strong>, which is always\ntrue, so it never fails.</p>\n<blockquote>\n<p>📈 <strong>Market note: risk limits.</strong> A trading system has hard <strong>limits</strong>, such as the largest position it may hold.\nChecking invariants after every trade catches bugs before they cost money.</p>\n</blockquote>\n"
+  },
+  {
+   "kind": "exercise",
+   "id": "s03-l06/ex1"
+  },
+  {
+   "kind": "exercise",
+   "id": "s03-l06/ex2"
+  },
+  {
+   "kind": "exercise",
+   "id": "s03-l06/ex3"
+  },
+  {
+   "kind": "html",
+   "html": "<h2>Recap</h2>\n<ul>\n<li><code>assert cond, message</code> checks an invariant; failure means a bug in <em>your</em> code.</li>\n<li>Use <code>raise</code> for bad outside input.</li>\n<li><code>assert (cond, msg)</code> with brackets is always true: don't.</li>\n</ul>\n"
+  }
+ ],
+ "exercises": {
+  "s03-l06/ex1": {
+   "id": "s03-l06/ex1",
+   "localId": "ex1",
+   "type": "code",
+   "title": "A position tracker with an invariant",
+   "concepts": [
+    "exc.assert",
+    "market.position"
+   ],
+   "reviews": [
+    "iter.for_each"
+   ],
+   "optional": false,
+   "timeout": 10,
+   "seeds": 1,
+   "solutionAfter": 3,
+   "noSolution": false,
+   "prompt": "<p>Write <code>apply_trades(trades, limit)</code> that starts at position 0, adds each signed quantity in turn, and returns the final\nposition. After <strong>every</strong> trade, <code>assert abs(position) &lt;= limit</code> with a helpful message.</p>\n",
+   "hints": [
+    "<p>Update the position inside a loop, and run the check straight after each update.</p>\n",
+    "<p><code>assert abs(position) &lt;= limit, f&quot;...&quot;</code>. <code>abs</code> handles short positions too.</p>\n"
+   ],
+   "files": {
+    "main.py": "def apply_trades(trades, limit):\n    position = 0\n    ...\n    return position\n"
+   },
+   "solution": {
+    "main.py": "def apply_trades(trades, limit):\n    position = 0\n    for t in trades:\n        position += t\n        assert abs(position) <= limit, f\"position {position} breaches limit {limit}\"\n    return position\n"
+   },
+   "readonly": [],
+   "entry": "main.py",
+   "tests": "@test(\"within the limit\", visible=True)\ndef _():\n    expect_equal(apply_trades([50, -20, 30], 100), 60, msg=\"apply_trades([50, -20, 30], 100)\")\n    expect_equal(apply_trades([], 10), 0, msg=\"apply_trades([], 10)\")\n\n@test(\"breaches raise AssertionError\")\ndef _():\n    expect_raises(AssertionError, apply_trades, [60, 60], 100)\n    expect_raises(AssertionError, apply_trades, [-150], 100)\n\n@test(\"short positions count too, and exactly the limit is fine\")\ndef _():\n    expect_equal(apply_trades([-100], 100), -100, msg=\"apply_trades([-100], 100)\")\n    expect_raises(AssertionError, apply_trades, [-60, -50], 100)\n\n@test(\"the message mentions the position\")\ndef _():\n    try:\n        apply_trades([500], 100)\n    except AssertionError as e:\n        expect(\"500\" in str(e), f\"The assertion message {str(e)!r} should mention the offending position (500).\")\n    else:\n        fail(\"Expected an AssertionError.\")\n"
+  },
+  "s03-l06/ex2": {
+   "id": "s03-l06/ex2",
+   "localId": "ex2",
+   "type": "mcq",
+   "title": "assert or raise?",
+   "concepts": [
+    "exc.assert",
+    "exc.raise"
+   ],
+   "reviews": [],
+   "optional": false,
+   "timeout": 10,
+   "seeds": 1,
+   "solutionAfter": 3,
+   "noSolution": false,
+   "prompt": "<p>Which situation should use <code>raise ValueError(...)</code> rather than <code>assert</code>?</p>\n",
+   "hints": [
+    "<p>Who could cause the problem: the outside world, or only a bug in your own code?</p>\n"
+   ],
+   "options": [
+    {
+     "html": "<p>A user types <code>-5</code> as an order quantity.</p>\n",
+     "correct": true,
+     "why": "<p>Yes: bad outside input is expected, and must be reported cleanly (asserts can be switched off).</p>\n"
+    },
+    {
+     "html": "<p>After your own <code>normalise</code> function, the weights should always add up to 1.</p>\n",
+     "correct": false,
+     "why": "<p>That's an internal invariant: an <code>assert</code> fits.</p>\n"
+    },
+    {
+     "html": "<p>A helper that you wrote promises never to return a negative index.</p>\n",
+     "correct": false,
+     "why": "<p>Also internal: an <code>assert</code> documents and checks the promise.</p>\n"
+    },
+    {
+     "html": "<p>Inside a loop you &quot;know&quot; the list isn't empty because you filled it yourself.</p>\n",
+     "correct": false,
+     "why": "<p>An internal assumption: <code>assert</code> is fine.</p>\n"
+    }
+   ],
+   "multi": false
+  },
+  "s03-l06/ex3": {
+   "id": "s03-l06/ex3",
+   "localId": "ex3",
+   "type": "fix",
+   "title": "An assertion that never fires",
+   "concepts": [
+    "exc.assert",
+    "err.common"
+   ],
+   "reviews": [],
+   "optional": false,
+   "timeout": 10,
+   "seeds": 1,
+   "solutionAfter": 3,
+   "noSolution": false,
+   "prompt": "<p><code>safe_sqrt(x)</code> should crash with an <code>AssertionError</code> for negative <code>x</code>, but the assertion never fires. Find out\nwhy, and fix it.</p>\n",
+   "hints": [
+    "<p>A non-empty tuple is always &quot;true&quot;. What did the brackets turn the condition and message into?</p>\n",
+    "<p>Remove the brackets: <code>assert condition, message</code>.</p>\n"
+   ],
+   "files": {
+    "main.py": "def safe_sqrt(x):\n    assert (x >= 0, \"x must be non-negative\")\n    return x ** 0.5\n"
+   },
+   "solution": {
+    "main.py": "def safe_sqrt(x):\n    assert x >= 0, \"x must be non-negative\"\n    return x ** 0.5\n"
+   },
+   "readonly": [],
+   "entry": "main.py",
+   "tests": "@test(\"valid input\", visible=True)\ndef _():\n    expect_close(safe_sqrt(9), 3.0, msg=\"safe_sqrt(9)\")\n    expect_close(safe_sqrt(0), 0.0, msg=\"safe_sqrt(0)\")\n\n@test(\"negative input raises AssertionError\")\ndef _():\n    expect_raises(AssertionError, safe_sqrt, -4)\n"
+  }
+ }
+}

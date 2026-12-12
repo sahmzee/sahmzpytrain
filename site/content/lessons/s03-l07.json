@@ -1,0 +1,189 @@
+{
+ "id": "s03-l07",
+ "title": "Classic Python traps",
+ "stage": 3,
+ "kind": "lesson",
+ "minutes": 25,
+ "concepts": [
+  "trap.mutable_default",
+  "trap.shadowing",
+  "trap.modify_iter",
+  "trap.float_eq"
+ ],
+ "blocks": [
+  {
+   "kind": "html",
+   "html": "<h2>Four traps almost everyone falls into</h2>\n<ol>\n<li><strong>Mutable default arguments.</strong> A default like <code>items=[]</code> is created <strong>once</strong>, when the function is defined,\nand shared by all calls. Use <code>None</code> and create the list inside.</li>\n<li><strong>Shadowing built-ins.</strong> <code>sum = 0</code> or <code>list = [1, 2]</code> hides the built-in, so a later <code>sum(xs)</code> fails with\n<code>'int' object is not callable</code>. Pick other names (<code>total</code>, <code>items</code>).</li>\n<li><strong>Changing a list while looping over it.</strong> Removing items shifts the rest along and the loop skips some.\nBuild a new list instead.</li>\n<li><strong>Comparing floats with <code>==</code> or <code>!=</code>.</strong> <code>0.1 + 0.2 != 0.3</code>. In loops, use <code>&lt;</code> / <code>&gt;</code> or a tolerance\n(<code>math.isclose</code>).</li>\n</ol>\n"
+  },
+  {
+   "kind": "exercise",
+   "id": "s03-l07/ex1"
+  },
+  {
+   "kind": "exercise",
+   "id": "s03-l07/ex2"
+  },
+  {
+   "kind": "exercise",
+   "id": "s03-l07/ex3"
+  },
+  {
+   "kind": "exercise",
+   "id": "s03-l07/ex4"
+  },
+  {
+   "kind": "exercise",
+   "id": "s03-l07/ex5"
+  },
+  {
+   "kind": "html",
+   "html": "<h2>Recap</h2>\n<ul>\n<li>Never use a mutable default: <code>None</code> plus <code>if x is None: x = []</code>.</li>\n<li>Don't reuse built-in names (<code>sum</code>, <code>list</code>, <code>max</code>, <code>min</code>, <code>str</code>…) for your variables.</li>\n<li>Don't modify a list while iterating over it: build a new one.</li>\n<li>Don't test floats for equality; use inequalities or <code>math.isclose</code>.</li>\n</ul>\n"
+  }
+ ],
+ "exercises": {
+  "s03-l07/ex1": {
+   "id": "s03-l07/ex1",
+   "localId": "ex1",
+   "type": "predict",
+   "title": "The mutable default",
+   "concepts": [
+    "trap.mutable_default"
+   ],
+   "reviews": [],
+   "optional": false,
+   "timeout": 10,
+   "seeds": 1,
+   "solutionAfter": 3,
+   "noSolution": false,
+   "prompt": "",
+   "hints": [
+    "<p>Calls that don't pass <code>items</code> all share the same default list.</p>\n"
+   ],
+   "snippet": "def add(x, items=[]):\n    items.append(x)\n    return items\n\nprint(add(1))\nprint(add(2))\nprint(add(3, []))\nprint(add(4))\n",
+   "expected": "[1]\n[1, 2]\n[3]\n[1, 2, 4]\n"
+  },
+  "s03-l07/ex2": {
+   "id": "s03-l07/ex2",
+   "localId": "ex2",
+   "type": "fix",
+   "title": "Fix the shared default",
+   "concepts": [
+    "trap.mutable_default"
+   ],
+   "reviews": [
+    "func.defaults",
+    "list.methods"
+   ],
+   "optional": false,
+   "timeout": 10,
+   "seeds": 1,
+   "solutionAfter": 3,
+   "noSolution": false,
+   "prompt": "<p><code>record(trade, log=[])</code> should append <code>trade</code> to <code>log</code> and return it; when no log is given, each call should start\nwith a <strong>fresh</strong> empty list. Right now separate calls share one list. Fix it using <code>None</code> as the default.</p>\n",
+   "hints": [
+    "<p>The default value should be something immutable, and you create the real list inside the function.</p>\n",
+    "<p><code>log=None</code>, then <code>if log is None: log = []</code>.</p>\n"
+   ],
+   "files": {
+    "main.py": "def record(trade, log=[]):\n    log.append(trade)\n    return log\n"
+   },
+   "solution": {
+    "main.py": "def record(trade, log=None):\n    if log is None:\n        log = []\n    log.append(trade)\n    return log\n"
+   },
+   "readonly": [],
+   "entry": "main.py",
+   "tests": "@test(\"separate calls are independent\", visible=True)\ndef _():\n    a = record(\"x\")\n    b = record(\"y\")\n    expect_equal(a, [\"x\"], msg='record(\"x\")')\n    expect_equal(b, [\"y\"], msg='record(\"y\") after an earlier call')\n\n@test(\"an explicit log is extended\")\ndef _():\n    mine = [\"a\"]\n    out = record(\"b\", mine)\n    expect_equal(out, [\"a\", \"b\"], msg='record(\"b\", [\"a\"])')\n    expect(out is mine, \"When a log is passed in, append to that same list.\")\n"
+  },
+  "s03-l07/ex3": {
+   "id": "s03-l07/ex3",
+   "localId": "ex3",
+   "type": "fix",
+   "title": "sum is not callable",
+   "concepts": [
+    "trap.shadowing"
+   ],
+   "reviews": [],
+   "optional": false,
+   "timeout": 10,
+   "seeds": 1,
+   "solutionAfter": 3,
+   "noSolution": false,
+   "prompt": "<p><code>total(xs)</code> returns the sum of a list, but it crashes with <code>'int' object is not callable</code>. Find the line that\nhides the built-in and fix it by renaming (not by deleting the feature).</p>\n",
+   "hints": [
+    "<p>Which line gives the name <code>sum</code> to a number?</p>\n",
+    "<p>Rename the variable (and its uses in <code>see</code>) to something like <code>seen_total</code>.</p>\n"
+   ],
+   "files": {
+    "main.py": "sum = 0     # running total of everything seen so far\n\ndef total(xs):\n    return sum(xs)\n\ndef see(xs):\n    global sum\n    sum += total(xs)\n    return sum\n"
+   },
+   "solution": {
+    "main.py": "seen_total = 0     # running total of everything seen so far\n\ndef total(xs):\n    return sum(xs)\n\ndef see(xs):\n    global seen_total\n    seen_total += total(xs)\n    return seen_total\n"
+   },
+   "readonly": [],
+   "entry": "main.py",
+   "tests": "@test(\"total works\", visible=True)\ndef _():\n    expect_equal(total([1, 2, 3]), 6, msg=\"total([1, 2, 3])\")\n\n@test(\"see keeps a running total\")\ndef _():\n    see([1, 2])\n    expect_equal(see([3]), 6, msg=\"see([3]) after see([1, 2])\")\n\n@test(\"the built-in sum is not shadowed\")\ndef _():\n    expect(\"sum\" not in user, \"A variable called `sum` still hides the built-in. Use a different name.\")\n"
+  },
+  "s03-l07/ex4": {
+   "id": "s03-l07/ex4",
+   "localId": "ex4",
+   "type": "fix",
+   "title": "Removing while looping",
+   "concepts": [
+    "trap.modify_iter",
+    "list.alias"
+   ],
+   "reviews": [],
+   "optional": false,
+   "timeout": 10,
+   "seeds": 1,
+   "solutionAfter": 3,
+   "noSolution": false,
+   "prompt": "<p><code>drop_negatives(xs)</code> should return a list without the negative numbers. It removes items from the list\n<strong>while looping over it</strong>, so it skips some. Fix it to return a <strong>new</strong> list and leave <code>xs</code> unchanged.</p>\n",
+   "hints": [
+    "<p>Try <code>[-1, -2, 5]</code> by hand: after removing -1, the list shifts and the loop jumps over -2.</p>\n",
+    "<p>Build a new list of the items you want to <em>keep</em>.</p>\n"
+   ],
+   "files": {
+    "main.py": "def drop_negatives(xs):\n    for x in xs:\n        if x < 0:\n            xs.remove(x)\n    return xs\n"
+   },
+   "solution": {
+    "main.py": "def drop_negatives(xs):\n    return [x for x in xs if x >= 0]\n"
+   },
+   "readonly": [],
+   "entry": "main.py",
+   "tests": "@test(\"simple case\", visible=True)\ndef _():\n    expect_equal(drop_negatives([3, -1, 4]), [3, 4], msg=\"drop_negatives([3, -1, 4])\")\n\n@test(\"neighbouring negatives\")\ndef _():\n    expect_equal(drop_negatives([-1, -2, -3, 5]), [5], msg=\"drop_negatives([-1, -2, -3, 5])\")\n\n@test(\"input unchanged\")\ndef _():\n    d = [1, -1]\n    drop_negatives(d)\n    expect_equal(d, [1, -1], msg=\"the original list\")\n"
+  },
+  "s03-l07/ex5": {
+   "id": "s03-l07/ex5",
+   "localId": "ex5",
+   "type": "fix",
+   "title": "A loop that never ends",
+   "concepts": [
+    "trap.float_eq",
+    "loop.while"
+   ],
+   "reviews": [
+    "float.imprecision"
+   ],
+   "optional": false,
+   "timeout": 2,
+   "seeds": 1,
+   "solutionAfter": 3,
+   "noSolution": false,
+   "prompt": "<p><code>count_steps(step)</code> counts how many additions of <code>step</code> it takes to reach 1.0 starting from 0\n(<code>count_steps(0.25)</code> is 4). With <code>step = 0.1</code> it never finishes: press <strong>Stop</strong>, then work out why and fix\nit so that <code>count_steps(0.1)</code> is 10.</p>\n",
+   "hints": [
+    "<p>Print <code>x</code> inside the loop for <code>step = 0.1</code>. Is it ever exactly <code>1.0</code>?</p>\n",
+    "<p>Don't test floats for exact equality. Stop when <code>x</code> is <strong>close to or above</strong> 1.0, e.g. <code>x &lt; 1.0 - 1e-9</code> as the condition to continue.</p>\n"
+   ],
+   "files": {
+    "main.py": "def count_steps(step):\n    x = 0.0\n    n = 0\n    while x != 1.0:\n        x += step\n        n += 1\n    return n\n"
+   },
+   "solution": {
+    "main.py": "def count_steps(step):\n    x = 0.0\n    n = 0\n    while x < 1.0 - 1e-9:\n        x += step\n        n += 1\n    return n\n"
+   },
+   "readonly": [],
+   "entry": "main.py",
+   "tests": "@test(\"exact steps\", visible=True)\ndef _():\n    expect_equal(count_steps(0.25), 4, msg=\"count_steps(0.25)\")\n    expect_equal(count_steps(0.5), 2, msg=\"count_steps(0.5)\")\n\n@test(\"0.1 takes ten steps\")\ndef _():\n    expect_equal(count_steps(0.1), 10, msg=\"count_steps(0.1)\")\n    expect_equal(count_steps(0.2), 5, msg=\"count_steps(0.2)\")\n"
+  }
+ }
+}

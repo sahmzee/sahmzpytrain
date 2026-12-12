@@ -1,0 +1,129 @@
+{
+ "id": "s03-l04",
+ "title": "try and except",
+ "stage": 3,
+ "kind": "lesson",
+ "minutes": 25,
+ "concepts": [
+  "exc.try_except"
+ ],
+ "blocks": [
+  {
+   "kind": "html",
+   "html": "<h2>Handling errors you expect</h2>\n<p>Some failures are <strong>normal</strong>: a user types text where a number should be; a data row is corrupt. Catch them\nwith <code>try</code>/<code>except</code>:</p>\n<pre class=\"code-block runnable\" data-code=\"for text in [&quot;3.5&quot;, &quot;oops&quot;, &quot;7&quot;]:&#10;    try:&#10;        value = float(text)&#10;    except ValueError:&#10;        print(&quot;bad number:&quot;, text)&#10;    else:&#10;        print(&quot;ok:&quot;, value)       # runs only if there was no exception&#10;    finally:&#10;        print(&quot;checked&quot;, text)    # always runs&#10;\"><code class=\"hl\"><span class=\"k\">for</span> <span class=\"n\">text</span> <span class=\"ow\">in</span> <span class=\"p\">[</span><span class=\"s2\">\"3.5\"</span><span class=\"p\">,</span> <span class=\"s2\">\"oops\"</span><span class=\"p\">,</span> <span class=\"s2\">\"7\"</span><span class=\"p\">]:</span>\n    <span class=\"k\">try</span><span class=\"p\">:</span>\n        <span class=\"n\">value</span> <span class=\"o\">=</span> <span class=\"nb\">float</span><span class=\"p\">(</span><span class=\"n\">text</span><span class=\"p\">)</span>\n    <span class=\"k\">except</span> <span class=\"ne\">ValueError</span><span class=\"p\">:</span>\n        <span class=\"nb\">print</span><span class=\"p\">(</span><span class=\"s2\">\"bad number:\"</span><span class=\"p\">,</span> <span class=\"n\">text</span><span class=\"p\">)</span>\n    <span class=\"k\">else</span><span class=\"p\">:</span>\n        <span class=\"nb\">print</span><span class=\"p\">(</span><span class=\"s2\">\"ok:\"</span><span class=\"p\">,</span> <span class=\"n\">value</span><span class=\"p\">)</span>       <span class=\"c1\"># runs only if there was no exception</span>\n    <span class=\"k\">finally</span><span class=\"p\">:</span>\n        <span class=\"nb\">print</span><span class=\"p\">(</span><span class=\"s2\">\"checked\"</span><span class=\"p\">,</span> <span class=\"n\">text</span><span class=\"p\">)</span>    <span class=\"c1\"># always runs</span>\n</code></pre>\n<p>Rules of thumb:</p>\n<ul>\n<li>Catch <strong>specific</strong> exceptions (<code>except ValueError</code>), only the ones you can sensibly handle.</li>\n<li>Never write a bare <code>except:</code>. It also swallows typos and genuine bugs, and hides them from you.</li>\n<li>Keep the <code>try</code> block small.</li>\n</ul>\n"
+  },
+  {
+   "kind": "exercise",
+   "id": "s03-l04/ex1"
+  },
+  {
+   "kind": "exercise",
+   "id": "s03-l04/ex2"
+  },
+  {
+   "kind": "exercise",
+   "id": "s03-l04/ex3"
+  },
+  {
+   "kind": "html",
+   "html": "<h2>Recap</h2>\n<ul>\n<li><code>try</code> / <code>except SpecificError</code> / <code>else</code> / <code>finally</code>.</li>\n<li>Handle the failures you expect and can deal with; let everything else crash loudly.</li>\n<li>A bare <code>except:</code> turns bugs into silent wrong answers.</li>\n</ul>\n"
+  }
+ ],
+ "exercises": {
+  "s03-l04/ex1": {
+   "id": "s03-l04/ex1",
+   "localId": "ex1",
+   "type": "code",
+   "title": "safe_float",
+   "concepts": [
+    "exc.try_except",
+    "types.convert"
+   ],
+   "reviews": [
+    "func.defaults"
+   ],
+   "optional": false,
+   "timeout": 10,
+   "seeds": 1,
+   "solutionAfter": 3,
+   "noSolution": false,
+   "prompt": "<p>Write <code>safe_float(text, default=None)</code> returning <code>float(text)</code>, or <code>default</code> when the text can't be converted.</p>\n",
+   "hints": [
+    "<p>Put only the conversion inside <code>try</code>, and catch the one error it raises for bad text.</p>\n",
+    "<p><code>except ValueError:</code>. Not a bare <code>except</code>: the last test checks that other errors still get through.</p>\n"
+   ],
+   "files": {
+    "main.py": "def safe_float(text, default=None):\n    ...\n"
+   },
+   "solution": {
+    "main.py": "def safe_float(text, default=None):\n    try:\n        return float(text)\n    except ValueError:\n        return default\n"
+   },
+   "readonly": [],
+   "entry": "main.py",
+   "tests": "@test(\"valid and invalid\", visible=True)\ndef _():\n    expect_close(safe_float(\"3.5\"), 3.5, msg='safe_float(\"3.5\")')\n    expect(safe_float(\"abc\") is None, 'safe_float(\"abc\") should be None.')\n    expect_equal(safe_float(\"abc\", 0.0), 0.0, msg='safe_float(\"abc\", 0.0)')\n\n@test(\"edge cases\")\ndef _():\n    expect_close(safe_float(\" 7 \"), 7.0, msg='safe_float(\" 7 \")')\n    expect_equal(safe_float(\"\", -1), -1, msg='safe_float(\"\", -1)')\n\n@test(\"does not hide other errors\")\ndef _():\n    expect_raises(TypeError, safe_float, [1, 2])\n"
+  },
+  "s03-l04/ex2": {
+   "id": "s03-l04/ex2",
+   "localId": "ex2",
+   "type": "code",
+   "title": "Good rows and bad rows",
+   "concepts": [
+    "exc.try_except",
+    "str.split_join"
+   ],
+   "reviews": [
+    "tuple.unpack",
+    "list.methods"
+   ],
+   "optional": false,
+   "timeout": 10,
+   "seeds": 1,
+   "solutionAfter": 3,
+   "noSolution": false,
+   "prompt": "<p>Write <code>parse_prices(lines)</code> for a list of strings and return a tuple <code>(good, bad)</code>:\n<code>good</code> is the list of prices as floats, and <code>bad</code> is the list of the <strong>original strings</strong> that couldn't be converted,\nboth in input order.</p>\n",
+   "hints": [
+    "<p>Two result lists; each line goes into exactly one of them.</p>\n",
+    "<p><code>try: good.append(float(line))</code> and <code>except ValueError: bad.append(line)</code>.</p>\n"
+   ],
+   "files": {
+    "main.py": "def parse_prices(lines):\n    ...\n"
+   },
+   "solution": {
+    "main.py": "def parse_prices(lines):\n    good, bad = [], []\n    for line in lines:\n        try:\n            good.append(float(line))\n        except ValueError:\n            bad.append(line)\n    return good, bad\n"
+   },
+   "readonly": [],
+   "entry": "main.py",
+   "tests": "@test(\"example\", visible=True)\ndef _():\n    expect_equal(parse_prices([\"1.5\", \"x\", \"2\", \"\", \"3e1\"]), ([1.5, 2.0, 30.0], [\"x\", \"\"]), msg=\"parse_prices(...)\")\n\n@test(\"edge cases\")\ndef _():\n    expect_equal(parse_prices([]), ([], []), msg=\"parse_prices([])\")\n    expect_equal(parse_prices([\"a\", \"b\"]), ([], [\"a\", \"b\"]), msg=\"all bad\")\n"
+  },
+  "s03-l04/ex3": {
+   "id": "s03-l04/ex3",
+   "localId": "ex3",
+   "type": "fix",
+   "title": "The bare except that hid a bug",
+   "concepts": [
+    "exc.try_except",
+    "err.common"
+   ],
+   "reviews": [],
+   "optional": false,
+   "timeout": 10,
+   "seeds": 1,
+   "solutionAfter": 3,
+   "noSolution": false,
+   "prompt": "<p><code>safe_ratio(a, b)</code> should return <code>None</code> when <code>b</code> is zero. The bare <code>except</code> also hides a <em>different</em> problem:\n<code>safe_ratio(&quot;4&quot;, 2)</code> should crash with a <code>TypeError</code> (you passed text by mistake) but quietly returns <code>None</code>.\nFix it so only the division-by-zero case is handled.</p>\n",
+   "hints": [
+    "<p>Which exact exception does <code>a / 0</code> raise? Name it after <code>except</code>.</p>\n",
+    "<p><code>except ZeroDivisionError:</code></p>\n"
+   ],
+   "files": {
+    "main.py": "def safe_ratio(a, b):\n    try:\n        return a / b\n    except:\n        return None\n"
+   },
+   "solution": {
+    "main.py": "def safe_ratio(a, b):\n    try:\n        return a / b\n    except ZeroDivisionError:\n        return None\n"
+   },
+   "readonly": [],
+   "entry": "main.py",
+   "tests": "@test(\"division by zero gives None; normal division works\", visible=True)\ndef _():\n    expect(safe_ratio(1, 0) is None, \"safe_ratio(1, 0) should be None.\")\n    expect_close(safe_ratio(9, 3), 3.0, msg=\"safe_ratio(9, 3)\")\n\n@test(\"a real bug is no longer hidden\")\ndef _():\n    expect_raises(TypeError, safe_ratio, \"4\", 2)\n"
+  }
+ }
+}

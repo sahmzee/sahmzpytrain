@@ -1,0 +1,374 @@
+{
+ "id": "s03-check",
+ "title": "Checkpoint 3: errors and debugging",
+ "stage": 3,
+ "kind": "checkpoint",
+ "minutes": 30,
+ "concepts": [
+  "exc.try_except",
+  "exc.raise",
+  "trap.mutable_default",
+  "debug.offbyone",
+  "err.common"
+ ],
+ "blocks": [
+  {
+   "kind": "html",
+   "html": "<h2>Before you move on</h2>\n<p>Ten mixed questions covering Stages 1–3. No new teaching: the hints name the lesson to revisit.</p>\n"
+  },
+  {
+   "kind": "exercise",
+   "id": "s03-check/q1"
+  },
+  {
+   "kind": "exercise",
+   "id": "s03-check/q2"
+  },
+  {
+   "kind": "exercise",
+   "id": "s03-check/q3"
+  },
+  {
+   "kind": "exercise",
+   "id": "s03-check/q4"
+  },
+  {
+   "kind": "exercise",
+   "id": "s03-check/q5"
+  },
+  {
+   "kind": "exercise",
+   "id": "s03-check/q6"
+  },
+  {
+   "kind": "exercise",
+   "id": "s03-check/q7"
+  },
+  {
+   "kind": "exercise",
+   "id": "s03-check/q8"
+  },
+  {
+   "kind": "exercise",
+   "id": "s03-check/q9"
+  },
+  {
+   "kind": "exercise",
+   "id": "s03-check/q10"
+  },
+  {
+   "kind": "html",
+   "html": "<h2>Done?</h2>\n<p>If you got most of these without hints, you're ready for Stage 4 (functions and the standard library).</p>\n"
+  }
+ ],
+ "exercises": {
+  "s03-check/q1": {
+   "id": "s03-check/q1",
+   "localId": "q1",
+   "type": "predict",
+   "title": "Which error, and what is left?",
+   "concepts": [
+    "err.common",
+    "exc.try_except"
+   ],
+   "reviews": [],
+   "optional": false,
+   "timeout": 10,
+   "seeds": 1,
+   "solutionAfter": 3,
+   "noSolution": false,
+   "prompt": "",
+   "hints": [
+    "<p>Stage 3, lessons 2 and 4: <code>finally</code> always runs, even after a <code>return</code>. Work out each call's result first.</p>\n"
+   ],
+   "snippet": "def attempt(f):\n    try:\n        return f()\n    except ZeroDivisionError:\n        return \"zero\"\n    except (KeyError, IndexError) as e:\n        return type(e).__name__\n    finally:\n        print(\"done\")\n\nprint(attempt(lambda: 1 / 0))\nprint(attempt(lambda: {\"a\": 1}[\"b\"]))\nprint(attempt(lambda: [1, 2][1]))\n",
+   "expected": "done\nzero\ndone\nKeyError\ndone\n2\n"
+  },
+  "s03-check/q2": {
+   "id": "s03-check/q2",
+   "localId": "q2",
+   "type": "fix",
+   "title": "Shared default",
+   "concepts": [
+    "trap.mutable_default"
+   ],
+   "reviews": [],
+   "optional": false,
+   "timeout": 10,
+   "seeds": 1,
+   "solutionAfter": 3,
+   "noSolution": false,
+   "prompt": "<p><code>new_book(symbol, book={})</code> is meant to return a fresh order book <code>{&quot;symbol&quot;: symbol, &quot;bids&quot;: [], &quot;asks&quot;: []}</code>\nunless you pass an existing dict to fill in. Currently every call returns the <strong>same</strong> dict. Fix it.</p>\n",
+   "hints": [
+    "<p>Lesson 7 (Classic Python traps): a default value is created once, when the function is defined.</p>\n",
+    "<p>Use <code>None</code> as the default and create the dict inside.</p>\n"
+   ],
+   "files": {
+    "main.py": "def new_book(symbol, book={}):\n    book[\"symbol\"] = symbol\n    book.setdefault(\"bids\", [])\n    book.setdefault(\"asks\", [])\n    return book\n"
+   },
+   "solution": {
+    "main.py": "def new_book(symbol, book=None):\n    if book is None:\n        book = {}\n    book[\"symbol\"] = symbol\n    book.setdefault(\"bids\", [])\n    book.setdefault(\"asks\", [])\n    return book\n"
+   },
+   "readonly": [],
+   "entry": "main.py",
+   "tests": "@test(\"fresh books\", visible=True)\ndef _():\n    a = new_book(\"A\")\n    b = new_book(\"B\")\n    expect_equal(a, {\"symbol\": \"A\", \"bids\": [], \"asks\": []}, msg='new_book(\"A\")')\n    expect_equal(b, {\"symbol\": \"B\", \"bids\": [], \"asks\": []}, msg='new_book(\"B\") after new_book(\"A\")')\n\n@test(\"an existing dict is filled in\")\ndef _():\n    mine = {\"bids\": [99]}\n    out = new_book(\"C\", mine)\n    expect(out is mine, \"Fill in and return the dict that was passed.\")\n    expect_equal(out[\"bids\"], [99], msg=\"existing bids are kept\")\n"
+  },
+  "s03-check/q3": {
+   "id": "s03-check/q3",
+   "localId": "q3",
+   "type": "code",
+   "title": "Average of the valid entries",
+   "concepts": [
+    "exc.try_except",
+    "stats.mean_var"
+   ],
+   "reviews": [
+    "str.split_join"
+   ],
+   "optional": false,
+   "timeout": 10,
+   "seeds": 1,
+   "solutionAfter": 3,
+   "noSolution": false,
+   "prompt": "<p><code>strings</code> is a list of text values from a messy file. Write <code>mean_of_valid(strings)</code> returning the mean of the entries that convert to a float, or <code>None</code> if none do. Catch only the error that bad text causes.</p>\n",
+   "hints": [
+    "<p>Lessons 4 and 2: collect the good values in a list, catching just <code>ValueError</code>; then handle the empty case.</p>\n",
+    "<p>Wrap only the <code>float(s)</code> call in <code>try</code>; an empty <code>values</code> list means there is nothing to average.</p>\n"
+   ],
+   "files": {
+    "main.py": "def mean_of_valid(strings):\n    ...\n"
+   },
+   "solution": {
+    "main.py": "def mean_of_valid(strings):\n    values = []\n    for s in strings:\n        try:\n            values.append(float(s))\n        except ValueError:\n            pass\n    if not values:\n        return None\n    return sum(values) / len(values)\n"
+   },
+   "readonly": [],
+   "entry": "main.py",
+   "tests": "@test(\"some bad entries\", visible=True)\ndef _():\n    expect_close(mean_of_valid([\"1\", \"x\", \"3\", \"\"]), 2.0, msg='mean_of_valid([\"1\", \"x\", \"3\", \"\"])')\n\n@test(\"none valid; empty\")\ndef _():\n    expect(mean_of_valid([\"a\", \"b\"]) is None, \"No valid entries should give None.\")\n    expect(mean_of_valid([]) is None, \"An empty list should give None.\")\n\n@test(\"other problems are not hidden\")\ndef _():\n    expect_raises(TypeError, mean_of_valid, [None])\n"
+  },
+  "s03-check/q4": {
+   "id": "s03-check/q4",
+   "localId": "q4",
+   "type": "code",
+   "title": "Normalise weights",
+   "concepts": [
+    "exc.raise",
+    "list.methods"
+   ],
+   "reviews": [
+    "comp.list"
+   ],
+   "optional": false,
+   "timeout": 10,
+   "seeds": 1,
+   "solutionAfter": 3,
+   "noSolution": false,
+   "prompt": "<p>Write <code>normalise(weights)</code> returning the weights divided by their total (so they sum to 1). Raise <code>ValueError</code> (message naming the problem) if any weight is negative or the total is zero.</p>\n",
+   "hints": [
+    "<p>Lesson 5: check the rules first, <code>raise ValueError(...)</code> for each failure, and only then divide.</p>\n",
+    "<p>An empty list has total 0, so the zero-total check already covers it.</p>\n"
+   ],
+   "files": {
+    "main.py": "def normalise(weights):\n    ...\n"
+   },
+   "solution": {
+    "main.py": "def normalise(weights):\n    for w in weights:\n        if w < 0:\n            raise ValueError(f\"weights must be non-negative, got {w}\")\n    total = sum(weights)\n    if total == 0:\n        raise ValueError(\"weights sum to zero\")\n    return [w / total for w in weights]\n"
+   },
+   "readonly": [],
+   "entry": "main.py",
+   "tests": "@test(\"valid\", visible=True)\ndef _():\n    r = normalise([1, 1, 2])\n    expect_close(r[0], 0.25, msg=\"r[0]\")\n    expect_close(r[2], 0.5, msg=\"r[2]\")\n    expect_close(sum(r), 1.0, msg=\"sum\")\n\n@test(\"negative weight\")\ndef _():\n    expect_raises(ValueError, normalise, [1, -1, 3])\n\n@test(\"zero total and empty\")\ndef _():\n    expect_raises(ValueError, normalise, [0, 0])\n    expect_raises(ValueError, normalise, [])\n"
+  },
+  "s03-check/q5": {
+   "id": "s03-check/q5",
+   "localId": "q5",
+   "type": "predict",
+   "title": "Mutation and slices",
+   "concepts": [
+    "list.alias",
+    "list.slice",
+    "dict.basic"
+   ],
+   "reviews": [],
+   "optional": false,
+   "timeout": 10,
+   "seeds": 1,
+   "solutionAfter": 3,
+   "noSolution": false,
+   "prompt": "",
+   "hints": [
+    "<p>Stage 2: <code>dict.copy()</code> copies the <em>outer</em> dict only. The inner list is still shared.</p>\n"
+   ],
+   "snippet": "prices = {\"A\": [1, 2, 3]}\ncopy = prices.copy()\ncopy[\"A\"].append(4)\ncopy[\"B\"] = [9]\nfirst_two = prices[\"A\"][:2]\nfirst_two.append(0)\nprint(prices)\nprint(copy[\"A\"], first_two)\n",
+   "expected": "{'A': [1, 2, 3, 4]}\n[1, 2, 3, 4] [1, 2, 0]\n"
+  },
+  "s03-check/q6": {
+   "id": "s03-check/q6",
+   "localId": "q6",
+   "type": "code",
+   "title": "Top symbols by notional",
+   "concepts": [
+    "sort.key",
+    "dict.nested"
+   ],
+   "reviews": [
+    "dict.get_count",
+    "tuple.unpack"
+   ],
+   "optional": false,
+   "timeout": 10,
+   "seeds": 1,
+   "solutionAfter": 3,
+   "noSolution": false,
+   "prompt": "<p><code>trades</code> is a list of <code>(symbol, qty, price)</code> tuples. Write <code>top_by_notional(trades, n)</code> returning the <code>n</code> symbols with the largest total <code>qty * price</code>, largest first (assume no ties).</p>\n",
+   "hints": [
+    "<p>Stage 2: first total per symbol in a dict, then sort the keys by their totals.</p>\n",
+    "<p><code>sorted(totals, key=lambda s: totals[s], reverse=True)[:n]</code> ranks the symbols.</p>\n"
+   ],
+   "files": {
+    "main.py": "def top_by_notional(trades, n):\n    ...\n"
+   },
+   "solution": {
+    "main.py": "def top_by_notional(trades, n):\n    totals = {}\n    for symbol, qty, price in trades:\n        totals[symbol] = totals.get(symbol, 0) + qty * price\n    ranked = sorted(totals, key=lambda s: totals[s], reverse=True)\n    return ranked[:n]\n"
+   },
+   "readonly": [],
+   "entry": "main.py",
+   "tests": "@test(\"example\", visible=True)\ndef _():\n    t = [(\"A\", 10, 5.0), (\"B\", 1, 150.0), (\"A\", 10, 6.0), (\"C\", 2, 10.0)]\n    expect_equal(top_by_notional(t, 2), [\"B\", \"A\"], msg=\"top_by_notional(t, 2)\")\n\n@test(\"edge cases\")\ndef _():\n    expect_equal(top_by_notional([], 3), [], msg=\"top_by_notional([], 3)\")\n    expect_equal(top_by_notional([(\"A\", 1, 1.0)], 5), [\"A\"], msg=\"n larger than the number of symbols\")\n"
+  },
+  "s03-check/q7": {
+   "id": "s03-check/q7",
+   "localId": "q7",
+   "type": "code",
+   "title": "Longest streak",
+   "concepts": [
+    "loop.counter",
+    "iter.enumerate_zip"
+   ],
+   "reviews": [
+    "loop.accumulator"
+   ],
+   "optional": false,
+   "timeout": 10,
+   "seeds": 1,
+   "solutionAfter": 3,
+   "noSolution": false,
+   "prompt": "<p>Write <code>longest_streak(xs)</code> returning the length of the longest run of <strong>equal consecutive</strong> items (0 for an empty list). <code>[1, 1, 2, 2, 2, 1]</code> gives <code>3</code>.</p>\n",
+   "hints": [
+    "<p>Stage 1 loop patterns: keep the length of the current run and the best run so far.</p>\n",
+    "<p>When an item equals the previous one, extend the run; otherwise start again at 1.</p>\n"
+   ],
+   "files": {
+    "main.py": "def longest_streak(xs):\n    ...\n"
+   },
+   "solution": {
+    "main.py": "def longest_streak(xs):\n    best = 0\n    run = 0\n    previous = None\n    for x in xs:\n        if run > 0 and x == previous:\n            run += 1\n        else:\n            run = 1\n        previous = x\n        if run > best:\n            best = run\n    return best\n"
+   },
+   "readonly": [],
+   "entry": "main.py",
+   "tests": "@test(\"example\", visible=True)\ndef _():\n    expect_equal(longest_streak([1, 1, 2, 2, 2, 1]), 3, msg=\"longest_streak([1, 1, 2, 2, 2, 1])\")\n\n@test(\"edge cases\")\ndef _():\n    expect_equal(longest_streak([]), 0, msg=\"longest_streak([])\")\n    expect_equal(longest_streak([7]), 1, msg=\"longest_streak([7])\")\n    expect_equal(longest_streak([1, 2, 3]), 1, msg=\"longest_streak([1, 2, 3])\")\n    expect_equal(longest_streak([\"a\", \"a\", \"a\"]), 3, msg=\"longest_streak(['a', 'a', 'a'])\")\n"
+  },
+  "s03-check/q8": {
+   "id": "s03-check/q8",
+   "localId": "q8",
+   "type": "fix",
+   "title": "The n = 0 surprise",
+   "concepts": [
+    "debug.offbyone",
+    "list.slice"
+   ],
+   "reviews": [],
+   "optional": false,
+   "timeout": 10,
+   "seeds": 1,
+   "solutionAfter": 3,
+   "noSolution": false,
+   "prompt": "<p><code>last_n(xs, n)</code> should return the last <code>n</code> items of <code>xs</code>. It works... except for <code>n = 0</code>, where it returns the <strong>whole list</strong>. Find out why and fix it.</p>\n",
+   "hints": [
+    "<p>Lesson 3: shrink the failing input. What is <code>-0</code> as a slice start?</p>\n",
+    "<p><code>xs[-0:]</code> is <code>xs[0:]</code>, the entire list. Handle <code>n == 0</code> separately (or slice from <code>len(xs) - n</code>, clamped at 0).</p>\n"
+   ],
+   "files": {
+    "main.py": "def last_n(xs, n):\n    return xs[-n:]\n"
+   },
+   "solution": {
+    "main.py": "def last_n(xs, n):\n    if n == 0:\n        return []\n    return xs[-n:]\n"
+   },
+   "readonly": [],
+   "entry": "main.py",
+   "tests": "@test(\"usual cases\", visible=True)\ndef _():\n    expect_equal(last_n([1, 2, 3, 4], 2), [3, 4], msg=\"last_n([1, 2, 3, 4], 2)\")\n    expect_equal(last_n([1, 2, 3], 3), [1, 2, 3], msg=\"last_n([1, 2, 3], 3)\")\n\n@test(\"zero and too many\")\ndef _():\n    expect_equal(last_n([1, 2, 3], 0), [], msg=\"last_n([1, 2, 3], 0)\")\n    expect_equal(last_n([1, 2], 5), [1, 2], msg=\"last_n([1, 2], 5)\")\n    expect_equal(last_n([], 0), [], msg=\"last_n([], 0)\")\n"
+  },
+  "s03-check/q9": {
+   "id": "s03-check/q9",
+   "localId": "q9",
+   "type": "mcq",
+   "title": "Reading a traceback",
+   "concepts": [
+    "err.traceback"
+   ],
+   "reviews": [],
+   "optional": false,
+   "timeout": 10,
+   "seeds": 1,
+   "solutionAfter": 3,
+   "noSolution": false,
+   "prompt": "<pre class=\"code-block\"><code class=\"hl\">Traceback (most recent call last):\n  File \"main.py\", line 20, in &lt;module&gt;\n    run()\n  File \"main.py\", line 15, in run\n    print(best_price(book))\n  File \"main.py\", line 8, in best_price\n    return max(book[\"bids\"])\nValueError: max() arg is an empty sequence\n</code></pre>\n<p>What happened?</p>\n",
+   "hints": [
+    "<p>Read bottom-up: error type and message, then the deepest line.</p>\n"
+   ],
+   "options": [
+    {
+     "html": "<p><code>run</code> has a typo on line 15.</p>\n",
+     "correct": false,
+     "why": "<p>Line 15 only <em>calls</em> <code>best_price</code>. The error is raised deeper.</p>\n"
+    },
+    {
+     "html": "<p><code>best_price</code> called <code>max</code> on an empty list of bids (line 8), because the book had no bids.</p>\n",
+     "correct": true,
+     "why": "<p>Right: the bottom line names the error and the line above it shows where; the empty list is the cause.</p>\n"
+    },
+    {
+     "html": "<p><code>book</code> is missing the key <code>&quot;bids&quot;</code>.</p>\n",
+     "correct": false,
+     "why": "<p>That would be a <code>KeyError</code>, not a <code>ValueError</code>.</p>\n"
+    },
+    {
+     "html": "<p><code>print</code> can't print the result of <code>max</code>.</p>\n",
+     "correct": false,
+     "why": "<p><code>print</code> never got a value: the crash happened first.</p>\n"
+    }
+   ],
+   "multi": false
+  },
+  "s03-check/q10": {
+   "id": "s03-check/q10",
+   "localId": "q10",
+   "type": "code",
+   "title": "All different",
+   "concepts": [
+    "prob.estimate",
+    "set.basic"
+   ],
+   "reviews": [
+    "random.seed",
+    "dict.get_count"
+   ],
+   "optional": false,
+   "timeout": 10,
+   "seeds": 5,
+   "solutionAfter": 3,
+   "noSolution": false,
+   "prompt": "<p>Write <code>prob_all_different(n_dice, trials, seed)</code>: seed once, then estimate the probability that <code>n_dice</code> rolled dice all show <strong>different</strong> values (use a set). For 3 dice the exact value is <span class=\"math inline\">6\\cdot5\\cdot4/216 \\approx 0.5556</span>.</p>\n",
+   "hints": [
+    "<p>Stages 1–2: for each trial, roll <code>n_dice</code> times, put them in a set, and compare the set's size with <code>n_dice</code>.</p>\n",
+    "<p>Seed once at the start of the function, not inside the trial loop.</p>\n"
+   ],
+   "files": {
+    "main.py": "import random\n\ndef prob_all_different(n_dice, trials, seed):\n    ...\n"
+   },
+   "solution": {
+    "main.py": "import random\n\ndef prob_all_different(n_dice, trials, seed):\n    random.seed(seed)\n    hits = 0\n    for _ in range(trials):\n        rolls = [random.randint(1, 6) for _ in range(n_dice)]\n        if len(set(rolls)) == n_dice:\n            hits += 1\n    return hits / trials\n"
+   },
+   "readonly": [],
+   "entry": "main.py",
+   "tests": "@test(\"returns a fraction\", visible=True)\ndef _():\n    p = prob_all_different(3, 500, 1)\n    expect(isinstance(p, float) and 0 <= p <= 1, f\"Got {p!r}.\")\n\n@test(\"close to the exact value for 3 dice\")\ndef _():\n    n = 8000\n    p = 120 / 216\n    est = prob_all_different(3, n, 2)\n    expect(abs(est - p) < 4.5 * (p * (1 - p) / n) ** 0.5, f\"Estimated {est:.4f}; the exact value is {p:.4f}.\")\n\n@test(\"7 dice can never all differ; 1 die always does; reproducible\")\ndef _():\n    expect_equal(prob_all_different(7, 300, 1), 0.0, msg=\"prob_all_different(7, 300, 1)\")\n    expect_equal(prob_all_different(1, 300, 1), 1.0, msg=\"prob_all_different(1, 300, 1)\")\n    expect_equal(prob_all_different(3, 400, 5), prob_all_different(3, 400, 5), msg=\"same seed\")\n"
+  }
+ }
+}
